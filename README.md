@@ -12,7 +12,7 @@ Trang web quản lý máy tính văn phòng: xếp hạng cấu hình, người 
 
 ## Cho người khác xem
 
-Người quản lý bấm **Xuất bản**: dữ liệu được mã hoá (AES-GCM, khoá sinh từ mật khẩu bằng PBKDF2) rồi ghi vào file `du-lieu-xem.enc` trong repo. Việc ghi cần một GitHub token loại fine-grained, chỉ có quyền Contents trên repo này. Người xem mở trang và nhập mật khẩu để xem, không sửa được. Cách tạo token: tab Hướng dẫn trên trang, mục 8.
+Người quản lý bấm **Xuất bản**: dữ liệu được mã hoá (AES-GCM, khoá sinh từ mật khẩu bằng PBKDF2) rồi ghi vào file `du-lieu-xem.enc` trong repo. Việc ghi cần một GitHub token loại fine-grained, chỉ có quyền Contents trên repo này. Người xem mở trang và nhập mật khẩu để xem, không sửa được. Tạo token: GitHub → Settings → Developer settings → Fine-grained tokens, chỉ chọn repo này, quyền Contents: Read and write.
 
 ## Cập nhật trang
 
