@@ -430,7 +430,7 @@ function handForm(name,rot){
   const sel=$('#mf [name=machine]'),info=()=>{const m=S.D.byM[sel.value];$('#hinfo').textContent=m?`Đang dùng: ${m.user||'— trống —'}${m.since?' · nhận từ '+fmtD(m.since):''} · bộ phận ${m.dept||'—'}`:''};sel.onchange=info;info();
 }
 const MF=[['name','Tên máy'],['dept','Bộ phận','pick'],['status','Trạng thái máy','sel'],['scanUser','Người dùng lúc quét (mốc)'],['model','Hãng / Model','pick','w'],['cpu','CPU','pick','w'],['cores','Nhân / Luồng','pick'],['os','Hệ điều hành','pick'],['ram','RAM (GB)','pickn'],['ramDet','Chi tiết RAM'],['vga','Card màn hình','pick'],['vram','VRAM (GB)','pickn'],['ssd','SSD – tổng (GB)','pickn'],['disk','Ổ cứng','pick'],['nmon','Số màn hình','pickn'],['scan','Ngày quét','date'],['mon','Màn hình','pick','w'],['note','Ghi chú / đề xuất (ngăn cách bằng dấu ;)','area','w'],['memo','Ghi chép thêm','area','w']];
-const PRESET={ram:[8,16,32,48,64,96,128],vram:[2,4,6,8,10,12,16,24],ssd:[128,256,500,512,1000,1024,2048],nmon:[0,1,2,3,4]};
+const PRESET={dept:['Concept','KC','KT','MEP','MKT','QA','QS'],ram:[8,16,32,48,64,96,128],vram:[2,4,6,8,10,12,16,24],ssd:[128,256,500,512,1000,1024,2048],nmon:[0,1,2,3,4]};
 const ncores=c=>String(c||'').replace(/\s/g,'');
 function pickGroups(k){
   const P=S.P||EMPTYP,vals=new Set(S.M.map(m=>m[k]).filter(v=>v!=null&&v!==''));(PRESET[k]||[]).forEach(v=>vals.add(v));
