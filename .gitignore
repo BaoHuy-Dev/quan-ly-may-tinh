@@ -1,0 +1,4 @@
+# Không đưa dữ liệu (tên nhân viên, cấu hình máy) lên GitHub
+*.json
+*.xlsx
+*.csv

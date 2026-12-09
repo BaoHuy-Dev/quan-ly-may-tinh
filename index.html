@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý máy tính</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and exact, an IT asset register used every day.
+   IDEA: an asset-tag ledger ranked like a league table.
+   PICTURE: the live ranked machine table with a score bar in every row; the mint field carries the fleet's A–D split.
+   COLOUR and TYPE: white/black, one mint field, red only for overdue and warnings; Space Grotesk 700 + Inter.
+   LAYOUT: title bar and tabs, mint summary band, toolbar, table; details open in a side sheet; stacks under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0d);--ink:light-dark(#0b0c0d,#eef0f1);--mute:light-dark(#5b6169,#9ba2aa);--line:light-dark(#e3e5e8,#26292d);--soft:light-dark(#f3f4f5,#16181b);--field:light-dark(#b8f5d0,#0f2219);--fink:light-dark(#05301c,#b8f5d0);--red:light-dark(#c8281b,#ff7a6e);--sB:light-dark(#2f9e63,#3c9a69);--sC:light-dark(#fff,#24463a);--ok:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.4vw,40px)}h2{font-size:24px}h3{font-size:17px;margin:0 0 10px}
+.band{padding:clamp(16px,2.6vw,30px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.st{font-size:14px;color:var(--mute);margin:6px 0 0}.st.warn{color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}.btn.dang{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--ink);padding:0 max(4vw,16px)}
+.tabs a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.field{background:var(--field);color:var(--fink)}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 48px;align-items:center}
+.big{font-size:clamp(60px,8vw,96px)}.lbl{font-size:14px;font-weight:600}
+.dist{display:flex;height:42px;border-radius:10px;overflow:hidden;border:1.5px solid var(--fink)}
+.dist span{display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;grid-column:1/-1}
+.kpi{border:1.5px solid var(--fink);border-radius:12px;padding:10px 14px;background:transparent;color:var(--fink);text-align:left;cursor:pointer;font:inherit}
+.kpi b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif}.kpi.hot b{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:6px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:76px;resize:vertical}
+.tools input[type=search]{flex:1 1 260px;width:auto}.tools select{width:auto}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:41px;padding:0 13px;border:0;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer;min-height:44px}.chk input{width:20px;min-height:20px}
+.cnt{font-size:14px;color:var(--mute);margin:6px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 13px Inter,sans-serif;color:var(--mute);border-bottom:1.5px solid var(--ink);padding:10px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:middle}
+tbody tr[data-act]{cursor:pointer}tbody tr[data-act]:hover{background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:13px}
+.mute{color:var(--mute)}.red{color:var(--red);font-weight:600}
+.chip{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font:700 14px "Space Grotesk",sans-serif;flex:none}
+.cA{background:var(--ink);color:var(--bg)}.cB{background:var(--field);color:var(--fink)}.cC{border:1.5px solid var(--ink)}.cD{border:1.5px solid var(--red);color:var(--red)}
+.sc{display:flex;align-items:center;gap:8px;min-width:150px}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:50px}.bar i{display:block;height:100%;background:var(--ink)}
+.tag{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--field);color:var(--fink);white-space:nowrap}
+.wn{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;font:700 12px Inter,sans-serif}
+.stb{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.s-ok{background:var(--field);color:var(--fink)}.s-pl{border:1.5px solid var(--ink)}.s-late{background:var(--red);color:#fff}.s-cx{color:var(--mute);text-decoration:line-through}
+tr.cx td{color:var(--mute)}
+.lnk{border:0;background:none;padding:0;font:700 14px Inter,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:32px}
+td.act{white-space:nowrap}td.act .btn{margin:2px}
+.empty{padding:28px 8px;color:var(--mute);text-align:center}
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:19}
+.sheet{position:fixed;inset:0 0 0 auto;width:min(600px,100%);background:var(--bg);border-left:1.5px solid var(--ink);transform:translateX(102%);transition:transform .25s ease;overflow:auto;z-index:20;padding:20px 22px 48px}
+.sheet.open{transform:none}
+.sh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.x{border:0;background:none;color:var(--ink);font-size:30px;line-height:1;width:44px;height:44px;cursor:pointer}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.who{font:700 26px "Space Grotesk",sans-serif}
+.parts{display:grid;gap:8px}.part{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}.part .bar{height:12px}
+dl.cfg{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}dl.cfg dt{color:var(--mute)}dl.cfg dd{margin:0}
+ul.w{margin:0;padding-left:18px;font-size:14px}ul.w li{margin-bottom:4px}
+ol.tl{list-style:none;margin:0 0 0 7px;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 18px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
+.tl li.pl::before{background:var(--bg)}.tl li.cx{color:var(--mute)}.tl li.cx::before{background:var(--line);border-color:var(--line)}
+.tl .d{font-weight:700;font-variant-numeric:tabular-nums}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgb(0 0 0/.4);z-index:30;padding:16px}.modal[hidden]{display:none}
+.box{background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}.fg .w{grid-column:1/-1}
+fieldset{border:1.5px solid var(--line);border-radius:10px;margin:0;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+legend{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px}
+.rd{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important;min-height:40px}.rd input{width:20px;min-height:20px}
+.info{margin:0;font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}.info:empty{display:none}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:10px 0 0}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 40px}
+.brow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}.brow .bar{height:14px}
+.todo li{margin-bottom:10px}.todo b{display:block}.pill{display:inline-block;margin:3px 4px 0 0}
+.pt input{min-height:36px;padding:4px 8px;font-size:15px}.pt td{padding:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:40;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.doc{max-width:880px}.doc h3{font-size:22px;margin:40px 0 12px;scroll-margin-top:16px}.doc p,.doc li{max-width:72ch}
+.lead{font-size:18px;margin:10px 0 18px}
+.jump{display:flex;gap:8px;padding-bottom:8px}.jump .btn{flex:none}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:5px 0 14px 50px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--field);color:var(--fink);display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif}
+.note{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:15px}
+.doc ul{padding-left:20px}.doc ul li{margin-bottom:8px}
+.sit td:first-child{font-weight:600;width:32%}.sit td{vertical-align:top;font-size:15px}
+kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
+.hint{margin:0;font-size:13px}.other{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.sheet,.dist span{transition:none}}
+@media(max-width:600px){.sum{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.tools select{flex:1 1 40%}.big{font-size:64px}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack .sc{min-width:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div><h1>Quản lý máy tính</h1><p class="st" id="st">Đang tải dữ liệu…</p></div>
+  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="import">Nạp dữ liệu</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+</div></header>
+<nav class="tabs" aria-label="Mục">
+  <a href="#may">Máy tính &amp; xếp hạng</a><a href="#luan-chuyen">Luân chuyển</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
+</nav>
+
+<main>
+<section id="v-may">
+  <div class="field band"><div class="wrap sum" id="sum"><div><div class="big">–</div><div class="lbl">máy đang theo dõi</div></div><div></div></div></div>
+  <div class="band"><div class="wrap">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Tìm tên máy, người dùng, CPU, card…" aria-label="Tìm kiếm">
+      <select id="dept" aria-label="Bộ phận"><option value="">Mọi bộ phận</option></select>
+      <div class="seg" id="clsf" role="group" aria-label="Phân loại"><button data-c="" aria-pressed="true">Tất cả</button><button data-c="A" aria-pressed="false">A</button><button data-c="B" aria-pressed="false">B</button><button data-c="C" aria-pressed="false">C</button><button data-c="D" aria-pressed="false">D</button></div>
+      <label class="chk"><input type="checkbox" id="warn"> Chỉ máy cần xử lý</label>
+      <select id="sort" aria-label="Sắp xếp"><option value="score">Điểm cao → thấp</option><option value="name">Tên máy</option><option value="dept">Bộ phận</option><option value="user">Người dùng</option><option value="warn">Nhiều cảnh báo nhất</option><option value="scan">Quét lâu nhất</option></select>
+      <button class="btn" data-act="csvm">Tải CSV</button>
+    </div>
+    <p class="cnt" id="cnt"></p>
+    <div class="scroll"><table class="stack"><thead><tr><th class="num">Hạng</th><th>Máy</th><th>Người sử dụng</th><th>Bộ phận</th><th>Điểm</th><th>CPU</th><th class="num">RAM</th><th>Card màn hình</th><th class="num">SSD</th><th>Hệ điều hành</th><th class="num">Cảnh báo</th></tr></thead><tbody id="tb"><tr><td colspan="11" class="empty">Đang tải dữ liệu…</td></tr></tbody></table></div>
+  </div></div>
+</section>
+
+<section id="v-luan-chuyen" hidden><div class="band"><div class="wrap">
+  <h2>Sổ luân chuyển</h2>
+  <p class="mute" style="max-width:70ch">Xem cách dùng chi tiết ở tab <a href="#huong-dan">Hướng dẫn</a>. Mỗi lần máy đổi người dùng, bấm <b>+ Bàn giao máy</b> và chọn máy, ngày, người dùng mới. Người sử dụng hiện tại của máy là người nhận ở lần bàn giao gần nhất; máy chưa bàn giao lần nào lấy người dùng lúc quét làm mốc.</p>
+  <div class="kpis" id="rsum" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <div class="tools" style="margin-top:16px">
+    <input type="search" id="rq" placeholder="Tìm máy hoặc người dùng…" aria-label="Tìm trong sổ">
+    <div class="seg" id="rst" role="group" aria-label="Trạng thái"><button data-s="all" aria-pressed="true">Tất cả</button><button data-s="done" aria-pressed="false">Đã bàn giao</button><button data-s="plan" aria-pressed="false">Kế hoạch</button><button data-s="late" aria-pressed="false">Trễ hạn</button><button data-s="cx" aria-pressed="false">Huỷ</button></div>
+    <button class="btn" data-act="csvr">Tải CSV</button>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th class="num">Ngày</th><th>Máy</th><th>Từ người dùng</th><th>Sang người dùng</th><th>Lý do</th><th>Trạng thái</th><th>Ghi chú</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div>
+</div></div></section>
+
+<section id="v-thong-ke" hidden><div class="band"><div class="wrap" id="sv"></div></div></section>
+<section id="v-tham-so" hidden><div class="band"><div class="wrap" id="pv"></div></div></section>
+<section id="v-huong-dan" hidden><div class="band"><div class="wrap doc">
+  <h2>Hướng dẫn sử dụng</h2>
+  <p class="lead">Ba việc hay làm nhất: <b>ghi bàn giao</b> khi máy đổi người dùng, <b>xem máy nào mạnh hay yếu</b> ở bảng xếp hạng, và <b>xử lý cảnh báo</b> của từng máy. Mọi thay đổi được lưu ngay trong trình duyệt của máy đang mở trang.</p>
+  <p class="note">Lần đầu mở trang trên một máy: bấm <b>Nạp dữ liệu</b> và chọn file sao lưu (.json). Sau mỗi lần sửa nhiều, bấm <b>Sao lưu</b> để tải file mới – xem mục 7.</p>
+  <div class="jump scroll"><button class="btn sm" data-act="jump" data-to="hd-bg">Bàn giao máy</button><button class="btn sm" data-act="jump" data-to="hd-th">Tình huống thường gặp</button><button class="btn sm" data-act="jump" data-to="hd-xh">Đọc bảng xếp hạng</button><button class="btn sm" data-act="jump" data-to="hd-kh">Kế hoạch &amp; tiến độ</button><button class="btn sm" data-act="jump" data-to="hd-sua">Sửa máy &amp; bảng điểm</button><button class="btn sm" data-act="jump" data-to="hd-xuat">Xuất dữ liệu</button><button class="btn sm" data-act="jump" data-to="hd-luu">Sao lưu &amp; lưu ý</button></div>
+
+  <h3 id="hd-bg">1. Ghi bàn giao khi máy đổi người dùng</h3>
+  <ol class="steps">
+    <li>Bấm <b>+ Bàn giao máy</b> ở góc trên – hoặc bấm vào máy trong danh sách rồi chọn <b>Bàn giao máy này</b> (máy được chọn sẵn).</li>
+    <li><b>Chọn máy.</b> Dòng nền xám ngay dưới cho biết ai đang dùng máy, từ ngày nào, thuộc bộ phận nào.</li>
+    <li><b>Ngày</b> mặc định là hôm nay; đổi lại nếu bàn giao từ hôm trước.</li>
+    <li><b>Người dùng mới:</b> gõ tài khoản đăng nhập, ví dụ <i>a.nguyenvan</i> – ô sẽ gợi ý các tài khoản đã có. Để trống nếu chưa có người nhận.</li>
+    <li><b>Lý do:</b> Luân chuyển, Nhân viên mới, Nghỉ việc, Thu hồi về kho, Cấp mới hoặc Khác.</li>
+    <li><b>Trạng thái:</b> <i>Đã bàn giao</i> – đổi người dùng ngay. <i>Kế hoạch</i> – chỉ ghi lịch, người dùng chưa đổi (xem mục 4).</li>
+    <li>Bấm <b>Ghi bàn giao</b>. Cột “Người sử dụng” đổi ngay và có nhãn <span class="tag">đã bàn giao</span>; lượt này hiện trong tab <a href="#luan-chuyen">Luân chuyển</a> và trong lịch sử của máy.</li>
+  </ol>
+  <p class="note">Không cần nhập “từ người dùng”: trang tự lấy người đang dùng máy trước lượt đó. Mốc ban đầu của mỗi máy là người dùng lúc quét cấu hình, nên một máy qua tay nhiều người vẫn giữ đủ chuỗi lịch sử.</p>
+
+  <h3 id="hd-th">2. Các tình huống thường gặp</h3>
+  <div class="scroll"><table class="stack sit"><thead><tr><th>Tình huống</th><th>Cách làm</th></tr></thead><tbody>
+    <tr><td>Người cũ nghỉ, chưa có người thay</td><td><b>+ Bàn giao máy</b> → chọn máy → để trống “Người dùng mới” → lý do <i>Nghỉ việc</i>. Máy hiện “— trống —” cho tới khi có người nhận.</td></tr>
+    <tr><td>Nhân viên mới nhận máy</td><td><b>+ Bàn giao máy</b> → chọn máy → gõ tài khoản người mới → lý do <i>Nhân viên mới</i>.</td></tr>
+    <tr><td>Hai người đổi máy cho nhau</td><td>Ghi 2 lượt: máy thứ nhất sang người B, máy thứ hai sang người A.</td></tr>
+    <tr><td>Thu hồi máy về kho</td><td>Bàn giao để trống người dùng, lý do <i>Thu hồi về kho</i>. Sau đó mở máy → <b>Sửa thông tin máy</b> → Trạng thái máy: <i>Trong kho</i>.</td></tr>
+    <tr><td>Máy đem sửa hoặc thanh lý</td><td>Mở máy → <b>Sửa thông tin máy</b> → Trạng thái máy: <i>Đang sửa</i> hoặc <i>Thanh lý</i>. Máy vẫn ở trong danh sách, có nhãn trạng thái.</td></tr>
+    <tr><td>Nâng cấp RAM, thay card, thêm SSD</td><td>Mở máy → <b>Sửa thông tin máy</b> → sửa RAM (GB), Chi tiết RAM, Card màn hình, SSD – tổng (GB)… → <b>Lưu</b>. Điểm và hạng tự tính lại.</td></tr>
+    <tr><td>Đã xử lý xong một cảnh báo (ví dụ đã bật XMP)</td><td>Mở máy → <b>Sửa thông tin máy</b> → xoá ý đó trong ô “Ghi chú / đề xuất” (các ý cách nhau bằng dấu ;) → <b>Lưu</b>.</td></tr>
+    <tr><td>Có máy mới</td><td><b>+ Thêm máy</b> → nhập tên (chỉ chữ, số, dấu -), rồi chọn bộ phận, CPU, card, RAM… từ các danh sách. Giá trị chưa có (bộ phận mới, CPU mới) thì chọn “+ Khác (nhập mới)…” ở cuối danh sách.</td></tr>
+    <tr><td>Máy hiện “Thiếu benchmark”</td><td>CPU hoặc card của máy chưa có trong bảng điểm: tab <a href="#tham-so">Bảng điểm</a> → <b>+ Thêm dòng</b> → nhập tên đúng y như trong thông tin máy và điểm PassMark → <b>Lưu bảng điểm</b>.</td></tr>
+    <tr><td>Máy đổi tên (ví dụ PC-17 thành PC-47)</td><td><b>+ Thêm máy</b> với tên mới và cùng cấu hình, ghi tên cũ vào “Ghi chép thêm”, rồi xoá máy tên cũ.</td></tr>
+    <tr><td>Ghi nhầm một lượt bàn giao</td><td>Tab <a href="#luan-chuyen">Luân chuyển</a> (hoặc lịch sử trong chi tiết máy) → <b>Sửa</b> hoặc <b>Xoá</b> ở dòng đó.</td></tr>
+    <tr><td>Tìm xem một người đang dùng máy nào</td><td>Gõ tài khoản vào ô tìm kiếm ở tab <a href="#may">Máy tính &amp; xếp hạng</a>. Muốn xem cả các máy người đó từng dùng: tìm ở tab Luân chuyển.</td></tr>
+  </tbody></table></div>
+
+  <h3 id="hd-xh">3. Đọc bảng xếp hạng</h3>
+  <ul>
+    <li><b>Điểm</b> (0–100) = CPU × <b data-gw="cpu">40%</b> + card đồ hoạ × <b data-gw="vga">30%</b> + RAM × <b data-gw="ram">20%</b> + SSD × <b data-gw="ssd">10%</b>. Điểm CPU và card = benchmark PassMark của máy ÷ benchmark cao nhất trong bảng × 100; điểm RAM và SSD tính theo bậc dung lượng.</li>
+    <li><b>Phân loại:</b> <span class="chip cA">A</span> từ <b data-gc="A">80</b> điểm, <span class="chip cB">B</span> từ <b data-gc="B">65</b>, <span class="chip cC">C</span> từ <b data-gc="C">50</b>, <span class="chip cD">D</span> dưới <b data-gc="C">50</b> – nên ưu tiên thay hoặc nâng cấp.</li>
+    <li><b>Hạng 1</b> là máy mạnh nhất; máy cùng điểm thì cùng hạng. Đổi cách sắp xếp ở ô “Điểm cao → thấp”.</li>
+    <li>Số đỏ ở cột <b>Cảnh báo</b> là số việc cần xử lý: Windows hết hỗ trợ, RAM chạy chậm hơn thanh (cần bật XMP), RAM 1 thanh, ổ C gần đầy, cần quét lại… Bấm ô <b>máy cần xử lý</b> trên dải màu xanh để lọc nhanh, hoặc xem gom nhóm ở tab <a href="#thong-ke">Thống kê</a>.</li>
+    <li>Nhãn <span class="tag">đã bàn giao</span>: máy đã đổi người so với lúc quét – nên quét lại cấu hình khi tiện.</li>
+    <li>Trong chi tiết máy, <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
+  </ul>
+
+  <h3 id="hd-kh">4. Kế hoạch bàn giao và theo dõi tiến độ</h3>
+  <ul>
+    <li>Ghi trước một lượt với Trạng thái <b>Kế hoạch</b> và ngày dự kiến. Người dùng của máy chưa đổi.</li>
+    <li>Tab <a href="#luan-chuyen">Luân chuyển</a> có các ô số liệu: lượt đã bàn giao, trong tháng này, số máy đã đổi người, kế hoạch chưa làm, trễ hạn. Bấm vào ô để lọc danh sách.</li>
+    <li>Làm xong: bấm <b>Xong</b> – lượt chuyển thành <span class="stb s-ok">Đã bàn giao</span> với ngày là hôm nay (bấm <b>Sửa</b> nếu cần đổi ngày).</li>
+    <li>Không làm nữa: bấm <b>Huỷ</b> – dòng bị gạch ngang; bấm <b>Khôi phục</b> để lấy lại thành kế hoạch.</li>
+    <li>Kế hoạch đã quá ngày mà chưa bấm Xong hiện nhãn <span class="stb s-late">Trễ hạn</span>, và máy đó có thêm một cảnh báo.</li>
+  </ul>
+
+  <h3 id="hd-sua">5. Sửa thông tin máy, thêm máy, bảng điểm</h3>
+  <ul>
+    <li>Bấm vào máy → <b>Sửa thông tin máy</b>: sửa được mọi ô trừ tên máy. Các ô Bộ phận, Hãng / Model, CPU, Nhân / Luồng, Hệ điều hành, RAM, Card, VRAM, SSD, Ổ cứng, Số màn hình, Màn hình là danh sách chọn; chọn CPU hoặc card có trong bảng điểm thì Nhân / Luồng và VRAM tự điền. “Người dùng lúc quét” là mốc ban đầu – chỉ sửa khi quét lại cấu hình.</li>
+    <li><b>+ Thêm máy</b> cho máy mới; tên máy không được trùng.</li>
+    <li>Tab <a href="#tham-so">Bảng điểm</a>: đổi trọng số (tổng phải bằng 100%), ngưỡng A/B/C, thêm hoặc sửa CPU và card. Bấm <b>Lưu bảng điểm</b> – toàn bộ điểm và hạng tính lại ngay; <b>Bỏ thay đổi</b> nếu sửa nhầm.</li>
+  </ul>
+
+  <h3 id="hd-xuat">6. Xuất dữ liệu và file Excel</h3>
+  <ul>
+    <li>Nút <b>Tải CSV</b> ở tab Máy tính tải danh sách máy kèm người dùng hiện tại, điểm và hạng; ở tab Luân chuyển tải toàn bộ sổ bàn giao. Mở file bằng Excel.</li>
+    <li>Nút <b>Sao lưu</b> ở góc trên tải toàn bộ dữ liệu (máy, sổ bàn giao, bảng điểm) ra một file .json – dùng để cất giữ và chuyển sang máy khác (mục 7).</li>
+    <li>Trang này và file Excel tổng hợp <b>không tự đồng bộ</b>. Nên dùng trang này làm nơi ghi chính; khi cần file Excel mới, tải CSV hoặc đưa file sao lưu .json cho Claude chép vào file Excel.</li>
+  </ul>
+
+  <h3 id="hd-luu">7. Dữ liệu lưu ở đâu, sao lưu và lưu ý</h3>
+  <ul>
+    <li>Dữ liệu chỉ nằm <b>trong trình duyệt của máy đang mở trang</b>, không gửi lên GitHub hay máy chủ nào. Người khác mở cùng đường link chỉ thấy trang trống; máy khác hoặc trình duyệt khác cũng vậy.</li>
+    <li>Bấm <b>Sao lưu</b> để tải file .json chứa toàn bộ dữ liệu. Nên sao lưu sau mỗi lần sửa nhiều và cất file vào thư mục riêng. Dòng chữ dưới tiêu đề cho biết lần sao lưu gần nhất và nhắc khi có thay đổi chưa sao lưu.</li>
+    <li>Chuyển sang máy khác: <b>Sao lưu</b> ở máy cũ → mở trang trên máy mới → <b>Nạp dữ liệu</b> → chọn file .json. Nạp file sẽ <b>thay toàn bộ</b> dữ liệu đang có trong trình duyệt đó. Hai máy không tự đồng bộ với nhau, nên chỉ ghi chép ở một máy.</li>
+    <li>Xoá dữ liệu duyệt web (cookie và dữ liệu trang web) hoặc dùng cửa sổ ẩn danh thì mất dữ liệu – khi đó nạp lại file sao lưu gần nhất.</li>
+    <li>File sao lưu có tên tài khoản của nhân viên: không đưa file lên GitHub, không gửi ra ngoài công ty.</li>
+    <li><b>Xoá máy</b> hoặc <b>xoá lượt bàn giao</b> không hoàn tác được, trừ khi nạp lại một file sao lưu cũ. Xoá máy không xoá các lượt bàn giao của máy đó.</li>
+    <li>Phím tắt: <kbd>Esc</kbd> đóng khung chi tiết hoặc hộp thoại; <kbd>Tab</kbd> tới một dòng trong bảng rồi <kbd>Enter</kbd> để mở máy.</li>
+  </ul>
+</div></div></section>
+</main>
+
+<div class="scrim" id="scrim" hidden data-act="close"></div>
+<aside class="sheet" id="sheet" aria-label="Chi tiết máy"></aside>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtD=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:'';
+const r1=x=>Math.round((x+1e-9)*10)/10;
+const nat=(a,b)=>String(a).localeCompare(String(b),'vi',{numeric:true});
+const REASONS=['Luân chuyển','Nhân viên mới','Nghỉ việc','Thu hồi về kho','Cấp mới','Khác'];
+const MSTAT=['Đang dùng','Trong kho','Đang sửa','Thanh lý'];
+const EMPTYP={w:{cpu:.4,vga:.3,ram:.2,ssd:.1},cls:{A:80,B:65,C:50},cpu:[],vga:[],ram:[[0,0],[8,20],[16,40],[32,70],[64,100]],ssd:[[0,10],[100,30],[200,50],[450,75],[900,100]]};
+const S={M:[],R:[],P:null,meta:{},ok:{m:0,r:0,p:0},db:null,dl:null,ro:false,view:'may',f:{q:'',dept:'',cls:'',warn:false,sort:'score'},rf:{q:'',s:'all'},sel:null,pw:null,D:null};
+
+function step(t,x){let s=null;for(const [a,v] of [...(t||[])].sort((p,q)=>p[0]-q[0]))if(x>=a)s=v;return s}
+function compute(){
+  const P=S.P||EMPTYP,t=today();
+  const maxC=Math.max(0,...P.cpu.map(c=>+c.mark||0)),maxV=Math.max(0,...P.vga.map(c=>+c.mark||0));
+  const byM={};
+  for(const m of S.M)byM[m.name]={...m,user:m.scanUser||'',since:'',nchg:0,hist:[],late:0};
+  const rs=[...S.R].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.createdAt||'').localeCompare(b.createdAt||''));
+  for(const r of rs){const m=byM[r.machine];r.from=m?m.user:'';r.late=r.status==='Kế hoạch'&&!!r.date&&r.date<t;
+    if(!m)continue;m.hist.push(r);if(r.late)m.late++;
+    if(!r.status){m.user=r.newUser||'';m.since=r.date||'';m.nchg++}}
+  const L=Object.values(byM);
+  for(const m of L){
+    const c=P.cpu.find(x=>x.n===m.cpu),v=P.vga.find(x=>x.n===m.vga);
+    m.sCpu=c&&maxC?r1(c.mark/maxC*100):null;m.sVga=v&&maxV?r1(v.mark/maxV*100):null;
+    m.sRam=step(P.ram,+m.ram||0);m.sSsd=step(P.ssd,+m.ssd||0);
+    m.score=[m.sCpu,m.sVga,m.sRam,m.sSsd].every(x=>x!=null)?r1(m.sCpu*P.w.cpu+m.sVga*P.w.vga+m.sRam*P.w.ram+m.sSsd*P.w.ssd):null;
+    m.cls=m.score==null?'':m.score>=P.cls.A?'A':m.score>=P.cls.B?'B':m.score>=P.cls.C?'C':'D';
+    m.warns=String(m.note||'').split(';').map(s=>s.trim()).filter(Boolean);
+    if(m.late)m.warns.push(`Kế hoạch bàn giao trễ hạn (${m.late})`);
+    if(m.scan&&(new Date(t+'T00:00')-new Date(m.scan+'T00:00'))/864e5>60&&!/quét lại/.test(m.note||''))m.warns.push(`Số liệu quét ${fmtD(m.scan)} đã quá 60 ngày → quét lại`);
+  }
+  const sc=L.filter(m=>m.score!=null);
+  for(const m of L)m.rank=m.score==null?null:1+sc.filter(x=>x.score>m.score).length;
+  S.D={L,byM,rs,n:sc.length};
+}
+const chip=c=>c?`<span class="chip c${c}">${c}</span>`:'';
+const scoreCell=m=>m.score==null?'<span class="red">Thiếu benchmark</span>':`<div class="sc">${chip(m.cls)}<span class="bar"><i style="width:${Math.max(0,Math.min(100,m.score))}%"></i></span><b class="num">${m.score.toFixed(1)}</b></div>`;
+const userCell=m=>(m.user?esc(m.user):'<i class="mute">— trống —</i>')+(m.nchg?' <span class="tag">đã bàn giao</span>':'')+(m.status&&m.status!=='Đang dùng'?` <span class="tag">${esc(m.status)}</span>`:'');
+
+function render(){compute();renderTop();({may:renderMay,'luan-chuyen':renderRot,'thong-ke':renderStats,'tham-so':renderParams,'huong-dan':renderGuide})[S.view]();if(S.sel)renderSheet()}
+function renderGuide(){const P=S.P||EMPTYP;$$('[data-gw]').forEach(e=>e.textContent=r1(P.w[e.dataset.gw]*100)+'%');$$('[data-gc]').forEach(e=>e.textContent=P.cls[e.dataset.gc])}
+function renderTop(){if(!S.ok.m||!S.db)return;const d=S.D,mt=S.meta||{},st=$('#st');
+  if(!d.L.length&&!S.R.length){st.className='st warn';st.textContent='Chưa có dữ liệu trong trình duyệt này – bấm “Nạp dữ liệu” để mở file sao lưu (.json).';return}
+  const dirty=!!mt.savedAt&&(!mt.backupAt||mt.savedAt>mt.backupAt),old=!mt.backupAt||Date.now()-new Date(mt.backupAt)>7*864e5;
+  st.className='st'+(dirty&&old?' warn':'');
+  st.textContent=`${d.L.length} máy · ${S.R.filter(r=>!r.status).length} lượt bàn giao · lưu trong trình duyệt này · ${mt.backupAt?'sao lưu lần cuối '+new Date(mt.backupAt).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}):'chưa sao lưu'}${dirty?' – có thay đổi chưa sao lưu':''}${S.P?'':' · chưa có bảng điểm'}`}
+
+function renderMay(){
+  const D=S.D,L=D.L,P=S.P||EMPTYP,f=S.f;
+  const cnt=c=>L.filter(m=>m.cls===c).length,tot=L.length||1;
+  const late=S.R.filter(r=>r.late).length,plan=S.R.filter(r=>r.status==='Kế hoạch').length;
+  const seg=(c,bg,fg)=>cnt(c)?`<span style="width:${cnt(c)/tot*100}%;background:${bg};color:${fg}" title="Phân loại ${c}">${cnt(c)}</span>`:'';
+  $('#sum').innerHTML=`<div><div class="big">${L.length}</div><div class="lbl">máy đang theo dõi</div></div>
+  <div><div class="lbl" style="margin-bottom:8px">Phân loại cấu hình</div><div class="dist">${seg('A','var(--fink)','var(--field)')}${seg('B','var(--sB)','#fff')}${seg('C','var(--sC)','var(--fink)')}${seg('D','var(--red)','#fff')}</div>
+  <div class="legend"><span><b>A</b> ≥ ${P.cls.A} điểm · ${cnt('A')} máy</span><span><b>B</b> ≥ ${P.cls.B} · ${cnt('B')}</span><span><b>C</b> ≥ ${P.cls.C} · ${cnt('C')}</span><span><b>D</b> dưới ${P.cls.C} · ${cnt('D')}</span>${L.length-D.n?`<span>Chưa có điểm · ${L.length-D.n}</span>`:''}</div></div>
+  <div class="kpis"><button class="kpi" data-act="kwarn"><b>${L.filter(m=>m.warns.length).length}</b>máy cần xử lý</button><button class="kpi" data-act="go" data-h="luan-chuyen" data-s="done"><b>${L.filter(m=>m.nchg).length}</b>máy đã bàn giao</button><button class="kpi" data-act="go" data-h="luan-chuyen" data-s="plan"><b>${plan}</b>kế hoạch chưa làm</button><button class="kpi${late?' hot':''}" data-act="go" data-h="luan-chuyen" data-s="late"><b>${late}</b>kế hoạch trễ hạn</button></div>`;
+  const ds=[...new Set(L.map(m=>m.dept).filter(Boolean))].sort(nat),sel=$('#dept');
+  if(sel.options.length-1!==ds.length||ds.some((d,i)=>sel.options[i+1].value!==d))sel.innerHTML='<option value="">Mọi bộ phận</option>'+ds.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join(''),sel.value=f.dept;
+  const q=fold(f.q).trim();
+  let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,m.scanUser,m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status].join(' ')).includes(q)));
+  const by={score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>nat(a.user||'~',b.user||'~'),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||'')};
+  list.sort(by[f.sort]);
+  $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+' · bấm vào một dòng để xem chi tiết và bàn giao máy';
+  $('#tb').innerHTML=list.length?list.map(m=>`<tr data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b><small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
+    :`<tr><td colspan="11" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
+}
+
+const stBadge=r=>!r.status?'<span class="stb s-ok">Đã bàn giao</span>':r.status==='Huỷ'?'<span class="stb s-cx">Huỷ</span>':r.late?'<span class="stb s-late">Trễ hạn</span>':'<span class="stb s-pl">Kế hoạch</span>';
+const rotBtns=r=>(r.status==='Kế hoạch'?`<button class="btn sm pri" data-act="rdone" data-id="${esc(r.id)}">Xong</button><button class="btn sm" data-act="rcx" data-id="${esc(r.id)}">Huỷ</button>`:'')+(r.status==='Huỷ'?`<button class="btn sm" data-act="rplan" data-id="${esc(r.id)}">Khôi phục</button>`:'')+`<button class="btn sm" data-act="redit" data-id="${esc(r.id)}">Sửa</button><button class="btn sm dang" data-act="rdel" data-id="${esc(r.id)}">Xoá</button>`;
+function renderRot(){
+  const R=S.D.rs,t=today(),mon=t.slice(0,7),rf=S.rf;
+  const k=(n,l,s,hot)=>`<button class="kpi${hot&&n?' hot':''}" data-act="rs" data-s="${s}" style="border-color:var(--ink);color:var(--ink)"><b>${n}</b>${l}</button>`;
+  $('#rsum').innerHTML=k(R.filter(r=>!r.status).length,'lượt đã bàn giao','done')+k(R.filter(r=>!r.status&&(r.date||'').startsWith(mon)).length,'trong tháng này','done')+k(new Set(R.filter(r=>!r.status).map(r=>r.machine)).size,'máy đã đổi người','done')+k(R.filter(r=>r.status==='Kế hoạch').length,'kế hoạch chưa làm','plan')+k(R.filter(r=>r.late).length,'kế hoạch trễ hạn','late',1);
+  $$('#rst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===rf.s));
+  const q=fold(rf.q).trim();
+  const list=[...R].reverse().filter(r=>(rf.s==='all'||(rf.s==='done'&&!r.status)||(rf.s==='plan'&&r.status==='Kế hoạch')||(rf.s==='late'&&r.late)||(rf.s==='cx'&&r.status==='Huỷ'))&&(!q||fold([r.machine,r.from,r.newUser,r.reason,r.note].join(' ')).includes(q)));
+  $('#rtb').innerHTML=list.length?list.map(r=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num">${fmtD(r.date)}</td><td><button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button></td><td>${esc(r.from)||'<i class="mute">trống</i>'}</td><td><b>${esc(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
+    :`<tr><td colspan="8" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
+}
+
+function bars(title,entries){const mx=Math.max(1,...entries.map(e=>e[1]));return `<div><h3>${esc(title)}</h3>${entries.map(([l,n])=>`<div class="brow"><span>${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b class="num">${n}</b></div>`).join('')}</div>`}
+const countBy=(L,f)=>Object.entries(L.reduce((a,m)=>{const k=f(m);if(k!=null&&k!=='')a[k]=(a[k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]||nat(a[0],b[0]));
+const TODO=[['Windows hết hỗ trợ → nâng cấp',/hết hỗ trợ/],['RAM chạy chậm hơn thanh → bật XMP / đồng bộ',/XMP/],['RAM 1 thanh (single-channel)',/1 thanh/],['RAM dưới 32 GB',/thấp → nâng/],['Ổ C gần đầy',/^Ổ C/],['VGA / CPU đời cũ',/đời \d{4}/],['Cần quét lại cấu hình',/quét lại/],['Kế hoạch bàn giao trễ hạn',/trễ hạn/]];
+function renderStats(){
+  const L=S.D.L,ds=[...new Set(L.map(m=>m.dept))].sort(nat);
+  const avg=a=>{const s=a.filter(m=>m.score!=null);return s.length?r1(s.reduce((x,m)=>x+m.score,0)/s.length).toFixed(1):'–'};
+  const row=(lab,a,b)=>`<tr><td>${b?'<b>'+esc(lab)+'</b>':esc(lab)}</td><td class="num">${a.length}</td>${'ABCD'.split('').map(c=>`<td class="num">${a.filter(m=>m.cls===c).length||''}</td>`).join('')}<td class="num">${avg(a)}</td></tr>`;
+  $('#sv').innerHTML=`<h2>Thống kê</h2><p class="mute">Tính trực tiếp từ dữ liệu đang có trên trang.</p>
+  <div class="grid2"><div><h3>Theo bộ phận</h3><div class="scroll"><table><thead><tr><th>Bộ phận</th><th class="num">Số máy</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">Điểm TB</th></tr></thead><tbody>${ds.map(d=>row(d,L.filter(m=>m.dept===d))).join('')}${row('Tổng',L,1)}</tbody></table></div></div>
+  <div><h3>Việc cần xử lý</h3><ul class="w todo">${TODO.map(([l,rx])=>{const ms=L.filter(m=>m.warns.some(w=>rx.test(w)));return ms.length?`<li><b>${esc(l)} · ${ms.length} máy</b>${ms.map(m=>`<button class="btn sm pill" data-act="open" data-n="${esc(m.name)}">${esc(m.name)}</button>`).join('')}</li>`:''}).join('')||'<li>Không có việc nào.</li>'}</ul></div>
+  ${bars('Hệ điều hành',countBy(L,m=>String(m.os||'').split(' ').slice(0,2).join(' ').replace('Win','Windows')))}
+  ${bars('Dung lượng RAM',countBy(L,m=>m.ram!=null?m.ram+' GB':''))}
+  ${bars('Card màn hình',countBy(L,m=>m.vga))}
+  ${bars('CPU',countBy(L,m=>m.cpu))}
+  ${bars('Số màn hình',countBy(L,m=>m.nmon!=null?m.nmon+' màn hình':''))}
+  ${bars('Trạng thái máy',countBy(L,m=>m.status||'Đang dùng'))}</div>`;
+}
+
+function renderParams(){
+  if(S.pw&&S.view==='tham-so'&&$('#pv').dataset.live)return;
+  const P=S.pw||S.P||structuredClone(EMPTYP);
+  const inp=(k,v,t='text',w='')=>`<input data-k="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'step="any"':''} style="${w}">`;
+  const tbl=(key,cols,rows)=>`<div class="scroll"><table class="pt"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-t="${key}">${cols.map(c=>`<td>${inp(c[0],r[c[0]]??'',c[2]||'text')}</td>`).join('')}<td><button class="btn sm dang" data-act="pdel" data-t="${key}" data-i="${i}" aria-label="Xoá dòng">×</button></td></tr>`).join('')}</tbody></table></div><button class="btn sm" data-act="padd" data-t="${key}" style="margin-top:8px">+ Thêm dòng</button>`;
+  const lv=(key,rows,u)=>`<table class="pt" style="max-width:360px"><thead><tr><th>Từ (${u})</th><th>Điểm</th></tr></thead><tbody>${rows.map(r=>`<tr data-t="${key}"><td>${inp('a',r[0],'number')}</td><td>${inp('b',r[1],'number')}</td></tr>`).join('')}</tbody></table>`;
+  $('#pv').dataset.live=S.pw?'1':'';
+  $('#pv').innerHTML=`<h2>Bảng điểm cấu hình</h2><p class="mute" style="max-width:72ch">Điểm = CPU × trọng số + VGA × trọng số + RAM × trọng số + SSD × trọng số. Điểm CPU/VGA = benchmark ÷ benchmark cao nhất bảng × 100. Máy có CPU hoặc card chưa có ở đây sẽ hiện “Thiếu benchmark” – thêm một dòng với tên đúng như trong thông tin máy. ${esc(P.src||'')}</p>
+  <div class="grid2"><div><h3>Trọng số (%)</h3><div class="fg">${['cpu','vga','ram','ssd'].map(k=>`<label>${k.toUpperCase()}${inp('w_'+k,r1(P.w[k]*100),'number')}</label>`).join('')}</div><p class="mute" id="wsum"></p></div>
+  <div><h3>Ngưỡng phân loại (điểm tối thiểu)</h3><div class="fg">${['A','B','C'].map(k=>`<label>Hạng ${k}${inp('c_'+k,P.cls[k],'number')}</label>`).join('')}<label>Hạng D<input value="dưới hạng C" disabled></label></div></div></div>
+  <div class="sec"><h3>CPU – PassMark CPU Mark</h3>${tbl('cpu',[['n','Tên CPU'],['mark','CPU Mark','number'],['cores','Nhân / Luồng'],['year','Năm','number']],P.cpu)}</div>
+  <div class="sec"><h3>Card màn hình – PassMark G3D Mark</h3>${tbl('vga',[['n','Tên card'],['mark','G3D Mark','number'],['vram','VRAM (GB)','number'],['year','Năm','number']],P.vga)}</div>
+  <div class="sec grid2"><div><h3>Điểm RAM</h3>${lv('ram',P.ram,'GB')}</div><div><h3>Điểm SSD (tổng dung lượng)</h3>${lv('ssd',P.ssd,'GB')}</div></div>
+  <div class="sec acts"><button class="btn pri" data-act="psave">Lưu bảng điểm</button><button class="btn" data-act="pundo"${S.pw?'':' disabled'}>Bỏ thay đổi</button><span class="err" id="perr"></span></div>`;
+  wsum();
+}
+function wsum(){const s=['cpu','vga','ram','ssd'].reduce((a,k)=>a+(+($(`#pv [data-k=w_${k}]`)?.value)||0),0);const e=$('#wsum');if(e){e.textContent=`Tổng trọng số: ${r1(s)}%${Math.abs(s-100)>.01?' – phải bằng 100%':''}`;e.className=Math.abs(s-100)>.01?'red':'mute'}}
+function readParams(){
+  const g=k=>+$(`#pv [data-k=${k}]`).value;
+  const P={...(S.pw||S.P)};P.w={cpu:g('w_cpu')/100,vga:g('w_vga')/100,ram:g('w_ram')/100,ssd:g('w_ssd')/100};P.cls={A:g('c_A'),B:g('c_B'),C:g('c_C')};
+  const rd=t=>[...document.querySelectorAll(`#pv tr[data-t=${t}]`)].map(tr=>{const o={};tr.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.type==='number'?(i.value===''?null:+i.value):i.value.trim());return o});
+  P.cpu=rd('cpu');P.vga=rd('vga');P.ram=rd('ram').map(o=>[o.a,o.b]);P.ssd=rd('ssd').map(o=>[o.a,o.b]);return P;
+}
+
+function renderSheet(){
+  const m=S.D.byM[S.sel],sh=$('#sheet');
+  if(!m){closeSheet();return}
+  const P=S.P||EMPTYP,part=(l,s,w)=>`<div class="part"><span>${l} <small class="mute">${r1(w*100)}%</small></span><span class="bar"><i style="width:${s??0}%"></i></span><b class="num">${s==null?'?':s}</b></div>`;
+  const cfg=[['Hãng / Model',m.model],['Hệ điều hành',m.os],['CPU',`${m.cpu||''}${m.cores?' · '+m.cores+' nhân/luồng':''}`],['RAM',`${m.ram??''} GB${m.ramDet?' · '+m.ramDet:''}`],['Card màn hình',`${m.vga||''}${m.vram?' · '+m.vram+' GB':''}`],['Ổ cứng',m.disk],['Màn hình',`${m.nmon??''}${m.mon?' · '+m.mon:''}`],['Trạng thái máy',m.status||'Đang dùng'],['Ngày quét',fmtD(m.scan)],['Người dùng lúc quét',m.scanUser||'—'],['Điểm 02/10',m.prev!=null?`${m.prev}${m.score!=null?` (nay ${m.score>=m.prev?'+':''}${r1(m.score-m.prev).toFixed(1)})`:''}`:'—']];
+  const li=r=>`<li class="${r.status==='Huỷ'?'cx':r.status?'pl':''}"><span class="d">${fmtD(r.date)||'—'}</span> · ${esc(r.from)||'<i>trống</i>'} → <b>${esc(r.newUser)||'— trống —'}</b> ${stBadge(r)}<br><span class="mute">${esc(r.reason)}${r.note?' · '+esc(r.note):''}</span><br>${rotBtns(r)}</li>`;
+  sh.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mute" style="margin:4px 0 0">${esc(m.dept)} · ${esc(m.model)}</p></div><button class="x" data-act="close" aria-label="Đóng">×</button></div>
+  <div class="sec"><div class="lbl mute">Người sử dụng hiện tại</div><div class="who">${m.user?esc(m.user):'— trống —'}</div>
+  <p class="mute" style="margin:4px 0 10px">${m.since?`Nhận máy từ ${fmtD(m.since)} · đã đổi ${m.nchg} lần`:'Chưa bàn giao lần nào – đang lấy người dùng lúc quét'}</p><button class="btn pri" data-act="hand" data-n="${esc(m.name)}">Bàn giao máy này</button></div>
+  <div class="sec"><h3>${chip(m.cls)} ${m.score==null?'<span class="red">Thiếu benchmark</span>':`${m.score.toFixed(1)} điểm · hạng ${m.rank} / ${S.D.n}`}</h3><div class="parts">${part('CPU',m.sCpu,P.w.cpu)}${part('Card đồ hoạ',m.sVga,P.w.vga)}${part('RAM',m.sRam,P.w.ram)}${part('SSD',m.sSsd,P.w.ssd)}</div></div>
+  <div class="sec"><h3>Cấu hình</h3><dl class="cfg">${cfg.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)||'—'}</dd>`).join('')}</dl></div>
+  ${m.warns.length?`<div class="sec"><h3>Cần xử lý</h3><ul class="w">${m.warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+  ${m.memo?`<div class="sec"><h3>Ghi chép</h3><p style="margin:0;font-size:14px;white-space:pre-line">${esc(m.memo)}</p></div>`:''}
+  <div class="sec"><h3>Lịch sử bàn giao</h3><ol class="tl"><li><span class="d">${fmtD(m.scan)}</span> · mốc ban đầu: <b>${esc(m.scanUser)||'— trống —'}</b> <span class="mute">(người dùng lúc quét)</span></li>${m.hist.map(li).join('')}</ol></div>
+  <div class="sec acts"><button class="btn" data-act="editm" data-n="${esc(m.name)}">Sửa thông tin máy</button><button class="btn dang" data-act="delm" data-n="${esc(m.name)}">Xoá máy</button></div>`;
+}
+function openSheet(n){S.sel=n;renderSheet();$('#sheet').classList.add('open');$('#scrim').hidden=false;$('#sheet .x')?.focus()}
+function closeSheet(){S.sel=null;$('#sheet').classList.remove('open');$('#scrim').hidden=true}
+
+let mres=null;
+function modal(title,body,onOk,ok='Lưu'){
+  const mb=$('#modal');mb.innerHTML=`<form class="box" id="mf" novalidate><div class="mh"><h2>${esc(title)}</h2><button type="button" class="x" data-act="mclose" aria-label="Đóng">×</button></div>${body}<p class="err" id="merr"></p><div class="mf"><button type="button" class="btn" data-act="mclose">Huỷ bỏ</button><button class="btn pri" id="mok">${esc(ok)}</button></div></form>`;
+  mb.hidden=false;const f=$('#mf');
+  f.onsubmit=async e=>{e.preventDefault();$('#mok').disabled=true;const msg=await onOk(new FormData(f));$('#mok').disabled=false;if(msg)$('#merr').textContent=msg;else closeModal()};
+  (f.querySelector('select,input:not([readonly]),textarea')||$('#mok')).focus();
+}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML=''}
+function ask(text,ok,fn){modal('Xác nhận',`<p>${esc(text)}</p>`,fn,ok)}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
+function errMsg(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))return 'Bộ nhớ trình duyệt đã đầy – không lưu được.';return `Không lưu được (${e&&e.message||'lỗi'}).`}
+async function save(fn,msg){if(!S.db)return 'Trình duyệt đang chặn lưu dữ liệu – không lưu được.';try{await fn();toast(msg);return ''}catch(e){return errMsg(e)}}
+
+function handForm(name,rot){
+  const L=[...S.D.L].sort((a,b)=>nat(a.name,b.name)),pick=rot?rot.machine:name;
+  const users=[...new Set([...L.map(m=>m.scanUser),...S.R.map(r=>r.newUser)].filter(Boolean))].sort(nat);
+  const st=rot?rot.status:'';
+  modal(rot?'Sửa lượt bàn giao':'Bàn giao máy',`<div class="fg">
+  <label class="w">Máy<select name="machine" required><option value="">— chọn máy —</option>${L.map(m=>`<option value="${esc(m.name)}"${m.name===pick?' selected':''}>${esc(m.name)} — ${esc(m.user||'trống')}</option>`).join('')}</select></label>
+  <p class="w info" id="hinfo"></p>
+  <label>Ngày<input type="date" name="date" value="${esc(rot?rot.date:today())}" required></label>
+  <label>Lý do<select name="reason">${REASONS.map(r=>`<option${rot&&rot.reason===r?' selected':''}>${r}</option>`).join('')}</select></label>
+  <label class="w">Người dùng mới<input name="newUser" list="ulist" autocomplete="off" value="${esc(rot?rot.newUser:'')}" placeholder="Để trống nếu thu hồi hoặc chưa có người thay"></label>
+  <datalist id="ulist">${users.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>
+  <fieldset class="w"><legend>Trạng thái</legend><label class="rd"><input type="radio" name="status" value=""${!st?' checked':''}> Đã bàn giao</label><label class="rd"><input type="radio" name="status" value="Kế hoạch"${st==='Kế hoạch'?' checked':''}> Kế hoạch – chưa làm</label>${st==='Huỷ'?'<label class="rd"><input type="radio" name="status" value="Huỷ" checked> Huỷ</label>':''}</fieldset>
+  <p class="w mute hint">Đã bàn giao: người dùng của máy đổi ngay. Kế hoạch: chỉ ghi lịch – bấm “Xong” ở tab Luân chuyển khi làm xong.</p>
+  <label class="w">Ghi chú<input name="note" value="${esc(rot?rot.note:'')}"></label></div>`,async fd=>{
+    const o={machine:fd.get('machine'),date:fd.get('date')||'',newUser:String(fd.get('newUser')||'').trim(),reason:fd.get('reason')||'',status:fd.get('status')||'',note:String(fd.get('note')||'').trim()};
+    if(!o.machine)return 'Hãy chọn máy.';if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))return 'Hãy nhập ngày.';
+    const m=S.D.byM[o.machine];if(!rot&&!o.status&&m&&o.newUser.toLowerCase()===(m.user||'').toLowerCase())return `Máy này đang do ${m.user||'— trống —'} dùng – chọn người khác.`;
+    if(rot)return save(()=>S.db.doc('rotations/'+rot.id).update(o),'Đã sửa lượt bàn giao');
+    return save(()=>S.db.collection('rotations').add({...o,createdAt:new Date().toISOString()}),`Đã ghi: ${o.machine} → ${o.newUser||'trống'}`);
+  },rot?'Lưu':'Ghi bàn giao');
+  const sel=$('#mf [name=machine]'),info=()=>{const m=S.D.byM[sel.value];$('#hinfo').textContent=m?`Đang dùng: ${m.user||'— trống —'}${m.since?' · nhận từ '+fmtD(m.since):''} · bộ phận ${m.dept||'—'}`:''};sel.onchange=info;info();
+}
+const MF=[['name','Tên máy'],['dept','Bộ phận','pick'],['status','Trạng thái máy','sel'],['scanUser','Người dùng lúc quét (mốc)'],['model','Hãng / Model','pick','w'],['cpu','CPU','pick','w'],['cores','Nhân / Luồng','pick'],['os','Hệ điều hành','pick'],['ram','RAM (GB)','pickn'],['ramDet','Chi tiết RAM'],['vga','Card màn hình','pick'],['vram','VRAM (GB)','pickn'],['ssd','SSD – tổng (GB)','pickn'],['disk','Ổ cứng','pick'],['nmon','Số màn hình','pickn'],['scan','Ngày quét','date'],['mon','Màn hình','pick','w'],['note','Ghi chú / đề xuất (ngăn cách bằng dấu ;)','area','w'],['memo','Ghi chép thêm','area','w']];
+const PRESET={ram:[8,16,32,48,64,96,128],vram:[2,4,6,8,10,12,16,24],ssd:[128,256,500,512,1000,1024,2048],nmon:[0,1,2,3,4]};
+const ncores=c=>String(c||'').replace(/\s/g,'');
+function pickGroups(k){
+  const P=S.P||EMPTYP,vals=new Set(S.M.map(m=>m[k]).filter(v=>v!=null&&v!==''));(PRESET[k]||[]).forEach(v=>vals.add(v));
+  if(k==='cores')P.cpu.forEach(c=>c.cores&&vals.add(ncores(c.cores)));
+  const sort=a=>[...a].sort((x,y)=>typeof x==='number'&&typeof y==='number'?x-y:nat(x,y));
+  if(k==='cpu'||k==='vga'){const t=P[k].map(x=>x.n).filter(Boolean);return [['Có trong bảng điểm',sort(t)],['Chưa có trong bảng điểm',sort([...vals].filter(v=>!t.includes(v)))]]}
+  return [[null,sort(vals)]];
+}
+function pick(k,v){
+  const cur=v==null?'':String(v);let found=false;
+  const opt=x=>{const s=String(x),on=s===cur;if(on)found=true;return `<option value="${esc(s)}"${on?' selected':''}>${esc(s)}</option>`};
+  let body=pickGroups(k).map(([lab,vals])=>!vals.length?'':lab?`<optgroup label="${esc(lab)}">${vals.map(opt).join('')}</optgroup>`:vals.map(opt).join('')).join('');
+  if(cur&&!found)body=`<option value="${esc(cur)}" selected>${esc(cur)}</option>`+body;
+  return `<select name="${k}" data-pick><option value=""${cur?'':' selected'}>— chọn —</option>${body}<option value="__new">+ Khác (nhập mới)…</option></select><input name="${k}__o" class="other" placeholder="Nhập giá trị mới" hidden>`;
+}
+function setPick(k,v){const sel=$(`#mf select[name=${k}]`);if(!sel||v==null||v==='')return;v=String(v);if(![...sel.options].some(o=>o.value===v))sel.add(new Option(v,v),1);sel.value=v;sel.nextElementSibling.hidden=true}
+function machForm(name){
+  const o=name?S.M.find(m=>m.name===name):{status:'Đang dùng',scan:today()},P=S.P||EMPTYP;
+  modal(name?'Sửa thông tin '+name:'Thêm máy',`<div class="fg">${MF.map(([k,l,t,w])=>{const v=o?.[k]??'',ro=k==='name'&&name;
+    const ctl=t==='pick'||t==='pickn'?pick(k,v):t==='sel'?`<select name="${k}">${MSTAT.map(s=>`<option${s===(v||'Đang dùng')?' selected':''}>${s}</option>`).join('')}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t||'text'}" value="${esc(v)}"${ro?' readonly':''}${k==='name'?' required placeholder="VD: PC-50"':''}>`;
+    return `<label class="${w||''}">${l}${ctl}</label>`}).join('')}
+  <p class="w mute hint">Chọn từ danh sách; giá trị chưa có thì chọn “+ Khác (nhập mới)…”. Chọn CPU / card ở nhóm “Có trong bảng điểm” thì máy có điểm ngay, và Nhân / Luồng, VRAM tự điền.${name?' Tên máy không đổi được ở đây; máy đổi tên thì thêm máy mới rồi xoá máy cũ.':''}</p></div>`,async fd=>{
+    const d={...(o||{})};
+    for(const [k,l,t] of MF){let v=String(fd.get(k)??'').trim();
+      if(v==='__new'){v=String(fd.get(k+'__o')??'').trim();if(!v)return `Nhập giá trị mới cho ô “${l}”, hoặc chọn lại từ danh sách.`}
+      d[k]=t==='pickn'?(v===''?null:+v):v}
+    if(!/^[A-Za-z0-9._-]{2,60}$/.test(d.name))return 'Tên máy chỉ gồm chữ, số, dấu - _ . (VD: PC-50).';
+    if(!name&&S.M.some(m=>m.name.toLowerCase()===d.name.toLowerCase()))return 'Đã có máy tên này.';
+    for(const [k,l,t] of MF)if(t==='pickn'&&d[k]!=null&&!(d[k]>=0))return `Ô “${l}” phải là số.`;
+    d.updatedAt=new Date().toISOString();
+    return save(()=>S.db.doc('machines/'+d.name).set(d),name?'Đã lưu '+d.name:'Đã thêm '+d.name);
+  });
+  $$('#mf select[data-pick]').forEach(sel=>sel.addEventListener('change',()=>{const o2=sel.nextElementSibling;o2.hidden=sel.value!=='__new';if(!o2.hidden)o2.focus();
+    if(sel.name==='cpu'){const c=P.cpu.find(x=>x.n===sel.value);if(c)setPick('cores',ncores(c.cores))}
+    if(sel.name==='vga'){const g=P.vga.find(x=>x.n===sel.value);if(g)setPick('vram',g.vram)}}));
+}
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const toCsv=(h,rows)=>'﻿'+[h,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function giveCsv(name,data){download(name,data,'text/csv;charset=utf-8');toast('Đã tải '+name)}
+
+/* Lưu trữ: toàn bộ dữ liệu nằm trong localStorage của trình duyệt, không gửi đi đâu. */
+const KEY='quan-ly-may-tinh.v1';
+const blank=()=>({machines:{},rotations:{},params:null,meta:{}});
+function readStore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')return {...blank(),...d}}catch(e){}return blank()}
+function writeStore(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function loadAll(){const d=readStore();S.M=Object.entries(d.machines||{}).map(([k,v])=>({...v,name:v.name||k}));S.R=Object.entries(d.rotations||{}).map(([id,v])=>({...v,id}));S.P=d.params?structuredClone(d.params):null;S.meta=d.meta||{};S.ok={m:2,r:2,p:2}}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function mut(fn){const d=readStore();fn(d);d.meta={...d.meta,savedAt:new Date().toISOString()};writeStore(d);loadAll();render()}
+const DB={
+  doc(path){const [c,id]=path.split('/');return {
+    set:async v=>mut(d=>{if(c==='config')d.params=v;else d[c][id]=v}),
+    update:async v=>mut(d=>{if(!d[c][id])throw new Error('không tìm thấy bản ghi');d[c][id]={...d[c][id],...v}}),
+    delete:async()=>mut(d=>{delete d[c][id]})}},
+  collection(c){return {add:async v=>{const id=newId();mut(d=>{d[c][id]=v});return id}}}
+};
+const okP=p=>!!p&&typeof p==='object'&&p.w&&p.cls&&['cpu','vga','ram','ssd'].every(k=>Array.isArray(p[k]));
+function backup(){
+  const d=readStore(),now=new Date().toISOString();
+  const out={app:'quan-ly-may-tinh',version:1,exportedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params};
+  download(`quan-ly-may-tinh_sao-luu_${today()}.json`,JSON.stringify(out,null,1),'application/json');
+  d.meta={...d.meta,backupAt:now};try{writeStore(d)}catch(e){}
+  loadAll();render();toast('Đã tải file sao lưu – cất vào thư mục riêng, không đưa lên mạng.');
+}
+function parseBackup(text){
+  let o;try{o=JSON.parse(text)}catch(e){throw new Error('file không phải JSON')}
+  const obj=x=>x&&typeof x==='object';
+  const ms=Array.isArray(o?.machines)?o.machines:obj(o?.machines)?Object.values(o.machines):null;
+  if(!ms)throw new Error('file không có danh sách máy');
+  const d=blank();
+  for(const m of ms){if(!obj(m)||!m.name)throw new Error('có máy thiếu tên');d.machines[m.name]=m}
+  const rs=Array.isArray(o.rotations)?o.rotations:obj(o.rotations)?Object.entries(o.rotations).map(([id,r])=>({id,...r})):[];
+  for(const r of rs){if(!obj(r))continue;const {id,from,late,...v}=r;d.rotations[id||newId()]=v}
+  if(o.params!=null&&!okP(o.params))throw new Error('bảng điểm trong file không đúng dạng');
+  d.params=o.params||null;return d;
+}
+async function importFile(f){
+  let d;try{d=parseBackup(await f.text())}catch(e){toast('Không nạp được file: '+e.message+'.');return}
+  const cur=readStore(),nm=Object.keys(d.machines).length,nr=Object.keys(d.rotations).length,cm=Object.keys(cur.machines).length,cr=Object.keys(cur.rotations).length;
+  const go=()=>{const now=new Date().toISOString();d.meta={savedAt:now,backupAt:now,importedFrom:f.name};try{writeStore(d)}catch(e){return errMsg(e)}loadAll();closeSheet();render();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao.`);return ''};
+  if(!cm&&!cr){const m=go();if(m)toast(m);return}
+  ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao)? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
+}
+function csvM(){const L=[...S.D.L].sort((a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name));
+  return toCsv(['Hạng','Phân loại','Điểm','Tên máy','Bộ phận','Người sử dụng hiện tại','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
+  L.map(m=>[m.rank??'',m.cls,m.score??'',m.name,m.dept,m.user,fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
+function csvR(){return toCsv(['Ngày','Máy','Từ người dùng','Sang người dùng','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map(r=>[fmtD(r.date),r.machine,r.from,r.newUser,r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']))}
+
+const VIEWS=['may','luan-chuyen','thong-ke','tham-so','huong-dan'];
+function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'may';VIEWS.forEach(v=>$('#v-'+v).hidden=v!==S.view);$$('.tabs a').forEach(a=>a.getAttribute('href')==='#'+S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S.ok.m)render()}
+window.addEventListener('hashchange',route);
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id,rot=id&&S.R.find(r=>r.id===id);
+  if(a==='open')openSheet(t.dataset.n);
+  else if(a==='close')closeSheet();
+  else if(a==='mclose')closeModal();
+  else if(a==='jump')document.getElementById(t.dataset.to)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  else if(a==='hand'){if(!S.ok.m)return toast('Dữ liệu chưa tải xong.');handForm(t.dataset.n)}
+  else if(a==='addm'){if(!S.ok.m)return toast('Dữ liệu chưa tải xong.');machForm()}
+  else if(a==='editm')machForm(t.dataset.n);
+  else if(a==='delm')ask(`Xoá máy ${t.dataset.n} khỏi danh sách? Các lượt bàn giao của máy vẫn giữ trong sổ.`,'Xoá máy',()=>save(()=>S.db.doc('machines/'+t.dataset.n).delete(),'Đã xoá '+t.dataset.n).then(m=>{if(!m)closeSheet();return m}));
+  else if(a==='rdone'&&rot){const msg=await save(()=>S.db.doc('rotations/'+id).update({status:'',date:today()}),`Đã bàn giao ${rot.machine} (ngày ${fmtD(today())} – sửa được)`);if(msg)toast(msg)}
+  else if(a==='rcx'&&rot){const msg=await save(()=>S.db.doc('rotations/'+id).update({status:'Huỷ'}),'Đã huỷ kế hoạch');if(msg)toast(msg)}
+  else if(a==='rplan'&&rot){const msg=await save(()=>S.db.doc('rotations/'+id).update({status:'Kế hoạch'}),'Đã khôi phục thành kế hoạch');if(msg)toast(msg)}
+  else if(a==='redit'&&rot)handForm(null,rot);
+  else if(a==='rdel'&&rot)ask(`Xoá lượt ${fmtD(rot.date)} · ${rot.machine} → ${rot.newUser||'trống'}? Không hoàn tác được.`,'Xoá',()=>save(()=>S.db.doc('rotations/'+id).delete(),'Đã xoá lượt bàn giao'));
+  else if(a==='kwarn'){S.f.warn=!S.f.warn;$('#warn').checked=S.f.warn;render()}
+  else if(a==='go'){S.rf.s=t.dataset.s;location.hash=t.dataset.h}
+  else if(a==='rs'){S.rf.s=t.dataset.s;render()}
+  else if(a==='csvm'&&S.ok.m)giveCsv(`may-tinh-${today()}.csv`,csvM());
+  else if(a==='csvr'&&S.ok.m)giveCsv(`luan-chuyen-${today()}.csv`,csvR());
+  else if(a==='backup'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');backup()}
+  else if(a==='import')$('#imp').click();
+  else if(a==='padd'||a==='pdel'){S.pw=readParams();const k=t.dataset.t;if(a==='padd')S.pw[k].push({n:'',mark:null});else S.pw[k].splice(+t.dataset.i,1);$('#pv').dataset.live='';renderParams()}
+  else if(a==='pundo'){S.pw=null;$('#pv').dataset.live='';renderParams();render()}
+  else if(a==='psave'){const P=readParams(),bad=[...P.cpu,...P.vga].find(r=>!r.n||!(r.mark>0)),ws=(P.w.cpu+P.w.vga+P.w.ram+P.w.ssd)*100;
+    const msg=Math.abs(ws-100)>.01?'Tổng trọng số phải bằng 100%.':!(P.cls.A>P.cls.B&&P.cls.B>P.cls.C)?'Ngưỡng phải giảm dần A > B > C.':bad?'Mỗi dòng CPU / card cần tên và benchmark > 0.':[...P.ram,...P.ssd].some(r=>r[0]==null||r[1]==null)?'Bảng RAM / SSD còn ô trống.':await save(()=>S.db.doc('config/params').set(P),'Đã lưu bảng điểm – điểm và xếp hạng đã tính lại');
+    if(msg)$('#perr').textContent=msg;else{S.pw=null;$('#pv').dataset.live='';render()}}
+  $$('#clsf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.f.cls));
+});
+$('#clsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.f.cls=b.dataset.c;$$('#clsf button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(S.ok.m)render()});
+$('#rst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rf.s=b.dataset.s;if(S.ok.m)render()});
+$('#q').addEventListener('input',e=>{S.f.q=e.target.value;if(S.ok.m)renderMay()});
+$('#rq').addEventListener('input',e=>{S.rf.q=e.target.value;if(S.ok.m)renderRot()});
+$('#dept').addEventListener('change',e=>{S.f.dept=e.target.value;if(S.ok.m)render()});
+$('#sort').addEventListener('change',e=>{S.f.sort=e.target.value;if(S.ok.m)render()});
+$('#warn').addEventListener('change',e=>{S.f.warn=e.target.checked;if(S.ok.m)render()});
+$('#pv').addEventListener('input',e=>{if(!e.target.dataset.k)return;if(!S.pw){S.pw=readParams();$('#pv').dataset.live='1';const u=$('#pv [data-act=pundo]');if(u)u.disabled=false}if(e.target.dataset.k.startsWith('w_'))wsum()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(S.sel)closeSheet()}else if(e.key==='Enter'&&e.target.matches('tr[data-act=open]'))openSheet(e.target.dataset.n)});
+$('#imp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
+window.addEventListener('storage',e=>{if(e.key===KEY){loadAll();render()}});
+try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');S.db=DB}catch(e){}
+loadAll();route();
+if(!S.db){$('#st').className='st warn';$('#st').textContent='Trình duyệt đang chặn lưu dữ liệu (chế độ ẩn danh hoặc chặn cookie) – trang không lưu được thay đổi.'}
+}
+</script>
+</body>
+</html>
