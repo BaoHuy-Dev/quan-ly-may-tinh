@@ -147,7 +147,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 
 <section id="v-luan-chuyen" hidden><div class="band"><div class="wrap">
   <h2>Sổ luân chuyển</h2>
-  <p class="mute" style="max-width:70ch">Xem cách dùng chi tiết ở tab <a href="#huong-dan">Hướng dẫn</a>. Mỗi lần máy đổi người dùng, bấm <b>+ Bàn giao máy</b> và chọn máy, ngày, người dùng mới. Người sử dụng hiện tại của máy là người nhận ở lần bàn giao gần nhất; máy chưa bàn giao lần nào lấy người dùng lúc quét làm mốc.</p>
+  <p class="mute" style="max-width:70ch">Mỗi dòng là một lượt bàn giao máy, mới nhất ở trên. Người sử dụng hiện tại của máy là người nhận ở lần bàn giao gần nhất; máy chưa bàn giao lần nào lấy người dùng lúc quét cấu hình làm mốc. Xem thêm ở tab <a href="#huong-dan">Hướng dẫn</a>.</p>
   <div class="kpis" id="rsum" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
   <div class="tools" style="margin-top:16px">
     <input type="search" id="rq" placeholder="Tìm máy hoặc người dùng…" aria-label="Tìm trong sổ">
@@ -161,82 +161,81 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <section id="v-tham-so" hidden><div class="band"><div class="wrap" id="pv"></div></div></section>
 <section id="v-huong-dan" hidden><div class="band"><div class="wrap doc">
   <h2>Hướng dẫn sử dụng</h2>
-  <p class="lead">Ba việc hay làm nhất: <b>ghi bàn giao</b> khi máy đổi người dùng, <b>xem máy nào mạnh hay yếu</b> ở bảng xếp hạng, và <b>xử lý cảnh báo</b> của từng máy. Mọi thay đổi được lưu ngay trong trình duyệt của máy đang mở trang.</p>
-  <p class="note">Lần đầu mở trang trên một máy: bấm <b>Nạp dữ liệu</b> và chọn file sao lưu (.json). Sau mỗi lần sửa nhiều, bấm <b>Sao lưu</b> để tải file mới – xem mục 7.</p>
-  <div class="jump scroll"><button class="btn sm" data-act="jump" data-to="hd-bg">Bàn giao máy</button><button class="btn sm" data-act="jump" data-to="hd-th">Tình huống thường gặp</button><button class="btn sm" data-act="jump" data-to="hd-xh">Đọc bảng xếp hạng</button><button class="btn sm" data-act="jump" data-to="hd-kh">Kế hoạch &amp; tiến độ</button><button class="btn sm" data-act="jump" data-to="hd-sua">Sửa máy &amp; bảng điểm</button><button class="btn sm" data-act="jump" data-to="hd-xuat">Xuất dữ liệu</button><button class="btn sm" data-act="jump" data-to="hd-luu">Sao lưu &amp; lưu ý</button></div>
+  <p class="lead">Trang này cho biết công ty có những máy tính nào, <b>ai đang dùng máy nào</b>, cấu hình <b>mạnh hay yếu</b> và <b>lịch sử bàn giao</b> của từng máy. Trang chỉ để xem; thông tin do người quản lý cập nhật.</p>
+  <div class="jump scroll"><button class="btn sm" data-act="jump" data-to="hd-mo">Mở trang</button><button class="btn sm" data-act="jump" data-to="hd-tim">Tìm máy</button><button class="btn sm" data-act="jump" data-to="hd-xh">Đọc bảng xếp hạng</button><button class="btn sm" data-act="jump" data-to="hd-ct">Chi tiết máy</button><button class="btn sm" data-act="jump" data-to="hd-cb">Cảnh báo</button><button class="btn sm" data-act="jump" data-to="hd-lc">Luân chuyển</button><button class="btn sm" data-act="jump" data-to="hd-tk">Thống kê &amp; bảng điểm</button><button class="btn sm" data-act="jump" data-to="hd-csv">Tải về Excel</button></div>
 
-  <h3 id="hd-bg">1. Ghi bàn giao khi máy đổi người dùng</h3>
+  <h3 id="hd-mo">1. Mở trang</h3>
   <ol class="steps">
-    <li>Bấm <b>+ Bàn giao máy</b> ở góc trên – hoặc bấm vào máy trong danh sách rồi chọn <b>Bàn giao máy này</b> (máy được chọn sẵn).</li>
-    <li><b>Chọn máy.</b> Dòng nền xám ngay dưới cho biết ai đang dùng máy, từ ngày nào, thuộc bộ phận nào.</li>
-    <li><b>Ngày</b> mặc định là hôm nay; đổi lại nếu bàn giao từ hôm trước.</li>
-    <li><b>Người dùng mới:</b> gõ tài khoản đăng nhập, ví dụ <i>a.nguyenvan</i> – ô sẽ gợi ý các tài khoản đã có. Để trống nếu chưa có người nhận.</li>
-    <li><b>Lý do:</b> Luân chuyển, Nhân viên mới, Nghỉ việc, Thu hồi về kho, Cấp mới hoặc Khác.</li>
-    <li><b>Trạng thái:</b> <i>Đã bàn giao</i> – đổi người dùng ngay. <i>Kế hoạch</i> – chỉ ghi lịch, người dùng chưa đổi (xem mục 4).</li>
-    <li>Bấm <b>Ghi bàn giao</b>. Cột “Người sử dụng” đổi ngay và có nhãn <span class="tag">đã bàn giao</span>; lượt này hiện trong tab <a href="#luan-chuyen">Luân chuyển</a> và trong lịch sử của máy.</li>
+    <li>Mở đường link người quản lý gửi cho bạn.</li>
+    <li>Nhập <b>mật khẩu</b> được gửi kèm rồi bấm <b>Mở</b>.</li>
+    <li>Để chọn <b>Ghi nhớ trên máy này</b> thì lần sau trang tự mở. Dùng máy chung thì bỏ chọn ô này; xem xong bấm <b>Khoá</b> ở góc trên.</li>
   </ol>
-  <p class="note">Không cần nhập “từ người dùng”: trang tự lấy người đang dùng máy trước lượt đó. Mốc ban đầu của mỗi máy là người dùng lúc quét cấu hình, nên một máy qua tay nhiều người vẫn giữ đủ chuỗi lịch sử.</p>
+  <p class="note">Dòng chữ dưới tiêu đề cho biết dữ liệu được cập nhật lúc nào. Nhấn <kbd>F5</kbd> để tải bản mới nhất. Nếu trang báo mật khẩu đã đổi, hãy hỏi người quản lý mật khẩu mới.</p>
 
-  <h3 id="hd-th">2. Các tình huống thường gặp</h3>
-  <div class="scroll"><table class="stack sit"><thead><tr><th>Tình huống</th><th>Cách làm</th></tr></thead><tbody>
-    <tr><td>Người cũ nghỉ, chưa có người thay</td><td><b>+ Bàn giao máy</b> → chọn máy → để trống “Người dùng mới” → lý do <i>Nghỉ việc</i>. Máy hiện “— trống —” cho tới khi có người nhận.</td></tr>
-    <tr><td>Nhân viên mới nhận máy</td><td><b>+ Bàn giao máy</b> → chọn máy → gõ tài khoản người mới → lý do <i>Nhân viên mới</i>.</td></tr>
-    <tr><td>Hai người đổi máy cho nhau</td><td>Ghi 2 lượt: máy thứ nhất sang người B, máy thứ hai sang người A.</td></tr>
-    <tr><td>Thu hồi máy về kho</td><td>Bàn giao để trống người dùng, lý do <i>Thu hồi về kho</i>. Sau đó mở máy → <b>Sửa thông tin máy</b> → Trạng thái máy: <i>Trong kho</i>.</td></tr>
-    <tr><td>Máy đem sửa hoặc thanh lý</td><td>Mở máy → <b>Sửa thông tin máy</b> → Trạng thái máy: <i>Đang sửa</i> hoặc <i>Thanh lý</i>. Máy vẫn ở trong danh sách, có nhãn trạng thái.</td></tr>
-    <tr><td>Nâng cấp RAM, thay card, thêm SSD</td><td>Mở máy → <b>Sửa thông tin máy</b> → sửa RAM (GB), Chi tiết RAM, Card màn hình, SSD – tổng (GB)… → <b>Lưu</b>. Điểm và hạng tự tính lại.</td></tr>
-    <tr><td>Đã xử lý xong một cảnh báo (ví dụ đã bật XMP)</td><td>Mở máy → <b>Sửa thông tin máy</b> → xoá ý đó trong ô “Ghi chú / đề xuất” (các ý cách nhau bằng dấu ;) → <b>Lưu</b>.</td></tr>
-    <tr><td>Có máy mới</td><td><b>+ Thêm máy</b> → nhập tên (chỉ chữ, số, dấu -), rồi chọn bộ phận, CPU, card, RAM… từ các danh sách. Giá trị chưa có (bộ phận mới, CPU mới) thì chọn “+ Khác (nhập mới)…” ở cuối danh sách.</td></tr>
-    <tr><td>Máy hiện “Thiếu benchmark”</td><td>CPU hoặc card của máy chưa có trong bảng điểm: tab <a href="#tham-so">Bảng điểm</a> → <b>+ Thêm dòng</b> → nhập tên đúng y như trong thông tin máy và điểm PassMark → <b>Lưu bảng điểm</b>.</td></tr>
-    <tr><td>Máy đổi tên (ví dụ PC-17 thành PC-47)</td><td><b>+ Thêm máy</b> với tên mới và cùng cấu hình, ghi tên cũ vào “Ghi chép thêm”, rồi xoá máy tên cũ.</td></tr>
-    <tr><td>Ghi nhầm một lượt bàn giao</td><td>Tab <a href="#luan-chuyen">Luân chuyển</a> (hoặc lịch sử trong chi tiết máy) → <b>Sửa</b> hoặc <b>Xoá</b> ở dòng đó.</td></tr>
-    <tr><td>Tìm xem một người đang dùng máy nào</td><td>Gõ tài khoản vào ô tìm kiếm ở tab <a href="#may">Máy tính &amp; xếp hạng</a>. Muốn xem cả các máy người đó từng dùng: tìm ở tab Luân chuyển.</td></tr>
-  </tbody></table></div>
+  <h3 id="hd-tim">2. Tìm máy hoặc người dùng</h3>
+  <ul>
+    <li>Tab <a href="#may">Máy tính &amp; xếp hạng</a> liệt kê mọi máy, mặc định từ điểm cao xuống thấp.</li>
+    <li>Gõ vào ô tìm kiếm: tên máy, tài khoản người dùng, CPU, card màn hình… Gõ không dấu cũng được.</li>
+    <li>Lọc theo <b>bộ phận</b>, theo phân loại <b>A–D</b>, hoặc đánh dấu <b>Chỉ máy cần xử lý</b>. Đổi thứ tự ở ô <b>Điểm cao → thấp</b>: theo tên máy, bộ phận, người dùng, số cảnh báo…</li>
+    <li>Dải màu xanh phía trên cho biết tổng số máy và tỷ lệ A–D. Bấm các ô số liệu trong dải (máy cần xử lý, máy đã bàn giao…) để lọc nhanh.</li>
+    <li>Bấm vào một dòng để xem chi tiết máy đó.</li>
+  </ul>
 
   <h3 id="hd-xh">3. Đọc bảng xếp hạng</h3>
   <ul>
-    <li><b>Điểm</b> (0–100) = CPU × <b data-gw="cpu">40%</b> + card đồ hoạ × <b data-gw="vga">30%</b> + RAM × <b data-gw="ram">20%</b> + SSD × <b data-gw="ssd">10%</b>. Điểm CPU và card = benchmark PassMark của máy ÷ benchmark cao nhất trong bảng × 100; điểm RAM và SSD tính theo bậc dung lượng.</li>
-    <li><b>Phân loại:</b> <span class="chip cA">A</span> từ <b data-gc="A">80</b> điểm, <span class="chip cB">B</span> từ <b data-gc="B">65</b>, <span class="chip cC">C</span> từ <b data-gc="C">50</b>, <span class="chip cD">D</span> dưới <b data-gc="C">50</b> – nên ưu tiên thay hoặc nâng cấp.</li>
-    <li><b>Hạng 1</b> là máy mạnh nhất; máy cùng điểm thì cùng hạng. Đổi cách sắp xếp ở ô “Điểm cao → thấp”.</li>
-    <li>Số đỏ ở cột <b>Cảnh báo</b> là số việc cần xử lý: Windows hết hỗ trợ, RAM chạy chậm hơn thanh (cần bật XMP), RAM 1 thanh, ổ C gần đầy, cần quét lại… Bấm ô <b>máy cần xử lý</b> trên dải màu xanh để lọc nhanh, hoặc xem gom nhóm ở tab <a href="#thong-ke">Thống kê</a>.</li>
-    <li>Nhãn <span class="tag">đã bàn giao</span>: máy đã đổi người so với lúc quét – nên quét lại cấu hình khi tiện.</li>
-    <li>Trong chi tiết máy, <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
+    <li><b>Điểm</b> (0–100) = CPU × <b data-gw="cpu">40%</b> + card đồ hoạ × <b data-gw="vga">30%</b> + RAM × <b data-gw="ram">20%</b> + SSD × <b data-gw="ssd">10%</b>. Điểm CPU và card tính theo benchmark PassMark so với linh kiện mạnh nhất trong bảng điểm; điểm RAM và SSD tính theo dung lượng.</li>
+    <li><b>Phân loại:</b> <span class="chip cA">A</span> từ <b data-gc="A">80</b> điểm, <span class="chip cB">B</span> từ <b data-gc="B">65</b>, <span class="chip cC">C</span> từ <b data-gc="C">50</b>, <span class="chip cD">D</span> dưới <b data-gc="C">50</b> – máy yếu, nên ưu tiên nâng cấp hoặc thay.</li>
+    <li><b>Hạng 1</b> là máy mạnh nhất; máy cùng điểm thì cùng hạng.</li>
+    <li>Cột <b>Người sử dụng</b> là người đang dùng máy; <i>— trống —</i> là máy chưa có người dùng. Nhãn <span class="tag">đã bàn giao</span>: máy đã đổi người so với lúc quét cấu hình. Nhãn <span class="tag">Trong kho</span>, <span class="tag">Đang sửa</span>, <span class="tag">Thanh lý</span> là trạng thái của máy.</li>
+    <li>Số đỏ <span class="wn">2</span> ở cột <b>Cảnh báo</b> là số việc cần xử lý của máy – xem mục 5.</li>
+    <li><span class="red">Thiếu benchmark</span>: CPU hoặc card của máy chưa có trong bảng điểm nên chưa tính được điểm.</li>
   </ul>
 
-  <h3 id="hd-kh">4. Kế hoạch bàn giao và theo dõi tiến độ</h3>
+  <h3 id="hd-ct">4. Xem chi tiết một máy</h3>
+  <p>Bấm vào một máy, khung chi tiết mở ra bên phải:</p>
   <ul>
-    <li>Ghi trước một lượt với Trạng thái <b>Kế hoạch</b> và ngày dự kiến. Người dùng của máy chưa đổi.</li>
-    <li>Tab <a href="#luan-chuyen">Luân chuyển</a> có các ô số liệu: lượt đã bàn giao, trong tháng này, số máy đã đổi người, kế hoạch chưa làm, trễ hạn. Bấm vào ô để lọc danh sách.</li>
-    <li>Làm xong: bấm <b>Xong</b> – lượt chuyển thành <span class="stb s-ok">Đã bàn giao</span> với ngày là hôm nay (bấm <b>Sửa</b> nếu cần đổi ngày).</li>
-    <li>Không làm nữa: bấm <b>Huỷ</b> – dòng bị gạch ngang; bấm <b>Khôi phục</b> để lấy lại thành kế hoạch.</li>
-    <li>Kế hoạch đã quá ngày mà chưa bấm Xong hiện nhãn <span class="stb s-late">Trễ hạn</span>, và máy đó có thêm một cảnh báo.</li>
+    <li><b>Người sử dụng hiện tại</b>, nhận máy từ ngày nào và máy đã đổi người mấy lần.</li>
+    <li><b>Điểm và hạng</b>, kèm điểm từng phần CPU, card đồ hoạ, RAM, SSD – thấy ngay máy yếu ở đâu.</li>
+    <li><b>Cấu hình</b>: hãng, hệ điều hành, CPU, RAM, card, ổ cứng, màn hình, ngày quét. <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
+    <li><b>Cần xử lý</b>: các cảnh báo của máy (mục 5).</li>
+    <li><b>Lịch sử bàn giao</b>: dòng đầu là người dùng lúc quét cấu hình, sau đó là từng lượt bàn giao theo thời gian.</li>
+  </ul>
+  <p>Đóng khung bằng nút × hoặc phím <kbd>Esc</kbd>.</p>
+
+  <h3 id="hd-cb">5. Ý nghĩa các cảnh báo</h3>
+  <div class="scroll"><table class="stack sit"><thead><tr><th>Cảnh báo</th><th>Ý nghĩa</th></tr></thead><tbody>
+    <tr><td>Windows 10 hết hỗ trợ → nâng Windows 11</td><td>Microsoft đã ngừng cập nhật bảo mật cho Windows 10 từ 10/2025. Máy cần nâng lên Windows 11.</td></tr>
+    <tr><td>Win 11 …H2 hết hỗ trợ → cập nhật …H2</td><td>Bản Windows 11 trên máy đã hết hạn cập nhật; cần cập nhật lên bản mới hơn.</td></tr>
+    <tr><td>RAM … MHz đang chạy … MHz → bật XMP</td><td>RAM đang chạy chậm hơn tốc độ của thanh RAM. Bật XMP trong BIOS (hoặc thay thanh cho đồng bộ) để RAM chạy đúng tốc độ.</td></tr>
+    <tr><td>RAM 1 thanh (single-channel)</td><td>Máy chỉ có một thanh RAM nên tốc độ truyền dữ liệu chỉ bằng một nửa; nên thêm một thanh cùng loại.</td></tr>
+    <tr><td>RAM … GB thấp → nâng … GB</td><td>Dung lượng RAM ít so với nhu cầu công việc; nên nâng thêm.</td></tr>
+    <tr><td>Ổ C: đã dùng …% → dọn / mở rộng</td><td>Ổ cài Windows sắp đầy, máy dễ chậm hoặc lỗi; cần dọn bớt hoặc mở rộng.</td></tr>
+    <tr><td>VGA đời … · CPU đời …</td><td>Card màn hình hoặc CPU ra mắt từ năm ghi trong cảnh báo – linh kiện đã cũ, nên ưu tiên khi nâng cấp hoặc thay máy.</td></tr>
+    <tr><td>Số liệu quét … → quét lại</td><td>Thông tin cấu hình đã cũ (quá 60 ngày) hoặc máy vừa thay linh kiện; cần quét lại cấu hình máy.</td></tr>
+    <tr><td>Service Tag/UUID trùng lô HP OMEN</td><td>Ghi chú kỹ thuật: các máy HP OMEN cùng lô có mã máy giống nhau nên được nhận diện theo số serial ổ SSD. Không cần xử lý.</td></tr>
+    <tr><td>Kế hoạch bàn giao trễ hạn</td><td>Có lượt bàn giao đã lên lịch nhưng đã quá ngày mà chưa làm.</td></tr>
+  </tbody></table></div>
+  <p>Tab <a href="#thong-ke">Thống kê</a>, mục <b>Việc cần xử lý</b>, gom các máy theo từng loại cảnh báo.</p>
+
+  <h3 id="hd-lc">6. Sổ luân chuyển</h3>
+  <ul>
+    <li>Tab <a href="#luan-chuyen">Luân chuyển</a>: mỗi dòng là một lượt bàn giao máy – ngày, máy, từ người nào sang người nào, lý do, ghi chú. Lượt mới nhất ở trên cùng.</li>
+    <li>Trạng thái: <span class="stb s-ok">Đã bàn giao</span> đã làm xong; <span class="stb s-pl">Kế hoạch</span> đã lên lịch, chưa làm; <span class="stb s-late">Trễ hạn</span> kế hoạch đã quá ngày; <span class="stb s-cx">Huỷ</span> không làm nữa.</li>
+    <li>Bấm các ô số liệu phía trên (lượt đã bàn giao, trong tháng này, kế hoạch, trễ hạn…) để lọc danh sách.</li>
+    <li>Muốn biết một người từng dùng những máy nào: gõ tài khoản của người đó vào ô tìm kiếm của tab này. Bấm tên máy để mở chi tiết.</li>
   </ul>
 
-  <h3 id="hd-sua">5. Sửa thông tin máy, thêm máy, bảng điểm</h3>
+  <h3 id="hd-tk">7. Thống kê và bảng điểm</h3>
   <ul>
-    <li>Bấm vào máy → <b>Sửa thông tin máy</b>: sửa được mọi ô trừ tên máy. Các ô Bộ phận, Hãng / Model, CPU, Nhân / Luồng, Hệ điều hành, RAM, Card, VRAM, SSD, Ổ cứng, Số màn hình, Màn hình là danh sách chọn; chọn CPU hoặc card có trong bảng điểm thì Nhân / Luồng và VRAM tự điền. “Người dùng lúc quét” là mốc ban đầu – chỉ sửa khi quét lại cấu hình.</li>
-    <li><b>+ Thêm máy</b> cho máy mới; tên máy không được trùng.</li>
-    <li>Tab <a href="#tham-so">Bảng điểm</a>: đổi trọng số (tổng phải bằng 100%), ngưỡng A/B/C, thêm hoặc sửa CPU và card. Bấm <b>Lưu bảng điểm</b> – toàn bộ điểm và hạng tính lại ngay; <b>Bỏ thay đổi</b> nếu sửa nhầm.</li>
+    <li>Tab <a href="#thong-ke">Thống kê</a>: số máy và điểm trung bình theo bộ phận, danh sách việc cần xử lý (bấm tên máy để mở), số máy theo hệ điều hành, RAM, card, CPU, số màn hình và trạng thái.</li>
+    <li>Tab <a href="#tham-so">Bảng điểm</a>: trọng số, ngưỡng phân loại và điểm benchmark của từng CPU, card – cho biết điểm được tính thế nào.</li>
   </ul>
 
-  <h3 id="hd-xuat">6. Xuất dữ liệu và file Excel</h3>
+  <h3 id="hd-csv">8. Tải về Excel</h3>
   <ul>
-    <li>Nút <b>Tải CSV</b> ở tab Máy tính tải danh sách máy kèm người dùng hiện tại, điểm và hạng; ở tab Luân chuyển tải toàn bộ sổ bàn giao. Mở file bằng Excel.</li>
-    <li>Nút <b>Sao lưu</b> ở góc trên tải toàn bộ dữ liệu (máy, sổ bàn giao, bảng điểm) ra một file .json – dùng để cất giữ và chuyển sang máy khác (mục 7).</li>
-    <li>Trang này và file Excel tổng hợp <b>không tự đồng bộ</b>. Nên dùng trang này làm nơi ghi chính; khi cần file Excel mới, tải CSV hoặc đưa file sao lưu .json cho Claude chép vào file Excel.</li>
+    <li>Bấm <b>Tải CSV</b> ở tab Máy tính &amp; xếp hạng (danh sách máy, người dùng, điểm, hạng) hoặc ở tab Luân chuyển (toàn bộ sổ bàn giao), rồi mở file bằng Excel.</li>
   </ul>
-
-  <h3 id="hd-luu">7. Dữ liệu lưu ở đâu, sao lưu và lưu ý</h3>
-  <ul>
-    <li>Dữ liệu nằm <b>trong trình duyệt của máy đang mở trang</b>. Trang chỉ gửi dữ liệu đi khi bạn bấm <b>Xuất bản</b>, và khi đó dữ liệu đã được mã hoá bằng mật khẩu.</li>
-    <li>Bấm <b>Sao lưu</b> để tải file .json chứa toàn bộ dữ liệu. Nên sao lưu sau mỗi lần sửa nhiều và cất file vào thư mục riêng. Dòng chữ dưới tiêu đề cho biết lần sao lưu gần nhất và nhắc khi có thay đổi chưa sao lưu.</li>
-    <li>Chuyển sang máy khác: <b>Sao lưu</b> ở máy cũ → mở trang trên máy mới → <b>Nạp dữ liệu</b> → chọn file .json. Nạp file sẽ <b>thay toàn bộ</b> dữ liệu đang có trong trình duyệt đó. Hai máy không tự đồng bộ với nhau, nên chỉ ghi chép ở một máy.</li>
-    <li>Xoá dữ liệu duyệt web (cookie và dữ liệu trang web) hoặc dùng cửa sổ ẩn danh thì mất dữ liệu – khi đó nạp lại file sao lưu gần nhất.</li>
-    <li>File sao lưu có tên tài khoản của nhân viên: không đưa file lên GitHub, không gửi ra ngoài công ty.</li>
-    <li><b>Xoá máy</b> hoặc <b>xoá lượt bàn giao</b> không hoàn tác được, trừ khi nạp lại một file sao lưu cũ. Xoá máy không xoá các lượt bàn giao của máy đó.</li>
-    <li>Muốn mở chế độ người xem để kiểm tra: mở link trang trong cửa sổ ẩn danh (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>).</li>
-    <li>Phím tắt: <kbd>Esc</kbd> đóng khung chi tiết hoặc hộp thoại; <kbd>Tab</kbd> tới một dòng trong bảng rồi <kbd>Enter</kbd> để mở máy.</li>
-  </ul>
+  <p class="note">Thấy thông tin chưa đúng (người dùng, bộ phận, cấu hình…)? Hãy báo người quản lý – trang này chỉ để xem.</p>
 </div></div></section>
 </main>
 
@@ -316,7 +315,7 @@ function renderMay(){
   let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,m.scanUser,m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status].join(' ')).includes(q)));
   const by={score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>nat(a.user||'~',b.user||'~'),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||'')};
   list.sort(by[f.sort]);
-  $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+' · bấm vào một dòng để xem chi tiết và bàn giao máy';
+  $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+(S.ro?' · bấm vào một dòng để xem chi tiết máy':' · bấm vào một dòng để xem chi tiết và bàn giao máy');
   $('#tb').innerHTML=list.length?list.map(m=>`<tr data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b><small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
     :`<tr><td colspan="11" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
 }
@@ -331,7 +330,7 @@ function renderRot(){
   const q=fold(rf.q).trim();
   const list=[...R].reverse().filter(r=>(rf.s==='all'||(rf.s==='done'&&!r.status)||(rf.s==='plan'&&r.status==='Kế hoạch')||(rf.s==='late'&&r.late)||(rf.s==='cx'&&r.status==='Huỷ'))&&(!q||fold([r.machine,r.from,r.newUser,r.reason,r.note].join(' ')).includes(q)));
   $('#rtb').innerHTML=list.length?list.map(r=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num">${fmtD(r.date)}</td><td><button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button></td><td>${esc(r.from)||'<i class="mute">trống</i>'}</td><td><b>${esc(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
-    :`<tr><td colspan="8" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
+    :`<tr><td colspan="8" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':S.ro?'Chưa có lượt bàn giao nào. Người dùng của mỗi máy là người dùng lúc quét cấu hình.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
 }
 
 function bars(title,entries){const mx=Math.max(1,...entries.map(e=>e[1]));return `<div><h3>${esc(title)}</h3>${entries.map(([l,n])=>`<div class="brow"><span>${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b class="num">${n}</b></div>`).join('')}</div>`}
