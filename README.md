@@ -1,4 +1,4 @@
-# Quản lý máy tính
+# Quản lý máy tính Song Anh
 
 Trang web quản lý máy tính văn phòng: xếp hạng cấu hình, người đang dùng từng máy, sổ bàn giao máy, bảng điểm và thống kê.
 
