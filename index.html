@@ -23,6 +23,7 @@ h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-
 h1{font-size:clamp(28px,3.4vw,40px)}h2{font-size:24px}h3{font-size:17px;margin:0 0 10px}
 .band{padding:clamp(16px,2.6vw,30px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+#ntb input{min-height:38px;padding:6px 10px;min-width:200px}
 .brand{display:flex;gap:16px;align-items:center}.brand img{height:72px;width:auto;flex:none}
 @media(max-width:600px){.brand img{height:52px}}
 .st{font-size:14px;color:var(--mute);margin:6px 0 0}.st.warn{color:var(--red)}
@@ -58,7 +59,7 @@ th{text-align:left;font:600 13px Inter,sans-serif;color:var(--mute);border-botto
 td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:middle}
 tbody tr[data-act]{cursor:pointer}tbody tr[data-act]:hover{background:var(--soft)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td small{display:block;color:var(--mute);font-size:13px}
+td small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 .mute{color:var(--mute)}.red{color:var(--red);font-weight:600}
 .chip{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font:700 14px "Space Grotesk",sans-serif;flex:none}
 .cA{background:var(--ink);color:var(--bg)}.cB{background:var(--field);color:var(--fink)}.cC{border:1.5px solid var(--ink)}.cD{border:1.5px solid var(--red);color:var(--red)}
@@ -115,7 +116,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px
 .sit td:first-child{font-weight:600;width:32%}.sit td{vertical-align:top;font-size:15px}
 kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
 .hint{margin:0;font-size:13px}.other{margin-top:6px}
-.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro) [data-act=lock],body:not(.locked) [data-act=unlock]{display:none!important}
+.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.ro [data-act=editname],.ro .edonly,.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro) [data-act=lock],body:not(.locked) [data-act=unlock]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.dist span{transition:none}}
 @media(max-width:600px){.sum{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.tools select{flex:1 1 40%}.big{font-size:64px}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
@@ -129,7 +130,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Xuất bản</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
 </div></header>
 <nav class="tabs" aria-label="Mục">
-  <a href="#may">Máy tính &amp; xếp hạng</a><a href="#luan-chuyen">Luân chuyển</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
+  <a href="#may">Máy tính &amp; xếp hạng</a><a href="#luan-chuyen">Luân chuyển</a><a href="#nhan-vien">Nhân viên</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
 </nav>
 
 <main>
@@ -141,11 +142,11 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <select id="dept" aria-label="Bộ phận"><option value="">Mọi bộ phận</option></select>
       <div class="seg" id="clsf" role="group" aria-label="Phân loại"><button data-c="" aria-pressed="true">Tất cả</button><button data-c="A" aria-pressed="false">A</button><button data-c="B" aria-pressed="false">B</button><button data-c="C" aria-pressed="false">C</button><button data-c="D" aria-pressed="false">D</button></div>
       <label class="chk"><input type="checkbox" id="warn"> Chỉ máy cần xử lý</label>
-      <select id="sort" aria-label="Sắp xếp"><option value="score">Điểm cao → thấp</option><option value="name">Tên máy</option><option value="dept">Bộ phận</option><option value="user">Người dùng</option><option value="warn">Nhiều cảnh báo nhất</option><option value="scan">Quét lâu nhất</option></select>
+      <select id="sort" aria-label="Sắp xếp"><option value="score">Điểm cao → thấp</option><option value="name">Tên máy</option><option value="dept">Bộ phận</option><option value="user">Người dùng (tài khoản)</option><option value="hoten">Họ tên</option><option value="warn">Nhiều cảnh báo nhất</option><option value="scan">Quét lâu nhất</option></select>
       <button class="btn" data-act="csvm">Tải CSV</button>
     </div>
     <p class="cnt" id="cnt"></p>
-    <div class="scroll"><table class="stack"><thead><tr><th class="num">Hạng</th><th>Máy</th><th>Người sử dụng</th><th>Bộ phận</th><th>Điểm</th><th>CPU</th><th class="num">RAM</th><th>Card màn hình</th><th class="num">SSD</th><th>Hệ điều hành</th><th class="num">Cảnh báo</th></tr></thead><tbody id="tb"><tr><td colspan="11" class="empty">Đang tải dữ liệu…</td></tr></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th class="num">Hạng</th><th>Máy</th><th>Người sử dụng</th><th>Họ tên</th><th>Bộ phận</th><th>Điểm</th><th>CPU</th><th class="num">RAM</th><th>Card màn hình</th><th class="num">SSD</th><th>Hệ điều hành</th><th class="num">Cảnh báo</th></tr></thead><tbody id="tb"><tr><td colspan="12" class="empty">Đang tải dữ liệu…</td></tr></tbody></table></div>
   </div></div>
 </section>
 
@@ -159,6 +160,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <button class="btn" data-act="csvr">Tải CSV</button>
   </div>
   <div class="scroll"><table class="stack"><thead><tr><th class="num">Ngày</th><th>Máy</th><th>Từ người dùng</th><th>Sang người dùng</th><th>Lý do</th><th>Trạng thái</th><th>Ghi chú</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div>
+</div></div></section>
+
+<section id="v-nhan-vien" hidden><div class="band"><div class="wrap">
+  <h2>Nhân viên</h2>
+  <p class="mute" style="max-width:72ch">Mỗi dòng là một tài khoản người dùng máy, kèm họ tên thật và máy đang dùng.<span class="edonly"> Gõ họ tên vào ô rồi bấm <kbd>Enter</kbd> hoặc <kbd>Tab</kbd> sang ô tiếp theo – trang tự lưu. Xoá hết chữ trong ô để bỏ họ tên.</span></p>
+  <div class="tools" style="margin-top:12px"><input type="search" id="nq" placeholder="Tìm tài khoản, họ tên, tên máy…" aria-label="Tìm nhân viên"><label class="chk"><input type="checkbox" id="nmiss"> Chỉ người chưa có họ tên</label><span class="mute edonly" id="nst" role="status"></span></div>
+  <p class="cnt" id="ncnt"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Đang dùng máy</th><th>Bộ phận</th></tr></thead><tbody id="ntb"></tbody></table></div>
 </div></div></section>
 
 <section id="v-thong-ke" hidden><div class="band"><div class="wrap" id="sv"></div></div></section>
@@ -179,7 +188,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <h3 id="hd-tim">2. Tìm máy hoặc người dùng</h3>
   <ul>
     <li>Tab <a href="#may">Máy tính &amp; xếp hạng</a> liệt kê mọi máy, mặc định từ điểm cao xuống thấp.</li>
-    <li>Gõ vào ô tìm kiếm: tên máy, tài khoản người dùng, CPU, card màn hình… Gõ không dấu cũng được.</li>
+    <li>Gõ vào ô tìm kiếm: tên máy, tài khoản hoặc họ tên người dùng, CPU, card màn hình… Gõ không dấu cũng được.</li>
+    <li>Tab <a href="#nhan-vien">Nhân viên</a> liệt kê mọi người dùng: tài khoản, họ tên và máy đang dùng.</li>
     <li>Lọc theo <b>bộ phận</b>, theo phân loại <b>A–D</b>, hoặc đánh dấu <b>Chỉ máy cần xử lý</b>. Đổi thứ tự ở ô <b>Điểm cao → thấp</b>: theo tên máy, bộ phận, người dùng, số cảnh báo…</li>
     <li>Dải màu xanh phía trên cho biết tổng số máy và tỷ lệ A–D. Bấm các ô số liệu trong dải (máy cần xử lý, máy đã bàn giao…) để lọc nhanh.</li>
     <li>Bấm vào một dòng để xem chi tiết máy đó.</li>
@@ -190,7 +200,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <li><b>Điểm</b> (0–100) = CPU × <b data-gw="cpu">40%</b> + card đồ hoạ × <b data-gw="vga">30%</b> + RAM × <b data-gw="ram">20%</b> + SSD × <b data-gw="ssd">10%</b>. Điểm CPU và card tính theo benchmark PassMark so với linh kiện mạnh nhất trong bảng điểm; điểm RAM và SSD tính theo dung lượng.</li>
     <li><b>Phân loại:</b> <span class="chip cA">A</span> từ <b data-gc="A">80</b> điểm, <span class="chip cB">B</span> từ <b data-gc="B">65</b>, <span class="chip cC">C</span> từ <b data-gc="C">50</b>, <span class="chip cD">D</span> dưới <b data-gc="C">50</b> – máy yếu, nên ưu tiên nâng cấp hoặc thay.</li>
     <li><b>Hạng 1</b> là máy mạnh nhất; máy cùng điểm thì cùng hạng.</li>
-    <li>Cột <b>Người sử dụng</b> là người đang dùng máy; <i>— trống —</i> là máy chưa có người dùng. Nhãn <span class="tag">đã bàn giao</span>: máy đã đổi người so với lúc quét cấu hình. Nhãn <span class="tag">Trong kho</span>, <span class="tag">Đang sửa</span>, <span class="tag">Thanh lý</span> là trạng thái của máy.</li>
+    <li>Cột <b>Người sử dụng</b> là tài khoản đăng nhập của người đang dùng máy, cột <b>Họ tên</b> là tên thật của người đó; <i>— trống —</i> là máy chưa có người dùng. Nhãn <span class="tag">đã bàn giao</span>: máy đã đổi người so với lúc quét cấu hình. Nhãn <span class="tag">Trong kho</span>, <span class="tag">Đang sửa</span>, <span class="tag">Thanh lý</span> là trạng thái của máy.</li>
     <li>Số đỏ <span class="wn">2</span> ở cột <b>Cảnh báo</b> là số việc cần xử lý của máy – xem mục 5.</li>
     <li><span class="red">Thiếu benchmark</span>: CPU hoặc card của máy chưa có trong bảng điểm nên chưa tính được điểm.</li>
   </ul>
@@ -198,7 +208,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <h3 id="hd-ct">4. Xem chi tiết một máy</h3>
   <p>Bấm vào một máy, khung chi tiết mở ra bên phải:</p>
   <ul>
-    <li><b>Người sử dụng hiện tại</b>, nhận máy từ ngày nào và máy đã đổi người mấy lần.</li>
+    <li><b>Người sử dụng hiện tại</b> (họ tên và tài khoản), nhận máy từ ngày nào và máy đã đổi người mấy lần.</li>
     <li><b>Điểm và hạng</b>, kèm điểm từng phần CPU, card đồ hoạ, RAM, SSD – thấy ngay máy yếu ở đâu.</li>
     <li><b>Cấu hình</b>: hãng, hệ điều hành, CPU, RAM, card, ổ cứng, màn hình, ngày quét. <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
     <li><b>Cần xử lý</b>: các cảnh báo của máy (mục 5).</li>
@@ -261,7 +271,7 @@ const nat=(a,b)=>String(a).localeCompare(String(b),'vi',{numeric:true});
 const REASONS=['Luân chuyển','Nhân viên mới','Nghỉ việc','Thu hồi về kho','Cấp mới','Khác'];
 const MSTAT=['Đang dùng','Trong kho','Đang sửa','Thanh lý'];
 const EMPTYP={w:{cpu:.4,vga:.3,ram:.2,ssd:.1},cls:{A:80,B:65,C:50},cpu:[],vga:[],ram:[[0,0],[8,20],[16,40],[32,70],[64,100]],ssd:[[0,10],[100,30],[200,50],[450,75],[900,100]]};
-const S={M:[],R:[],P:null,meta:{},ok:{m:0,r:0,p:0},db:null,dl:null,ro:false,view:'may',f:{q:'',dept:'',cls:'',warn:false,sort:'score'},rf:{q:'',s:'all'},sel:null,pw:null,D:null};
+const S={M:[],R:[],P:null,meta:{},ok:{m:0,r:0,p:0},db:null,dl:null,ro:false,view:'may',f:{q:'',dept:'',cls:'',warn:false,sort:'score'},rf:{q:'',s:'all'},pf:{q:'',miss:false},N:{},sel:null,pw:null,D:null};
 
 function step(t,x){let s=null;for(const [a,v] of [...(t||[])].sort((p,q)=>p[0]-q[0]))if(x>=a)s=v;return s}
 function compute(){
@@ -290,9 +300,14 @@ function compute(){
 }
 const chip=c=>c?`<span class="chip c${c}">${c}</span>`:'';
 const scoreCell=m=>m.score==null?'<span class="red">Thiếu benchmark</span>':`<div class="sc">${chip(m.cls)}<span class="bar"><i style="width:${Math.max(0,Math.min(100,m.score))}%"></i></span><b class="num">${m.score.toFixed(1)}</b></div>`;
+const nk=u=>String(u??'').trim().toLowerCase();
+const lastBlank=(x,y)=>(!x)-(!y)||nat(x||'',y||'');
+const hoTen=u=>u?S.N[nk(u)]||'':'';
+const uName=u=>u?esc(u)+(hoTen(u)?`<small>${esc(hoTen(u))}</small>`:''):'';
+const uIn=u=>u?esc(u)+(hoTen(u)?` <span class="mute">(${esc(hoTen(u))})</span>`:''):'';
 const userCell=m=>(m.user?esc(m.user):'<i class="mute">— trống —</i>')+(m.nchg?' <span class="tag">đã bàn giao</span>':'')+(m.status&&m.status!=='Đang dùng'?` <span class="tag">${esc(m.status)}</span>`:'');
 
-function render(){compute();renderTop();({may:renderMay,'luan-chuyen':renderRot,'thong-ke':renderStats,'tham-so':renderParams,'huong-dan':renderGuide})[S.view]();if(S.sel)renderSheet()}
+function render(){compute();renderTop();({may:renderMay,'luan-chuyen':renderRot,'nhan-vien':renderPeople,'thong-ke':renderStats,'tham-so':renderParams,'huong-dan':renderGuide})[S.view]();if(S.sel)renderSheet()}
 function renderGuide(){const P=S.P||EMPTYP;$$('[data-gw]').forEach(e=>e.textContent=r1(P.w[e.dataset.gw]*100)+'%');$$('[data-gc]').forEach(e=>e.textContent=P.cls[e.dataset.gc])}
 const fm=t=>new Date(t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
 function renderTop(){if(!S.ok.m)return;const d=S.D,mt=S.meta||{},st=$('#st'),n=`${d.L.length} máy · ${S.R.filter(r=>!r.status).length} lượt bàn giao`;
@@ -316,12 +331,12 @@ function renderMay(){
   const ds=[...new Set(L.map(m=>m.dept).filter(Boolean))].sort(nat),sel=$('#dept');
   if(sel.options.length-1!==ds.length||ds.some((d,i)=>sel.options[i+1].value!==d))sel.innerHTML='<option value="">Mọi bộ phận</option>'+ds.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join(''),sel.value=f.dept;
   const q=fold(f.q).trim();
-  let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,m.scanUser,m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status].join(' ')).includes(q)));
-  const by={score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>nat(a.user||'~',b.user||'~'),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||'')};
+  let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,hoTen(m.user),m.scanUser,hoTen(m.scanUser),m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status].join(' ')).includes(q)));
+  const by={score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>lastBlank(a.user,b.user)||nat(a.name,b.name),hoten:(a,b)=>lastBlank(hoTen(a.user),hoTen(b.user))||nat(a.name,b.name),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||'')};
   list.sort(by[f.sort]);
   $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+(S.ro?' · bấm vào một dòng để xem chi tiết máy':' · bấm vào một dòng để xem chi tiết và bàn giao máy');
-  $('#tb').innerHTML=list.length?list.map(m=>`<tr data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b><small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
-    :`<tr><td colspan="11" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
+  $('#tb').innerHTML=list.length?list.map(m=>`<tr data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b><small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(hoTen(m.user))}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
+    :`<tr><td colspan="12" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
 }
 
 const stBadge=r=>!r.status?'<span class="stb s-ok">Đã bàn giao</span>':r.status==='Huỷ'?'<span class="stb s-cx">Huỷ</span>':r.late?'<span class="stb s-late">Trễ hạn</span>':'<span class="stb s-pl">Kế hoạch</span>';
@@ -332,8 +347,8 @@ function renderRot(){
   $('#rsum').innerHTML=k(R.filter(r=>!r.status).length,'lượt đã bàn giao','done')+k(R.filter(r=>!r.status&&(r.date||'').startsWith(mon)).length,'trong tháng này','done')+k(new Set(R.filter(r=>!r.status).map(r=>r.machine)).size,'máy đã đổi người','done')+k(R.filter(r=>r.status==='Kế hoạch').length,'kế hoạch chưa làm','plan')+k(R.filter(r=>r.late).length,'kế hoạch trễ hạn','late',1);
   $$('#rst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===rf.s));
   const q=fold(rf.q).trim();
-  const list=[...R].reverse().filter(r=>(rf.s==='all'||(rf.s==='done'&&!r.status)||(rf.s==='plan'&&r.status==='Kế hoạch')||(rf.s==='late'&&r.late)||(rf.s==='cx'&&r.status==='Huỷ'))&&(!q||fold([r.machine,r.from,r.newUser,r.reason,r.note].join(' ')).includes(q)));
-  $('#rtb').innerHTML=list.length?list.map(r=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num">${fmtD(r.date)}</td><td><button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button></td><td>${esc(r.from)||'<i class="mute">trống</i>'}</td><td><b>${esc(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
+  const list=[...R].reverse().filter(r=>(rf.s==='all'||(rf.s==='done'&&!r.status)||(rf.s==='plan'&&r.status==='Kế hoạch')||(rf.s==='late'&&r.late)||(rf.s==='cx'&&r.status==='Huỷ'))&&(!q||fold([r.machine,r.from,hoTen(r.from),r.newUser,hoTen(r.newUser),r.reason,r.note].join(' ')).includes(q)));
+  $('#rtb').innerHTML=list.length?list.map(r=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num">${fmtD(r.date)}</td><td><button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button></td><td>${uName(r.from)||'<i class="mute">trống</i>'}</td><td><b>${uName(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
     :`<tr><td colspan="8" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':S.ro?'Chưa có lượt bàn giao nào. Người dùng của mỗi máy là người dùng lúc quét cấu hình.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
 }
 
@@ -383,16 +398,16 @@ function renderSheet(){
   const m=S.D.byM[S.sel],sh=$('#sheet');
   if(!m){closeSheet();return}
   const P=S.P||EMPTYP,part=(l,s,w)=>`<div class="part"><span>${l} <small class="mute">${r1(w*100)}%</small></span><span class="bar"><i style="width:${s??0}%"></i></span><b class="num">${s==null?'?':s}</b></div>`;
-  const cfg=[['Hãng / Model',m.model],['Hệ điều hành',m.os],['CPU',`${m.cpu||''}${m.cores?' · '+m.cores+' nhân/luồng':''}`],['RAM',`${m.ram??''} GB${m.ramDet?' · '+m.ramDet:''}`],['Card màn hình',`${m.vga||''}${m.vram?' · '+m.vram+' GB':''}`],['Ổ cứng',m.disk],['Màn hình',`${m.nmon??''}${m.mon?' · '+m.mon:''}`],['Trạng thái máy',m.status||'Đang dùng'],['Ngày quét',fmtD(m.scan)],['Người dùng lúc quét',m.scanUser||'—'],['Điểm 02/10',m.prev!=null?`${m.prev}${m.score!=null?` (nay ${m.score>=m.prev?'+':''}${r1(m.score-m.prev).toFixed(1)})`:''}`:'—']];
-  const li=r=>`<li class="${r.status==='Huỷ'?'cx':r.status?'pl':''}"><span class="d">${fmtD(r.date)||'—'}</span> · ${esc(r.from)||'<i>trống</i>'} → <b>${esc(r.newUser)||'— trống —'}</b> ${stBadge(r)}<br><span class="mute">${esc(r.reason)}${r.note?' · '+esc(r.note):''}</span><br>${rotBtns(r)}</li>`;
+  const cfg=[['Hãng / Model',m.model],['Hệ điều hành',m.os],['CPU',`${m.cpu||''}${m.cores?' · '+m.cores+' nhân/luồng':''}`],['RAM',`${m.ram??''} GB${m.ramDet?' · '+m.ramDet:''}`],['Card màn hình',`${m.vga||''}${m.vram?' · '+m.vram+' GB':''}`],['Ổ cứng',m.disk],['Màn hình',`${m.nmon??''}${m.mon?' · '+m.mon:''}`],['Trạng thái máy',m.status||'Đang dùng'],['Ngày quét',fmtD(m.scan)],['Người dùng lúc quét',m.scanUser?m.scanUser+(hoTen(m.scanUser)?' ('+hoTen(m.scanUser)+')':''):'—'],['Điểm 02/10',m.prev!=null?`${m.prev}${m.score!=null?` (nay ${m.score>=m.prev?'+':''}${r1(m.score-m.prev).toFixed(1)})`:''}`:'—']];
+  const li=r=>`<li class="${r.status==='Huỷ'?'cx':r.status?'pl':''}"><span class="d">${fmtD(r.date)||'—'}</span> · ${uIn(r.from)||'<i>trống</i>'} → <b>${uIn(r.newUser)||'— trống —'}</b> ${stBadge(r)}<br><span class="mute">${esc(r.reason)}${r.note?' · '+esc(r.note):''}</span><br>${rotBtns(r)}</li>`;
   sh.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mute" style="margin:4px 0 0">${esc(m.dept)} · ${esc(m.model)}</p></div><button class="x" data-act="close" aria-label="Đóng">×</button></div>
-  <div class="sec"><div class="lbl mute">Người sử dụng hiện tại</div><div class="who">${m.user?esc(m.user):'— trống —'}</div>
-  <p class="mute" style="margin:4px 0 10px">${m.since?`Nhận máy từ ${fmtD(m.since)} · đã đổi ${m.nchg} lần`:'Chưa bàn giao lần nào – đang lấy người dùng lúc quét'}</p><button class="btn pri" data-act="hand" data-n="${esc(m.name)}">Bàn giao máy này</button></div>
+  <div class="sec"><div class="lbl mute">Người sử dụng hiện tại</div><div class="who">${m.user?esc(hoTen(m.user)||m.user):'— trống —'}</div>${m.user&&hoTen(m.user)?`<p class="mute" style="margin:2px 0 0">Tài khoản: ${esc(m.user)}</p>`:''}
+  <p class="mute" style="margin:4px 0 10px">${m.since?`Nhận máy từ ${fmtD(m.since)} · đã đổi ${m.nchg} lần`:'Chưa bàn giao lần nào – đang lấy người dùng lúc quét'}</p><div class="acts"><button class="btn pri" data-act="hand" data-n="${esc(m.name)}">Bàn giao máy này</button>${m.user?`<button class="btn" data-act="editname" data-u="${esc(m.user)}">${hoTen(m.user)?'Sửa họ tên':'+ Thêm họ tên'}</button>`:''}</div></div>
   <div class="sec"><h3>${chip(m.cls)} ${m.score==null?'<span class="red">Thiếu benchmark</span>':`${m.score.toFixed(1)} điểm · hạng ${m.rank} / ${S.D.n}`}</h3><div class="parts">${part('CPU',m.sCpu,P.w.cpu)}${part('Card đồ hoạ',m.sVga,P.w.vga)}${part('RAM',m.sRam,P.w.ram)}${part('SSD',m.sSsd,P.w.ssd)}</div></div>
   <div class="sec"><h3>Cấu hình</h3><dl class="cfg">${cfg.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)||'—'}</dd>`).join('')}</dl></div>
   ${m.warns.length?`<div class="sec"><h3>Cần xử lý</h3><ul class="w">${m.warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
   ${m.memo?`<div class="sec"><h3>Ghi chép</h3><p style="margin:0;font-size:14px;white-space:pre-line">${esc(m.memo)}</p></div>`:''}
-  <div class="sec"><h3>Lịch sử bàn giao</h3><ol class="tl"><li><span class="d">${fmtD(m.scan)}</span> · mốc ban đầu: <b>${esc(m.scanUser)||'— trống —'}</b> <span class="mute">(người dùng lúc quét)</span></li>${m.hist.map(li).join('')}</ol></div>
+  <div class="sec"><h3>Lịch sử bàn giao</h3><ol class="tl"><li><span class="d">${fmtD(m.scan)}</span> · mốc ban đầu: <b>${uIn(m.scanUser)||'— trống —'}</b> <span class="mute">(người dùng lúc quét)</span></li>${m.hist.map(li).join('')}</ol></div>
   <div class="sec acts"><button class="btn" data-act="editm" data-n="${esc(m.name)}">Sửa thông tin máy</button><button class="btn dang" data-act="delm" data-n="${esc(m.name)}">Xoá máy</button></div>`;
 }
 function openSheet(n){S.sel=n;renderSheet();$('#sheet').classList.add('open');$('#scrim').hidden=false;$('#sheet .x')?.focus()}
@@ -409,7 +424,7 @@ function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML=''}
 function ask(text,ok,fn){modal('Xác nhận',`<p>${esc(text)}</p>`,fn,ok)}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
 function errMsg(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))return 'Bộ nhớ trình duyệt đã đầy – không lưu được.';return `Không lưu được (${e&&e.message||'lỗi'}).`}
-async function save(fn,msg){if(!S.db)return 'Trình duyệt đang chặn lưu dữ liệu – không lưu được.';try{await fn();toast(msg);return ''}catch(e){return errMsg(e)}}
+async function save(fn,msg){if(!S.db)return 'Trình duyệt đang chặn lưu dữ liệu – không lưu được.';try{await fn();if(msg)toast(msg);return ''}catch(e){return errMsg(e)}}
 
 function handForm(name,rot){
   const L=[...S.D.L].sort((a,b)=>nat(a.name,b.name)),pick=rot?rot.machine:name;
@@ -421,17 +436,20 @@ function handForm(name,rot){
   <label>Ngày<input type="date" name="date" value="${esc(rot?rot.date:today())}" required></label>
   <label>Lý do<select name="reason">${REASONS.map(r=>`<option${rot&&rot.reason===r?' selected':''}>${r}</option>`).join('')}</select></label>
   <label class="w">Người dùng mới<input name="newUser" list="ulist" autocomplete="off" value="${esc(rot?rot.newUser:'')}" placeholder="Để trống nếu thu hồi hoặc chưa có người thay"></label>
-  <datalist id="ulist">${users.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>
+  <label class="w">Họ tên người dùng mới<input name="newName" autocomplete="off" value="${esc(rot?hoTen(rot.newUser):'')}" placeholder="Tự điền nếu tài khoản đã có họ tên"></label>
+  <datalist id="ulist">${users.map(u=>`<option value="${esc(u)}"${hoTen(u)?` label="${esc(hoTen(u))}"`:''}>`).join('')}</datalist>
   <fieldset class="w"><legend>Trạng thái</legend><label class="rd"><input type="radio" name="status" value=""${!st?' checked':''}> Đã bàn giao</label><label class="rd"><input type="radio" name="status" value="Kế hoạch"${st==='Kế hoạch'?' checked':''}> Kế hoạch – chưa làm</label>${st==='Huỷ'?'<label class="rd"><input type="radio" name="status" value="Huỷ" checked> Huỷ</label>':''}</fieldset>
   <p class="w mute hint">Đã bàn giao: người dùng của máy đổi ngay. Kế hoạch: chỉ ghi lịch – bấm “Xong” ở tab Luân chuyển khi làm xong.</p>
   <label class="w">Ghi chú<input name="note" value="${esc(rot?rot.note:'')}"></label></div>`,async fd=>{
     const o={machine:fd.get('machine'),date:fd.get('date')||'',newUser:String(fd.get('newUser')||'').trim(),reason:fd.get('reason')||'',status:fd.get('status')||'',note:String(fd.get('note')||'').trim()};
     if(!o.machine)return 'Hãy chọn máy.';if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))return 'Hãy nhập ngày.';
     const m=S.D.byM[o.machine];if(!rot&&!o.status&&m&&o.newUser.toLowerCase()===(m.user||'').toLowerCase())return `Máy này đang do ${m.user||'— trống —'} dùng – chọn người khác.`;
-    if(rot)return save(()=>S.db.doc('rotations/'+rot.id).update(o),'Đã sửa lượt bàn giao');
-    return save(()=>S.db.collection('rotations').add({...o,createdAt:new Date().toISOString()}),`Đã ghi: ${o.machine} → ${o.newUser||'trống'}`);
+    const nn=String(fd.get('newName')||'').trim(),setN=async()=>{if(o.newUser&&nn&&nn!==hoTen(o.newUser))await DB.names({[o.newUser]:nn})};
+    if(rot)return save(async()=>{await S.db.doc('rotations/'+rot.id).update(o);await setN()},'Đã sửa lượt bàn giao');
+    return save(async()=>{await S.db.collection('rotations').add({...o,createdAt:new Date().toISOString()});await setN()},`Đã ghi: ${o.machine} → ${o.newUser||'trống'}`);
   },rot?'Lưu':'Ghi bàn giao');
   const sel=$('#mf [name=machine]'),info=()=>{const m=S.D.byM[sel.value];$('#hinfo').textContent=m?`Đang dùng: ${m.user||'— trống —'}${m.since?' · nhận từ '+fmtD(m.since):''} · bộ phận ${m.dept||'—'}`:''};sel.onchange=info;info();
+  const nu=$('#mf [name=newUser]'),nn=$('#mf [name=newName]');let auto=!nn.value;nu.addEventListener('input',()=>{if(auto||!nn.value){nn.value=hoTen(nu.value.trim());auto=true}});nn.addEventListener('input',()=>{auto=!nn.value});
 }
 const MF=[['name','Tên máy'],['dept','Bộ phận','pick'],['status','Trạng thái máy','sel'],['scanUser','Người dùng lúc quét (mốc)'],['model','Hãng / Model','pick','w'],['cpu','CPU','pick','w'],['cores','Nhân / Luồng','pick'],['os','Hệ điều hành','pick'],['ram','RAM (GB)','pickn'],['ramDet','Chi tiết RAM'],['vga','Card màn hình','pick'],['vram','VRAM (GB)','pickn'],['ssd','SSD – tổng (GB)','pickn'],['disk','Ổ cứng','pick'],['nmon','Số màn hình','pickn'],['scan','Ngày quét','date'],['mon','Màn hình','pick','w'],['note','Ghi chú / đề xuất (ngăn cách bằng dấu ;)','area','w'],['memo','Ghi chép thêm','area','w']];
 const PRESET={dept:['Concept','KC','KT','MEP','MKT','QA','QS'],ram:[8,16,32,48,64,96,128],vram:[2,4,6,8,10,12,16,24],ssd:[128,256,500,512,1000,1024,2048],nmon:[0,1,2,3,4]};
@@ -478,13 +496,14 @@ function giveCsv(name,data){download(name,data,'text/csv;charset=utf-8');toast('
 
 /* Lưu trữ: toàn bộ dữ liệu nằm trong localStorage của trình duyệt, không gửi đi đâu. */
 const KEY='quan-ly-may-tinh.v1';
-const blank=()=>({machines:{},rotations:{},params:null,meta:{}});
+const blank=()=>({machines:{},rotations:{},params:null,meta:{},names:{}});
 function readStore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')return {...blank(),...d}}catch(e){}return blank()}
 function writeStore(d){localStorage.setItem(KEY,JSON.stringify(d))}
-function loadAll(){const d=readStore();S.M=Object.entries(d.machines||{}).map(([k,v])=>({...v,name:v.name||k}));S.R=Object.entries(d.rotations||{}).map(([id,v])=>({...v,id}));S.P=d.params?structuredClone(d.params):null;S.meta=d.meta||{};S.ok={m:2,r:2,p:2}}
+function loadAll(){const d=readStore();S.M=Object.entries(d.machines||{}).map(([k,v])=>({...v,name:v.name||k}));S.R=Object.entries(d.rotations||{}).map(([id,v])=>({...v,id}));S.P=d.params?structuredClone(d.params):null;S.meta=d.meta||{};S.N=d.names||{};S.ok={m:2,r:2,p:2}}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function mut(fn){const d=readStore();fn(d);d.meta={...d.meta,savedAt:new Date().toISOString()};writeStore(d);loadAll();render()}
 const DB={
+  names:async o=>mut(d=>{d.names=d.names||{};for(const [k,v] of Object.entries(o)){const kk=nk(k),vv=String(v??'').trim();if(kk){if(vv)d.names[kk]=vv;else delete d.names[kk]}}}),
   doc(path){const [c,id]=path.split('/');return {
     set:async v=>mut(d=>{if(c==='config')d.params=v;else d[c][id]=v}),
     update:async v=>mut(d=>{if(!d[c][id])throw new Error('không tìm thấy bản ghi');d[c][id]={...d[c][id],...v}}),
@@ -494,7 +513,7 @@ const DB={
 const okP=p=>!!p&&typeof p==='object'&&p.w&&p.cls&&['cpu','vga','ram','ssd'].every(k=>Array.isArray(p[k]));
 function backup(){
   const d=readStore(),now=new Date().toISOString();
-  const out={app:'quan-ly-may-tinh',version:1,exportedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params};
+  const out={app:'quan-ly-may-tinh',version:1,exportedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params,names:d.names||{}};
   download(`quan-ly-may-tinh_sao-luu_${today()}.json`,JSON.stringify(out,null,1),'application/json');
   d.meta={...d.meta,backupAt:now};try{writeStore(d)}catch(e){}
   loadAll();render();toast('Đã tải file sao lưu – cất vào thư mục riêng, không đưa lên mạng.');
@@ -509,11 +528,13 @@ function parseBackup(text){
   const rs=Array.isArray(o.rotations)?o.rotations:obj(o.rotations)?Object.entries(o.rotations).map(([id,r])=>({id,...r})):[];
   for(const r of rs){if(!obj(r))continue;const {id,from,late,...v}=r;d.rotations[id||newId()]=v}
   if(o.params!=null&&!okP(o.params))throw new Error('bảng điểm trong file không đúng dạng');
-  d.params=o.params||null;return d;
+  d.params=o.params||null;
+  if(obj(o.names))for(const [k,v] of Object.entries(o.names))if(typeof v==='string'&&v.trim()&&nk(k))d.names[nk(k)]=v.trim();
+  return d;
 }
 /* Xuất bản cho người xem: mã hoá AES-GCM (khoá từ mật khẩu qua PBKDF2) rồi ghi file vào repo qua GitHub API. */
 const ENC='du-lieu-xem.enc',PWKEY='quan-ly-may-tinh.xem',PUBKEY='quan-ly-may-tinh.xuatban';
-const EDIT=new Set(['hand','addm','backup','import','publish','rdone','rcx','rplan','redit','rdel','editm','delm','padd','pdel','psave','pundo']);
+const EDIT=new Set(['hand','addm','backup','import','publish','rdone','rcx','rplan','redit','rdel','editm','delm','padd','pdel','psave','pundo','editname']);
 const REPO=(()=>{const h=location.hostname.match(/^([^.]+)\.github\.io$/i),s=location.pathname.split('/').filter(Boolean)[0];return h&&s?{owner:h[1],repo:s}:{owner:'BaoHuy-Dev',repo:'quan-ly-may-tinh'}})();
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s)};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -529,7 +550,7 @@ async function ghApi(tok,opt={}){
 const ghErr=s=>new Error(s===401?'Token sai hoặc đã hết hạn – tạo token mới trên GitHub.':s===403||s===404?`Token chưa có quyền ghi vào repo ${REPO.repo} – cần Contents: Read and write.`:s===409||s===422?'GitHub đang cập nhật file – thử lại sau vài giây.':`GitHub trả lỗi ${s}.`);
 async function publish(pw,tok){
   const d=readStore(),now=new Date().toISOString();
-  const body=await seal({app:'quan-ly-may-tinh',version:1,publishedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params},pw);
+  const body=await seal({app:'quan-ly-may-tinh',version:1,publishedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params,names:d.names||{}},pw);
   let sha;const g=await ghApi(tok);if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw ghErr(g.status);
   const p=await ghApi(tok,{method:'PUT',body:JSON.stringify({message:'Cập nhật dữ liệu xem '+today(),content:btoa(body),...(sha?{sha}:{})})});
   if(!p.ok)throw ghErr(p.status);
@@ -550,7 +571,7 @@ function pubForm(){
   },'Xuất bản');
   $('#pshow').onchange=e=>$$('#mf input[name=pw],#mf input[name=tok]').forEach(i=>i.type=e.target.checked?'text':'password');
 }
-function applyView(o){S.ro=true;document.body.classList.add('ro');document.body.classList.remove('locked');S.M=Array.isArray(o.machines)?o.machines:[];S.R=(Array.isArray(o.rotations)?o.rotations:[]).map((r,i)=>({...r,id:r.id||'r'+i}));S.P=okP(o.params)?o.params:null;S.meta={publishedAt:o.publishedAt};S.ok={m:2,r:2,p:2};render()}
+function applyView(o){S.ro=true;document.body.classList.add('ro');document.body.classList.remove('locked');S.M=Array.isArray(o.machines)?o.machines:[];S.R=(Array.isArray(o.rotations)?o.rotations:[]).map((r,i)=>({...r,id:r.id||'r'+i}));S.P=okP(o.params)?o.params:null;S.meta={publishedAt:o.publishedAt};S.N=o.names&&typeof o.names==='object'?o.names:{};S.ok={m:2,r:2,p:2};render()}
 async function unlock(pw,rem){let o;try{o=await unseal(S.enc,pw)}catch(e){return false}applyView(o);if(rem)try{localStorage.setItem(PWKEY,pw)}catch(e){}return true}
 function gate(msg){
   modal('Mở dữ liệu',`<p style="margin-top:0">Dữ liệu trên trang được khoá bằng mật khẩu. Nhập mật khẩu người quản lý đã gửi cho bạn.</p>
@@ -576,11 +597,30 @@ async function importFile(f){
   ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao)? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
 }
 function csvM(){const L=[...S.D.L].sort((a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name));
-  return toCsv(['Hạng','Phân loại','Điểm','Tên máy','Bộ phận','Người sử dụng hiện tại','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
-  L.map(m=>[m.rank??'',m.cls,m.score??'',m.name,m.dept,m.user,fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
-function csvR(){return toCsv(['Ngày','Máy','Từ người dùng','Sang người dùng','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map(r=>[fmtD(r.date),r.machine,r.from,r.newUser,r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']))}
+  return toCsv(['Hạng','Phân loại','Điểm','Tên máy','Bộ phận','Người sử dụng hiện tại','Họ tên','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
+  L.map(m=>[m.rank??'',m.cls,m.score??'',m.name,m.dept,m.user,hoTen(m.user),fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
+function csvR(){return toCsv(['Ngày','Máy','Từ người dùng','Họ tên (từ)','Sang người dùng','Họ tên (sang)','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map(r=>[fmtD(r.date),r.machine,r.from,hoTen(r.from),r.newUser,hoTen(r.newUser),r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']))}
 
-const VIEWS=['may','luan-chuyen','thong-ke','tham-so','huong-dan'];
+function people(){
+  const map=new Map(),add=(u,m)=>{u=String(u??'').trim();if(!u)return;const k=nk(u);if(!map.has(k))map.set(k,{k,acc:u,ms:[],dept:''});if(m){const p=map.get(k);p.ms.push(m.name);if(!p.dept)p.dept=m.dept||''}};
+  for(const m of S.D.L){if(m.user)add(m.user,m);add(m.scanUser)}
+  for(const r of S.R){add(r.newUser);add(r.from)}
+  for(const k of Object.keys(S.N))add(k);
+  return [...map.values()].map(p=>({...p,name:S.N[p.k]||''})).sort((a,b)=>nat(a.acc,b.acc));
+}
+function renderPeople(){
+  const all=people(),pf=S.pf,q=fold(pf.q).trim(),miss=all.filter(p=>!p.name).length;
+  const list=all.filter(p=>(!pf.miss||!p.name)&&(!q||fold([p.acc,p.name,p.ms.join(' '),p.dept].join(' ')).includes(q)));
+  $('#ncnt').textContent=`${all.length} người · ${miss?miss+' người chưa có họ tên':'đã đủ họ tên'}${list.length!==all.length?` · đang hiện ${list.length}`:''}`;
+  const fe=document.activeElement,fk=fe&&fe.closest&&fe.closest('#ntb')?fe.dataset.nk:null;
+  $('#ntb').innerHTML=list.length?list.map(p=>`<tr><td><b>${esc(p.acc)}</b></td><td>${S.ro?(esc(p.name)||'<i class="mute">—</i>'):`<input data-nk="${esc(p.k)}" value="${esc(p.name)}" placeholder="Nhập họ tên" aria-label="Họ tên của ${esc(p.acc)}" autocomplete="off">`}</td><td>${p.ms.map(n=>`<button class="lnk" data-act="open" data-n="${esc(n)}">${esc(n)}</button>`).join(', ')||'<i class="mute">—</i>'}</td><td>${esc(p.dept)}</td></tr>`).join('')
+    :`<tr><td colspan="4" class="empty">${all.length?'Không có ai khớp bộ lọc.':'Chưa có người dùng nào.'}</td></tr>`;
+  if(fk){const e=$$('#ntb input[data-nk]').find(i=>i.dataset.nk===fk);if(e){e.focus();const n=e.value.length;e.setSelectionRange(n,n)}}
+}
+async function saveName(i){const k=i.dataset.nk,v=i.value.trim();if((S.N[k]||'')===v)return;const msg=await save(()=>DB.names({[k]:v}),'');if(msg)toast(msg);else{const e=$('#nst');if(e)e.textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN')}}
+function nameForm(u){modal('Họ tên của '+u,`<div class="fg"><label class="w">Họ tên<input name="nm" value="${esc(hoTen(u))}" autocomplete="off" placeholder="VD: Nguyễn Văn A"></label><p class="w mute hint">Họ tên gắn với tài khoản ${esc(u)} và hiện ở mọi máy, mọi lượt bàn giao của tài khoản này. Để trống để xoá họ tên.</p></div>`,async fd=>save(()=>DB.names({[u]:String(fd.get('nm')||'').trim()}),'Đã lưu họ tên'))}
+
+const VIEWS=['may','luan-chuyen','nhan-vien','thong-ke','tham-so','huong-dan'];
 function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'may';VIEWS.forEach(v=>$('#v-'+v).hidden=v!==S.view);$$('.tabs a').forEach(a=>a.getAttribute('href')==='#'+S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S.ok.m)render()}
 window.addEventListener('hashchange',route);
 
@@ -607,6 +647,7 @@ document.addEventListener('click',async e=>{
   else if(a==='csvr'&&S.ok.m)giveCsv(`luan-chuyen-${today()}.csv`,csvR());
   else if(a==='backup'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');backup()}
   else if(a==='import')$('#imp').click();
+  else if(a==='editname')nameForm(t.dataset.u);
   else if(a==='publish'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');if(!S.M.length)return toast('Chưa có dữ liệu để xuất bản.');pubForm()}
   else if(a==='unlock')gate();
   else if(a==='lock'){try{localStorage.removeItem(PWKEY)}catch(e){}location.reload()}
@@ -621,6 +662,10 @@ $('#clsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#rst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rf.s=b.dataset.s;if(S.ok.m)render()});
 $('#q').addEventListener('input',e=>{S.f.q=e.target.value;if(S.ok.m)renderMay()});
 $('#rq').addEventListener('input',e=>{S.rf.q=e.target.value;if(S.ok.m)renderRot()});
+$('#nq').addEventListener('input',e=>{S.pf.q=e.target.value;if(S.ok.m)renderPeople()});
+$('#nmiss').addEventListener('change',e=>{S.pf.miss=e.target.checked;if(S.ok.m)renderPeople()});
+$('#ntb').addEventListener('focusout',e=>{const i=e.target.closest&&e.target.closest('input[data-nk]');if(i&&!S.ro)setTimeout(()=>saveName(i),0)});
+$('#ntb').addEventListener('keydown',e=>{const i=e.target.closest('input[data-nk]');if(!i||e.key!=='Enter')return;e.preventDefault();const all=$$('#ntb input[data-nk]'),n=all[all.indexOf(i)+1];if(n)n.focus();else i.blur()});
 $('#dept').addEventListener('change',e=>{S.f.dept=e.target.value;if(S.ok.m)render()});
 $('#sort').addEventListener('change',e=>{S.f.sort=e.target.value;if(S.ok.m)render()});
 $('#warn').addEventListener('change',e=>{S.f.warn=e.target.checked;if(S.ok.m)render()});
