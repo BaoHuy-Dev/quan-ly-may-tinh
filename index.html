@@ -111,6 +111,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px
 .sit td:first-child{font-weight:600;width:32%}.sit td{vertical-align:top;font-size:15px}
 kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
 .hint{margin:0;font-size:13px}.other{margin-top:6px}
+.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro) [data-act=lock],body:not(.locked) [data-act=unlock]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.dist span{transition:none}}
 @media(max-width:600px){.sum{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.tools select{flex:1 1 40%}.big{font-size:64px}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
@@ -121,7 +122,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band top"><div class="wrap">
   <div><h1>Quản lý máy tính</h1><p class="st" id="st">Đang tải dữ liệu…</p></div>
-  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="import">Nạp dữ liệu</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Xuất bản</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
 </div></header>
 <nav class="tabs" aria-label="Mục">
   <a href="#may">Máy tính &amp; xếp hạng</a><a href="#luan-chuyen">Luân chuyển</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
@@ -161,8 +162,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <section id="v-huong-dan" hidden><div class="band"><div class="wrap doc">
   <h2>Hướng dẫn sử dụng</h2>
   <p class="lead">Ba việc hay làm nhất: <b>ghi bàn giao</b> khi máy đổi người dùng, <b>xem máy nào mạnh hay yếu</b> ở bảng xếp hạng, và <b>xử lý cảnh báo</b> của từng máy. Mọi thay đổi được lưu ngay trong trình duyệt của máy đang mở trang.</p>
-  <p class="note">Lần đầu mở trang trên một máy: bấm <b>Nạp dữ liệu</b> và chọn file sao lưu (.json). Sau mỗi lần sửa nhiều, bấm <b>Sao lưu</b> để tải file mới – xem mục 7.</p>
-  <div class="jump scroll"><button class="btn sm" data-act="jump" data-to="hd-bg">Bàn giao máy</button><button class="btn sm" data-act="jump" data-to="hd-th">Tình huống thường gặp</button><button class="btn sm" data-act="jump" data-to="hd-xh">Đọc bảng xếp hạng</button><button class="btn sm" data-act="jump" data-to="hd-kh">Kế hoạch &amp; tiến độ</button><button class="btn sm" data-act="jump" data-to="hd-sua">Sửa máy &amp; bảng điểm</button><button class="btn sm" data-act="jump" data-to="hd-xuat">Xuất dữ liệu</button><button class="btn sm" data-act="jump" data-to="hd-luu">Sao lưu &amp; lưu ý</button></div>
+  <p class="note">Lần đầu mở trang trên một máy: bấm <b>Nạp dữ liệu</b> và chọn file sao lưu (.json). Sau mỗi lần sửa nhiều, bấm <b>Sao lưu</b> để tải file mới – xem mục 7. Muốn người khác xem được: bấm <b>Xuất bản</b> – xem mục 8.</p>
+  <div class="jump scroll"><button class="btn sm" data-act="jump" data-to="hd-bg">Bàn giao máy</button><button class="btn sm" data-act="jump" data-to="hd-th">Tình huống thường gặp</button><button class="btn sm" data-act="jump" data-to="hd-xh">Đọc bảng xếp hạng</button><button class="btn sm" data-act="jump" data-to="hd-kh">Kế hoạch &amp; tiến độ</button><button class="btn sm" data-act="jump" data-to="hd-sua">Sửa máy &amp; bảng điểm</button><button class="btn sm" data-act="jump" data-to="hd-xuat">Xuất dữ liệu</button><button class="btn sm" data-act="jump" data-to="hd-luu">Sao lưu &amp; lưu ý</button><button class="btn sm" data-act="jump" data-to="hd-xem">Cho người khác xem</button></div>
 
   <h3 id="hd-bg">1. Ghi bàn giao khi máy đổi người dùng</h3>
   <ol class="steps">
@@ -227,13 +228,37 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 
   <h3 id="hd-luu">7. Dữ liệu lưu ở đâu, sao lưu và lưu ý</h3>
   <ul>
-    <li>Dữ liệu chỉ nằm <b>trong trình duyệt của máy đang mở trang</b>, không gửi lên GitHub hay máy chủ nào. Người khác mở cùng đường link chỉ thấy trang trống; máy khác hoặc trình duyệt khác cũng vậy.</li>
+    <li>Dữ liệu nằm <b>trong trình duyệt của máy đang mở trang</b>. Trang chỉ gửi dữ liệu đi khi bạn bấm <b>Xuất bản</b> (mục 8), và khi đó dữ liệu đã được mã hoá bằng mật khẩu.</li>
     <li>Bấm <b>Sao lưu</b> để tải file .json chứa toàn bộ dữ liệu. Nên sao lưu sau mỗi lần sửa nhiều và cất file vào thư mục riêng. Dòng chữ dưới tiêu đề cho biết lần sao lưu gần nhất và nhắc khi có thay đổi chưa sao lưu.</li>
     <li>Chuyển sang máy khác: <b>Sao lưu</b> ở máy cũ → mở trang trên máy mới → <b>Nạp dữ liệu</b> → chọn file .json. Nạp file sẽ <b>thay toàn bộ</b> dữ liệu đang có trong trình duyệt đó. Hai máy không tự đồng bộ với nhau, nên chỉ ghi chép ở một máy.</li>
     <li>Xoá dữ liệu duyệt web (cookie và dữ liệu trang web) hoặc dùng cửa sổ ẩn danh thì mất dữ liệu – khi đó nạp lại file sao lưu gần nhất.</li>
     <li>File sao lưu có tên tài khoản của nhân viên: không đưa file lên GitHub, không gửi ra ngoài công ty.</li>
     <li><b>Xoá máy</b> hoặc <b>xoá lượt bàn giao</b> không hoàn tác được, trừ khi nạp lại một file sao lưu cũ. Xoá máy không xoá các lượt bàn giao của máy đó.</li>
+    <li>Muốn mở chế độ người xem để kiểm tra: mở link trang trong cửa sổ ẩn danh (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>).</li>
     <li>Phím tắt: <kbd>Esc</kbd> đóng khung chi tiết hoặc hộp thoại; <kbd>Tab</kbd> tới một dòng trong bảng rồi <kbd>Enter</kbd> để mở máy.</li>
+  </ul>
+
+  <h3 id="hd-xem">8. Cho người khác xem</h3>
+  <p>Người xem mở link trang, nhập <b>mật khẩu xem</b> là thấy danh sách máy, người dùng, sổ bàn giao và thống kê – <b>chỉ xem</b>, không sửa được. Dữ liệu được mã hoá bằng mật khẩu trước khi đưa lên GitHub; không có mật khẩu thì không đọc được.</p>
+  <p><b>Chuẩn bị một lần – tạo GitHub token</b> (cho phép trang ghi file dữ liệu vào repo):</p>
+  <ol class="steps">
+    <li>Đăng nhập github.com → ảnh đại diện góc phải → <b>Settings</b> → <b>Developer settings</b> (cuối menu bên trái) → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li>Token name: <i>quan-ly-may-tinh</i>. Expiration: chọn thời hạn, ví dụ 1 năm – hết hạn thì tạo token mới.</li>
+    <li>Repository access: <b>Only select repositories</b> → chọn <b>quan-ly-may-tinh</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents</b>: chọn <b>Read and write</b>.</li>
+    <li>Bấm <b>Generate token</b> và chép chuỗi bắt đầu bằng <i>github_pat_</i>.</li>
+  </ol>
+  <p><b>Xuất bản:</b></p>
+  <ol class="steps">
+    <li>Bấm <b>Xuất bản</b> ở góc trên.</li>
+    <li>Lần đầu: đặt <b>Mật khẩu xem</b> (ít nhất 8 ký tự, nên dài và khó đoán) và dán token. Hai thứ này được nhớ trong trình duyệt của máy bạn; các lần sau chỉ cần bấm Xuất bản.</li>
+    <li>Gửi link trang và mật khẩu cho người cần xem – nên gửi riêng, ví dụ link qua email, mật khẩu qua tin nhắn.</li>
+  </ol>
+  <ul>
+    <li>Người xem thấy dữ liệu <b>tại lần xuất bản gần nhất</b>. Sửa xong thì bấm Xuất bản lại; người xem tải lại trang sau 1–2 phút là thấy bản mới. Dòng chữ dưới tiêu đề nhắc khi có thay đổi chưa xuất bản.</li>
+    <li>Đổi mật khẩu: bấm Xuất bản → sửa ô mật khẩu → Xuất bản. Người xem phải nhập mật khẩu mới. Các bản xuất bản cũ vẫn còn trong lịch sử repo và mở được bằng mật khẩu cũ.</li>
+    <li>Người xem bấm <b>Khoá</b> để trình duyệt quên mật khẩu – nên làm khi dùng máy chung.</li>
+    <li>Token chỉ ghi được vào repo quan-ly-may-tinh. Không gửi token cho ai; lỡ lộ thì xoá token trên GitHub và tạo token mới.</li>
   </ul>
 </div></div></section>
 </main>
@@ -289,11 +314,15 @@ const userCell=m=>(m.user?esc(m.user):'<i class="mute">— trống —</i>')+(m.
 
 function render(){compute();renderTop();({may:renderMay,'luan-chuyen':renderRot,'thong-ke':renderStats,'tham-so':renderParams,'huong-dan':renderGuide})[S.view]();if(S.sel)renderSheet()}
 function renderGuide(){const P=S.P||EMPTYP;$$('[data-gw]').forEach(e=>e.textContent=r1(P.w[e.dataset.gw]*100)+'%');$$('[data-gc]').forEach(e=>e.textContent=P.cls[e.dataset.gc])}
-function renderTop(){if(!S.ok.m||!S.db)return;const d=S.D,mt=S.meta||{},st=$('#st');
-  if(!d.L.length&&!S.R.length){st.className='st warn';st.textContent='Chưa có dữ liệu trong trình duyệt này – bấm “Nạp dữ liệu” để mở file sao lưu (.json).';return}
-  const dirty=!!mt.savedAt&&(!mt.backupAt||mt.savedAt>mt.backupAt),old=!mt.backupAt||Date.now()-new Date(mt.backupAt)>7*864e5;
-  st.className='st'+(dirty&&old?' warn':'');
-  st.textContent=`${d.L.length} máy · ${S.R.filter(r=>!r.status).length} lượt bàn giao · lưu trong trình duyệt này · ${mt.backupAt?'sao lưu lần cuối '+new Date(mt.backupAt).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}):'chưa sao lưu'}${dirty?' – có thay đổi chưa sao lưu':''}${S.P?'':' · chưa có bảng điểm'}`}
+const fm=t=>new Date(t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
+function renderTop(){if(!S.ok.m)return;const d=S.D,mt=S.meta||{},st=$('#st'),n=`${d.L.length} máy · ${S.R.filter(r=>!r.status).length} lượt bàn giao`;
+  if(S.ro){st.className='st';st.textContent=`Chỉ xem · ${n} · dữ liệu cập nhật ${mt.publishedAt?fm(mt.publishedAt):'—'}`;return}
+  if(!S.db)return;
+  if(!d.L.length&&!S.R.length){st.className='st warn';st.textContent=S.enc?'Dữ liệu được khoá bằng mật khẩu – bấm “Mở dữ liệu” để xem.':'Chưa có dữ liệu trong trình duyệt này – bấm “Nạp dữ liệu” để mở file sao lưu (.json).';return}
+  const dB=!!mt.savedAt&&(!mt.backupAt||mt.savedAt>mt.backupAt),dP=!!mt.publishedAt&&!!mt.savedAt&&mt.savedAt>mt.publishedAt,old=!mt.backupAt||Date.now()-new Date(mt.backupAt)>7*864e5;
+  const todo=[dB&&'sao lưu',dP&&'xuất bản'].filter(Boolean);
+  st.className='st'+(dB&&old?' warn':'');
+  st.textContent=`${n} · ${mt.backupAt?'sao lưu '+fm(mt.backupAt):'chưa sao lưu'}${mt.publishedAt?' · xuất bản '+fm(mt.publishedAt):''}${todo.length?' – có thay đổi chưa '+todo.join(', chưa '):''}${S.P?'':' · chưa có bảng điểm'}`}
 
 function renderMay(){
   const D=S.D,L=D.L,P=S.P||EMPTYP,f=S.f;
@@ -312,7 +341,7 @@ function renderMay(){
   list.sort(by[f.sort]);
   $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+' · bấm vào một dòng để xem chi tiết và bàn giao máy';
   $('#tb').innerHTML=list.length?list.map(m=>`<tr data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b><small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
-    :`<tr><td colspan="11" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
+    :`<tr><td colspan="11" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
 }
 
 const stBadge=r=>!r.status?'<span class="stb s-ok">Đã bàn giao</span>':r.status==='Huỷ'?'<span class="stb s-cx">Huỷ</span>':r.late?'<span class="stb s-late">Trễ hạn</span>':'<span class="stb s-pl">Kế hoạch</span>';
@@ -349,7 +378,7 @@ function renderStats(){
 function renderParams(){
   if(S.pw&&S.view==='tham-so'&&$('#pv').dataset.live)return;
   const P=S.pw||S.P||structuredClone(EMPTYP);
-  const inp=(k,v,t='text',w='')=>`<input data-k="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'step="any"':''} style="${w}">`;
+  const inp=(k,v,t='text',w='')=>`<input data-k="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'step="any"':''} style="${w}"${S.ro?' readonly':''}>`;
   const tbl=(key,cols,rows)=>`<div class="scroll"><table class="pt"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-t="${key}">${cols.map(c=>`<td>${inp(c[0],r[c[0]]??'',c[2]||'text')}</td>`).join('')}<td><button class="btn sm dang" data-act="pdel" data-t="${key}" data-i="${i}" aria-label="Xoá dòng">×</button></td></tr>`).join('')}</tbody></table></div><button class="btn sm" data-act="padd" data-t="${key}" style="margin-top:8px">+ Thêm dòng</button>`;
   const lv=(key,rows,u)=>`<table class="pt" style="max-width:360px"><thead><tr><th>Từ (${u})</th><th>Điểm</th></tr></thead><tbody>${rows.map(r=>`<tr data-t="${key}"><td>${inp('a',r[0],'number')}</td><td>${inp('b',r[1],'number')}</td></tr>`).join('')}</tbody></table>`;
   $('#pv').dataset.live=S.pw?'1':'';
@@ -502,10 +531,67 @@ function parseBackup(text){
   if(o.params!=null&&!okP(o.params))throw new Error('bảng điểm trong file không đúng dạng');
   d.params=o.params||null;return d;
 }
+/* Xuất bản cho người xem: mã hoá AES-GCM (khoá từ mật khẩu qua PBKDF2) rồi ghi file vào repo qua GitHub API. */
+const ENC='du-lieu-xem.enc',PWKEY='quan-ly-may-tinh.xem',PUBKEY='quan-ly-may-tinh.xuatban';
+const EDIT=new Set(['hand','addm','backup','import','publish','rdone','rcx','rplan','redit','rdel','editm','delm','padd','pdel','psave','pundo']);
+const REPO=(()=>{const h=location.hostname.match(/^([^.]+)\.github\.io$/i),s=location.pathname.split('/').filter(Boolean)[0];return h&&s?{owner:h[1],repo:s}:{owner:'BaoHuy-Dev',repo:'quan-ly-may-tinh'}})();
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdf(pw,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(obj,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000,key=await kdf(pw,salt,iter);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  return JSON.stringify({v:1,alg:'AES-GCM-256/PBKDF2-SHA256',iter,salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)})}
+async function unseal(txt,pw){const o=JSON.parse(txt),key=await kdf(pw,b64d(o.salt),o.iter);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},key,b64d(o.ct))))}
+const readPub=()=>{try{return JSON.parse(localStorage.getItem(PUBKEY)||'{}')||{}}catch(e){return {}}};
+async function ghApi(tok,opt={}){
+  let r;try{r=await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${ENC}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}catch(e){throw new Error('Không kết nối được GitHub – kiểm tra mạng.')}
+  return r}
+const ghErr=s=>new Error(s===401?'Token sai hoặc đã hết hạn – tạo token mới (tab Hướng dẫn, mục 8).':s===403||s===404?`Token chưa có quyền ghi vào repo ${REPO.repo} – cần Contents: Read and write.`:s===409||s===422?'GitHub đang cập nhật file – thử lại sau vài giây.':`GitHub trả lỗi ${s}.`);
+async function publish(pw,tok){
+  const d=readStore(),now=new Date().toISOString();
+  const body=await seal({app:'quan-ly-may-tinh',version:1,publishedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params},pw);
+  let sha;const g=await ghApi(tok);if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw ghErr(g.status);
+  const p=await ghApi(tok,{method:'PUT',body:JSON.stringify({message:'Cập nhật dữ liệu xem '+today(),content:btoa(body),...(sha?{sha}:{})})});
+  if(!p.ok)throw ghErr(p.status);
+  return now}
+function pubForm(){
+  const c=readPub(),mt=S.meta||{};
+  modal('Xuất bản cho người xem',`<p style="margin-top:0">Người có link trang và <b>mật khẩu xem</b> sẽ xem được dữ liệu hiện tại – chỉ xem, không sửa. Dữ liệu được mã hoá bằng mật khẩu trước khi đưa lên GitHub.</p>
+  <p class="info">${S.D.L.length} máy · ${S.R.length} lượt trong sổ bàn giao · ${mt.publishedAt?'xuất bản lần trước '+fm(mt.publishedAt):'chưa xuất bản lần nào'}</p>
+  <div class="fg" style="margin-top:12px"><label class="w">Mật khẩu xem (ít nhất 8 ký tự)<input type="password" name="pw" value="${esc(c.pw||'')}" autocomplete="new-password"></label>
+  <label class="w">GitHub token<input type="password" name="tok" value="${esc(c.tok||'')}" autocomplete="off" placeholder="github_pat_…"></label>
+  <label class="rd w"><input type="checkbox" id="pshow"> Hiện mật khẩu và token</label>
+  <p class="w mute hint">Token chỉ cần tạo một lần – cách tạo ở tab Hướng dẫn, mục 8. Mật khẩu và token được nhớ trong trình duyệt của máy này. Đổi mật khẩu thì người xem phải nhập mật khẩu mới.</p></div>`,async fd=>{
+    const pw=String(fd.get('pw')||''),tok=String(fd.get('tok')||'').trim();
+    if(pw.length<8)return 'Mật khẩu xem cần ít nhất 8 ký tự.';if(!tok)return 'Dán GitHub token vào (cách tạo ở tab Hướng dẫn, mục 8).';
+    let now;try{now=await publish(pw,tok)}catch(e){return e.message||'Không xuất bản được.'}
+    try{localStorage.setItem(PUBKEY,JSON.stringify({pw,tok}));const s=readStore();s.meta={...s.meta,publishedAt:now};writeStore(s)}catch(e){}
+    loadAll();render();toast('Đã xuất bản – người xem tải lại trang sau 1–2 phút sẽ thấy dữ liệu mới.');return '';
+  },'Xuất bản');
+  $('#pshow').onchange=e=>$$('#mf input[name=pw],#mf input[name=tok]').forEach(i=>i.type=e.target.checked?'text':'password');
+}
+function applyView(o){S.ro=true;document.body.classList.add('ro');document.body.classList.remove('locked');S.M=Array.isArray(o.machines)?o.machines:[];S.R=(Array.isArray(o.rotations)?o.rotations:[]).map((r,i)=>({...r,id:r.id||'r'+i}));S.P=okP(o.params)?o.params:null;S.meta={publishedAt:o.publishedAt};S.ok={m:2,r:2,p:2};render()}
+async function unlock(pw,rem){let o;try{o=await unseal(S.enc,pw)}catch(e){return false}applyView(o);if(rem)try{localStorage.setItem(PWKEY,pw)}catch(e){}return true}
+function gate(msg){
+  modal('Mở dữ liệu',`<p style="margin-top:0">Dữ liệu trên trang được khoá bằng mật khẩu. Nhập mật khẩu người quản lý đã gửi cho bạn.</p>
+  <div class="fg"><label class="w">Mật khẩu<input type="password" name="pw" autocomplete="current-password"></label>
+  <label class="rd w"><input type="checkbox" name="rem" checked> Ghi nhớ trên máy này (bỏ chọn nếu dùng máy chung)</label></div>
+  <p class="mute hint" style="margin-top:10px">Người quản lý mở trang trên máy mới: đóng hộp này rồi bấm “Nạp dữ liệu” để nạp file sao lưu.</p>`,async fd=>{
+    const pw=String(fd.get('pw')||'');if(!pw)return 'Nhập mật khẩu.';return await unlock(pw,!!fd.get('rem'))?'':'Sai mật khẩu.'},'Mở');
+  if(msg)$('#merr').textContent=msg;
+}
+async function initView(){
+  let txt=null;try{const r=await fetch(ENC+'?t='+Date.now(),{cache:'no-store'});if(r.ok)txt=await r.text()}catch(e){}
+  if(!txt||S.M.length||S.R.length)return;
+  S.enc=txt;document.body.classList.add('locked');render();
+  let pw=null;try{pw=localStorage.getItem(PWKEY)}catch(e){}
+  if(pw){if(await unlock(pw,false))return;try{localStorage.removeItem(PWKEY)}catch(e){}gate('Mật khẩu đã đổi – nhập mật khẩu mới.');return}
+  gate();
+}
 async function importFile(f){
   let d;try{d=parseBackup(await f.text())}catch(e){toast('Không nạp được file: '+e.message+'.');return}
   const cur=readStore(),nm=Object.keys(d.machines).length,nr=Object.keys(d.rotations).length,cm=Object.keys(cur.machines).length,cr=Object.keys(cur.rotations).length;
-  const go=()=>{const now=new Date().toISOString();d.meta={savedAt:now,backupAt:now,importedFrom:f.name};try{writeStore(d)}catch(e){return errMsg(e)}loadAll();closeSheet();render();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao.`);return ''};
+  const go=()=>{const now=new Date().toISOString();d.meta={savedAt:now,backupAt:now,importedFrom:f.name};try{writeStore(d)}catch(e){return errMsg(e)}loadAll();document.body.classList.remove('locked');closeSheet();render();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao.`);return ''};
   if(!cm&&!cr){const m=go();if(m)toast(m);return}
   ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao)? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
 }
@@ -520,6 +606,7 @@ window.addEventListener('hashchange',route);
 
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id,rot=id&&S.R.find(r=>r.id===id);
+  if(S.ro&&EDIT.has(a))return;
   if(a==='open')openSheet(t.dataset.n);
   else if(a==='close')closeSheet();
   else if(a==='mclose')closeModal();
@@ -540,6 +627,9 @@ document.addEventListener('click',async e=>{
   else if(a==='csvr'&&S.ok.m)giveCsv(`luan-chuyen-${today()}.csv`,csvR());
   else if(a==='backup'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');backup()}
   else if(a==='import')$('#imp').click();
+  else if(a==='publish'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');if(!S.M.length)return toast('Chưa có dữ liệu để xuất bản.');pubForm()}
+  else if(a==='unlock')gate();
+  else if(a==='lock'){try{localStorage.removeItem(PWKEY)}catch(e){}location.reload()}
   else if(a==='padd'||a==='pdel'){S.pw=readParams();const k=t.dataset.t;if(a==='padd')S.pw[k].push({n:'',mark:null});else S.pw[k].splice(+t.dataset.i,1);$('#pv').dataset.live='';renderParams()}
   else if(a==='pundo'){S.pw=null;$('#pv').dataset.live='';renderParams();render()}
   else if(a==='psave'){const P=readParams(),bad=[...P.cpu,...P.vga].find(r=>!r.n||!(r.mark>0)),ws=(P.w.cpu+P.w.vga+P.w.ram+P.w.ssd)*100;
@@ -554,12 +644,13 @@ $('#rq').addEventListener('input',e=>{S.rf.q=e.target.value;if(S.ok.m)renderRot(
 $('#dept').addEventListener('change',e=>{S.f.dept=e.target.value;if(S.ok.m)render()});
 $('#sort').addEventListener('change',e=>{S.f.sort=e.target.value;if(S.ok.m)render()});
 $('#warn').addEventListener('change',e=>{S.f.warn=e.target.checked;if(S.ok.m)render()});
-$('#pv').addEventListener('input',e=>{if(!e.target.dataset.k)return;if(!S.pw){S.pw=readParams();$('#pv').dataset.live='1';const u=$('#pv [data-act=pundo]');if(u)u.disabled=false}if(e.target.dataset.k.startsWith('w_'))wsum()});
+$('#pv').addEventListener('input',e=>{if(S.ro||!e.target.dataset.k)return;if(!S.pw){S.pw=readParams();$('#pv').dataset.live='1';const u=$('#pv [data-act=pundo]');if(u)u.disabled=false}if(e.target.dataset.k.startsWith('w_'))wsum()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(S.sel)closeSheet()}else if(e.key==='Enter'&&e.target.matches('tr[data-act=open]'))openSheet(e.target.dataset.n)});
 $('#imp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
-window.addEventListener('storage',e=>{if(e.key===KEY){loadAll();render()}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&!S.ro){loadAll();render()}});
 try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');S.db=DB}catch(e){}
 loadAll();route();
+if(!S.M.length&&!S.R.length)initView();
 if(!S.db){$('#st').className='st warn';$('#st').textContent='Trình duyệt đang chặn lưu dữ liệu (chế độ ẩn danh hoặc chặn cookie) – trang không lưu được thay đổi.'}
 }
 </script>
