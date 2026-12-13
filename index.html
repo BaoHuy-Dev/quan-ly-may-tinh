@@ -116,7 +116,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px
 .sit td:first-child{font-weight:600;width:32%}.sit td{vertical-align:top;font-size:15px}
 kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
 .hint{margin:0;font-size:13px}.other{margin-top:6px}
-.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.ro [data-act=editname],.ro .edonly,.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro) [data-act=lock],body:not(.locked) [data-act=unlock]{display:none!important}
+.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.ro [data-act=editname],.ro .edonly,.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro):not(.cloud) [data-act=lock],.locked.v2 [data-act=import],body:not(.locked) [data-act=unlock]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.dist span{transition:none}}
 @media(max-width:600px){.sum{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.tools select{flex:1 1 40%}.big{font-size:64px}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
@@ -127,7 +127,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band top"><div class="wrap">
   <div class="brand"><img src="logo.png" alt="Song Anh" width="67" height="72"><div><h1>Quản lý máy tính Song Anh</h1><p class="st" id="st">Đang tải dữ liệu…</p></div></div>
-  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Xuất bản</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Chia sẻ</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
 </div></header>
 <nav class="tabs" aria-label="Mục">
   <a href="#may">Máy tính &amp; xếp hạng</a><a href="#luan-chuyen">Luân chuyển</a><a href="#nhan-vien">Nhân viên</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
@@ -312,6 +312,7 @@ function renderGuide(){const P=S.P||EMPTYP;$$('[data-gw]').forEach(e=>e.textCont
 const fm=t=>new Date(t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
 function renderTop(){if(!S.ok.m)return;const d=S.D,mt=S.meta||{},st=$('#st'),n=`${d.L.length} máy · ${S.R.filter(r=>!r.status).length} lượt bàn giao`;
   if(S.ro){st.className='st';st.textContent=`Chỉ xem · ${n} · dữ liệu cập nhật ${mt.publishedAt?fm(mt.publishedAt):'—'}`;return}
+  if(S.cloud){const c=S.cloud;st.className='st'+(c.err?' warn':'');st.textContent=`Quản lý · ${n} · ${c.err?'chưa lưu lên mạng: '+c.err+' (thay đổi vẫn giữ trên máy này)':c.pushing||c.pending.length?'đang lưu lên mạng…':'đã lưu lên mạng'+(mt.publishedAt?' lúc '+fm(mt.publishedAt):'')}`;$('[data-act=publish]').textContent='Mật khẩu';return}
   if(!S.db)return;
   if(!d.L.length&&!S.R.length){st.className='st warn';st.textContent=S.enc?'Dữ liệu được khoá bằng mật khẩu – bấm “Mở dữ liệu” để xem.':'Chưa có dữ liệu trong trình duyệt này – bấm “Nạp dữ liệu” để mở file sao lưu (.json).';return}
   const dB=!!mt.savedAt&&(!mt.backupAt||mt.savedAt>mt.backupAt),dP=!!mt.publishedAt&&!!mt.savedAt&&mt.savedAt>mt.publishedAt,old=!mt.backupAt||Date.now()-new Date(mt.backupAt)>7*864e5;
@@ -501,7 +502,7 @@ function readStore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');i
 function writeStore(d){localStorage.setItem(KEY,JSON.stringify(d))}
 function loadAll(){const d=readStore();S.M=Object.entries(d.machines||{}).map(([k,v])=>({...v,name:v.name||k}));S.R=Object.entries(d.rotations||{}).map(([id,v])=>({...v,id}));S.P=d.params?structuredClone(d.params):null;S.meta=d.meta||{};S.N=d.names||{};S.ok={m:2,r:2,p:2}}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function mut(fn){const d=readStore();fn(d);d.meta={...d.meta,savedAt:new Date().toISOString()};writeStore(d);loadAll();render()}
+function mut(fn){const d=readStore();fn(d);d.meta={...d.meta,savedAt:new Date().toISOString()};writeStore(d);if(S.cloud){S.cloud.pending.push(fn);schedulePush()}loadAll();render()}
 const DB={
   names:async o=>mut(d=>{d.names=d.names||{};for(const [k,v] of Object.entries(o)){const kk=nk(k),vv=String(v??'').trim();if(kk){if(vv)d.names[kk]=vv;else delete d.names[kk]}}}),
   doc(path){const [c,id]=path.split('/');return {
@@ -548,43 +549,113 @@ async function ghApi(tok,opt={}){
   let r;try{r=await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${ENC}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}catch(e){throw new Error('Không kết nối được GitHub – kiểm tra mạng.')}
   return r}
 const ghErr=s=>new Error(s===401?'Token sai hoặc đã hết hạn – tạo token mới trên GitHub.':s===403||s===404?`Token chưa có quyền ghi vào repo ${REPO.repo} – cần Contents: Read and write.`:s===409||s===422?'GitHub đang cập nhật file – thử lại sau vài giây.':`GitHub trả lỗi ${s}.`);
-async function publish(pw,tok){
-  const d=readStore(),now=new Date().toISOString();
-  const body=await seal({app:'quan-ly-may-tinh',version:1,publishedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params,names:d.names||{}},pw);
-  let sha;const g=await ghApi(tok);if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw ghErr(g.status);
-  const p=await ghApi(tok,{method:'PUT',body:JSON.stringify({message:'Cập nhật dữ liệu xem '+today(),content:btoa(body),...(sha?{sha}:{})})});
-  if(!p.ok)throw ghErr(p.status);
-  return now}
+/* Chia sẻ (bản 2): dữ liệu mã hoá bằng một khoá ngẫu nhiên; khoá đó được bọc riêng bằng mật khẩu xem và mật khẩu quản lý.
+   Token GitHub được mã hoá bằng mật khẩu quản lý, nên ai có mật khẩu quản lý đều sửa và lưu lên mạng được. */
+const enc8=s=>new TextEncoder().encode(s),dec8=u=>new TextDecoder().decode(u),ITER=600000;
+async function gcmE(key,data){const iv=crypto.getRandomValues(new Uint8Array(12));return {iv:b64e(iv),ct:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data)))}}
+async function gcmD(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},key,b64d(o.ct)))}
+const dekKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function wrapFor(pw,raw){const salt=crypto.getRandomValues(new Uint8Array(16)),kek=await kdf(pw,salt,ITER);return {kek,w:{salt:b64e(salt),...await gcmE(kek,raw)}}}
+const payload=(d,now)=>({app:'quan-ly-may-tinh',version:1,publishedAt:now,machines:Object.values(d.machines),rotations:Object.entries(d.rotations).map(([id,r])=>({id,...r})),params:d.params,names:d.names||{}});
+async function sealV2(data,vpw,apw,tok){const raw=crypto.getRandomValues(new Uint8Array(32)),dek=await dekKey(raw),v=await wrapFor(vpw,raw),a=await wrapFor(apw,raw);
+  return {dek,env:{v:2,alg:'AES-GCM-256/PBKDF2-SHA256',iter:ITER,k:{view:v.w,admin:a.w},t:await gcmE(a.kek,enc8(tok)),...await gcmE(dek,enc8(JSON.stringify(data)))}}}
+async function openV2(env,pw){
+  for(const role of ['admin','view']){const w=env.k&&env.k[role];if(!w)continue;let kek,raw;
+    try{kek=await kdf(pw,b64d(w.salt),env.iter||ITER);raw=await gcmD(kek,w)}catch(e){continue}
+    const dek=await dekKey(raw);return {role,dek,data:JSON.parse(dec8(await gcmD(dek,env))),tok:role==='admin'?dec8(await gcmD(kek,env.t)):null}}
+  return null}
+const envOf=j=>JSON.parse(atob(String(j.content||'').replace(/\s/g,'')));
+const sameKeys=(a,b)=>!!a&&!!b&&a.k?.admin?.salt===b.k?.admin?.salt&&a.k?.view?.salt===b.k?.view?.salt;
+const putEnv=(tok,env,sha)=>ghApi(tok,{method:'PUT',body:JSON.stringify({message:'Cập nhật dữ liệu '+today(),content:btoa(JSON.stringify(env)),...(sha?{sha}:{})})});
+async function setupShare(vpw,apw,tok){
+  const now=new Date().toISOString(),{env,dek}=await sealV2(payload(readStore(),now),vpw,apw,tok);
+  for(let i=0;i<3;i++){let sha;const g=await ghApi(tok);if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw ghErr(g.status);
+    const p=await putEnv(tok,env,sha);if(p.ok){const j=await p.json();return {env,dek,now,sha:j.content&&j.content.sha}}
+    if(p.status!==409&&p.status!==422)throw ghErr(p.status)}
+  throw ghErr(409)}
 function pubForm(){
-  const c=readPub(),mt=S.meta||{};
-  modal('Xuất bản cho người xem',`<p style="margin-top:0">Người có link trang và <b>mật khẩu xem</b> sẽ xem được dữ liệu hiện tại – chỉ xem, không sửa. Dữ liệu được mã hoá bằng mật khẩu trước khi đưa lên GitHub.</p>
-  <p class="info">${S.D.L.length} máy · ${S.R.length} lượt trong sổ bàn giao · ${mt.publishedAt?'xuất bản lần trước '+fm(mt.publishedAt):'chưa xuất bản lần nào'}</p>
+  const c=readPub(),cl=S.cloud;
+  modal(cl?'Mật khẩu và token':'Chia sẻ dữ liệu',`<p style="margin-top:0">Ai có link trang: nhập <b>mật khẩu xem</b> thì chỉ xem; nhập <b>mật khẩu quản lý</b> thì sửa được như bạn, trên bất kỳ máy nào – mọi thay đổi tự lưu lên mạng. Dữ liệu và token được mã hoá trước khi đưa lên GitHub.</p>
+  <p class="info">${S.D.L.length} máy · ${S.R.length} lượt trong sổ bàn giao</p>
   <div class="fg" style="margin-top:12px"><label class="w">Mật khẩu xem (ít nhất 8 ký tự)<input type="password" name="pw" value="${esc(c.pw||'')}" autocomplete="new-password"></label>
-  <label class="w">GitHub token<input type="password" name="tok" value="${esc(c.tok||'')}" autocomplete="off" placeholder="github_pat_…"></label>
+  <label class="w">Mật khẩu quản lý (ít nhất 8 ký tự, khác mật khẩu xem)<input type="password" name="apw" value="${esc(c.apw||(cl&&cl.pw)||'')}" autocomplete="new-password"></label>
+  <label class="w">GitHub token<input type="password" name="tok" value="${esc((cl&&cl.tok)||c.tok||'')}" autocomplete="off" placeholder="github_pat_…"></label>
   <label class="rd w"><input type="checkbox" id="pshow"> Hiện mật khẩu và token</label>
-  <p class="w mute hint">Token tạo một lần trên GitHub: Settings → Developer settings → Fine-grained tokens, chọn repo quan-ly-may-tinh, quyền Contents: Read and write. Mật khẩu và token được nhớ trong trình duyệt của máy này. Đổi mật khẩu thì người xem phải nhập mật khẩu mới.</p></div>`,async fd=>{
-    const pw=String(fd.get('pw')||''),tok=String(fd.get('tok')||'').trim();
-    if(pw.length<8)return 'Mật khẩu xem cần ít nhất 8 ký tự.';if(!tok)return 'Dán GitHub token vào.';
-    let now;try{now=await publish(pw,tok)}catch(e){return e.message||'Không xuất bản được.'}
-    try{localStorage.setItem(PUBKEY,JSON.stringify({pw,tok}));const s=readStore();s.meta={...s.meta,publishedAt:now};writeStore(s)}catch(e){}
-    loadAll();render();toast('Đã xuất bản – người xem tải lại trang sau 1–2 phút sẽ thấy dữ liệu mới.');return '';
-  },'Xuất bản');
-  $('#pshow').onchange=e=>$$('#mf input[name=pw],#mf input[name=tok]').forEach(i=>i.type=e.target.checked?'text':'password');
+  <p class="w mute hint">Token tạo trên GitHub: Settings → Developer settings → Fine-grained tokens, chọn repo quan-ly-may-tinh, quyền Contents: Read and write. Token được mã hoá bằng mật khẩu quản lý nên người quản lý khác không cần tạo token riêng. Đổi mật khẩu thì mọi người phải nhập mật khẩu mới.</p></div>`,async fd=>{
+    const pw=String(fd.get('pw')||''),apw=String(fd.get('apw')||''),tok=String(fd.get('tok')||'').trim();
+    if(pw.length<8||apw.length<8)return 'Mỗi mật khẩu cần ít nhất 8 ký tự.';if(pw===apw)return 'Mật khẩu quản lý phải khác mật khẩu xem.';if(!tok)return 'Dán GitHub token vào.';
+    if(S.cloud&&(S.cloud.pending.length||S.cloud.pushing))return 'Đang lưu thay đổi lên mạng – thử lại sau vài giây.';
+    let r;try{r=await setupShare(pw,apw,tok)}catch(e){return e.message||'Không lưu lên GitHub được.'}
+    try{localStorage.setItem(PUBKEY,JSON.stringify({pw,apw,tok}));localStorage.setItem(PWKEY,apw);const st=readStore();st.meta={...st.meta,publishedAt:r.now};writeStore(st)}catch(e){}
+    S.env=r.env;S.enc=null;S.cloud={dek:r.dek,tok,env:r.env,sha:r.sha,pw:apw,pending:[],pushing:false,err:''};enterAdmin();
+    toast(cl?'Đã đổi mật khẩu và token.':'Đã chia sẻ – từ giờ mọi thay đổi tự lưu lên mạng.');return '';
+  },cl?'Lưu':'Chia sẻ');
+  $('#pshow').onchange=e=>$$('#mf input[name=pw],#mf input[name=apw],#mf input[name=tok]').forEach(i=>i.type=e.target.checked?'text':'password');
 }
+function enterAdmin(){S.ro=false;document.body.classList.remove('locked','ro');document.body.classList.add('cloud');loadAll();render()}
+async function applyRemote(j,rebase){
+  const c=S.cloud,env=envOf(j);let data;
+  if(sameKeys(env,c.env))data=JSON.parse(dec8(await gcmD(c.dek,env)));
+  else{const o=await openV2(env,c.pw);if(!o||o.role!=='admin')throw new Error('mật khẩu quản lý đã được đổi – bấm Khoá rồi đăng nhập lại');c.dek=o.dek;c.tok=o.tok;data=o.data}
+  c.env=env;c.sha=j.sha;
+  const d=parseBackup(JSON.stringify(data)),old=readStore();
+  if(rebase)for(const fn of c.pending)try{fn(d)}catch(e){}
+  d.meta={...old.meta,publishedAt:data.publishedAt,savedAt:rebase&&c.pending.length?new Date().toISOString():data.publishedAt};
+  writeStore(d);loadAll();render();
+}
+async function pullRemote(rebase){const r=await ghApi(S.cloud.tok);if(!r.ok)throw ghErr(r.status);await applyRemote(await r.json(),rebase)}
+let pushT=null;
+function schedulePush(ms=800){clearTimeout(pushT);pushT=setTimeout(pushNow,ms)}
+async function pushNow(){
+  const c=S.cloud;if(!c||c.pushing||!c.pending.length)return;
+  c.pushing=true;c.err='';renderTop();const n=c.pending.length;
+  try{
+    for(let i=0;;i++){
+      const now=new Date().toISOString(),env={...c.env,...await gcmE(c.dek,enc8(JSON.stringify(payload(readStore(),now))))};
+      const r=await putEnv(c.tok,env,c.sha);
+      if(r.ok){const j=await r.json();c.sha=(j.content&&j.content.sha)||c.sha;c.env=env;c.pending.splice(0,n);const st=readStore();st.meta={...st.meta,publishedAt:now};writeStore(st);S.meta=st.meta;break}
+      if((r.status===409||r.status===422)&&i<3){await pullRemote(true);continue}
+      throw ghErr(r.status)}
+  }catch(e){c.err=e.message||'lỗi'}
+  c.pushing=false;renderTop();if(c.pending.length&&!c.err)schedulePush();
+}
+setInterval(async()=>{const c=S.cloud;if(!c)return;if(c.pending.length){if(!c.pushing)pushNow();return}
+  if(document.visibilityState!=='visible')return;
+  try{const r=await ghApi(c.tok);if(!r.ok)return;const j=await r.json();if(j.sha!==c.sha&&!c.pending.length&&!c.pushing)await applyRemote(j,false)}catch(e){}},60000);
+window.addEventListener('beforeunload',e=>{if(S.cloud&&(S.cloud.pending.length||S.cloud.pushing)){e.preventDefault();e.returnValue=''}});
+window.addEventListener('pagehide',()=>{if(!S.cloud||S.cloud.pending.length)return;let keep=false;try{keep=!!localStorage.getItem(PWKEY)}catch(e){}if(!keep)try{localStorage.removeItem(KEY)}catch(e){}});
 function applyView(o){S.ro=true;document.body.classList.add('ro');document.body.classList.remove('locked');S.M=Array.isArray(o.machines)?o.machines:[];S.R=(Array.isArray(o.rotations)?o.rotations:[]).map((r,i)=>({...r,id:r.id||'r'+i}));S.P=okP(o.params)?o.params:null;S.meta={publishedAt:o.publishedAt};S.N=o.names&&typeof o.names==='object'?o.names:{};S.ok={m:2,r:2,p:2};render()}
-async function unlock(pw,rem){let o;try{o=await unseal(S.enc,pw)}catch(e){return false}applyView(o);if(rem)try{localStorage.setItem(PWKEY,pw)}catch(e){}return true}
+async function unlock(pw,rem){
+  const env=S.env;
+  if(env&&env.v===2){const o=await openV2(env,pw);if(!o)return false;
+    if(rem)try{localStorage.setItem(PWKEY,pw)}catch(e){}
+    if(o.role==='view'){applyView(o.data);return true}
+    S.cloud={dek:o.dek,tok:o.tok,env,sha:null,pw,pending:[],pushing:false,err:''};
+    const old=readStore(),d=parseBackup(JSON.stringify(o.data));d.meta={backupAt:old.meta&&old.meta.backupAt,publishedAt:o.data.publishedAt,savedAt:o.data.publishedAt};
+    try{writeStore(d)}catch(e){}
+    enterAdmin();
+    pullRemote(false).catch(e=>{S.cloud.err=e.message;renderTop()});
+    return true}
+  let o;try{o=await unseal(S.enc,pw)}catch(e){return false}applyView(o);if(rem)try{localStorage.setItem(PWKEY,pw)}catch(e){}return true}
 function gate(msg){
-  modal('Mở dữ liệu',`<p style="margin-top:0">Dữ liệu trên trang được khoá bằng mật khẩu. Nhập mật khẩu người quản lý đã gửi cho bạn.</p>
+  const v2=S.env&&S.env.v===2;
+  modal('Mở dữ liệu',`<p style="margin-top:0">Dữ liệu trên trang được khoá bằng mật khẩu. ${v2?'Nhập <b>mật khẩu xem</b> để xem, hoặc <b>mật khẩu quản lý</b> để quản lý.':'Nhập mật khẩu người quản lý đã gửi cho bạn.'}</p>
   <div class="fg"><label class="w">Mật khẩu<input type="password" name="pw" autocomplete="current-password"></label>
   <label class="rd w"><input type="checkbox" name="rem" checked> Ghi nhớ trên máy này (bỏ chọn nếu dùng máy chung)</label></div>
-  <p class="mute hint" style="margin-top:10px">Người quản lý mở trang trên máy mới: đóng hộp này rồi bấm “Nạp dữ liệu” để nạp file sao lưu.</p>`,async fd=>{
+  ${v2?'':'<p class="mute hint" style="margin-top:10px">Người quản lý mở trang trên máy mới: đóng hộp này rồi bấm “Nạp dữ liệu” để nạp file sao lưu.</p>'}`,async fd=>{
     const pw=String(fd.get('pw')||'');if(!pw)return 'Nhập mật khẩu.';return await unlock(pw,!!fd.get('rem'))?'':'Sai mật khẩu.'},'Mở');
   if(msg)$('#merr').textContent=msg;
 }
 async function initView(){
   let txt=null;try{const r=await fetch(ENC+'?t='+Date.now(),{cache:'no-store'});if(r.ok)txt=await r.text()}catch(e){}
-  if(!txt||S.M.length||S.R.length)return;
-  S.enc=txt;document.body.classList.add('locked');render();
+  let env=null;try{env=txt?JSON.parse(txt):null}catch(e){}
+  if(!env)return;
+  const local=S.M.length||S.R.length;
+  if(env.v!==2&&local)return;
+  S.enc=txt;S.env=env;
+  if(env.v===2)document.body.classList.add('v2');
+  if(local){S.M=[];S.R=[];S.P=null;S.N={}}
+  document.body.classList.add('locked');render();
   let pw=null;try{pw=localStorage.getItem(PWKEY)}catch(e){}
   if(pw){if(await unlock(pw,false))return;try{localStorage.removeItem(PWKEY)}catch(e){}gate('Mật khẩu đã đổi – nhập mật khẩu mới.');return}
   gate();
@@ -592,7 +663,8 @@ async function initView(){
 async function importFile(f){
   let d;try{d=parseBackup(await f.text())}catch(e){toast('Không nạp được file: '+e.message+'.');return}
   const cur=readStore(),nm=Object.keys(d.machines).length,nr=Object.keys(d.rotations).length,cm=Object.keys(cur.machines).length,cr=Object.keys(cur.rotations).length;
-  const go=()=>{const now=new Date().toISOString();d.meta={savedAt:now,backupAt:now,importedFrom:f.name};try{writeStore(d)}catch(e){return errMsg(e)}loadAll();document.body.classList.remove('locked');closeSheet();render();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao.`);return ''};
+  const go=()=>{if(S.cloud){const nd=structuredClone(d);try{mut(dd=>{const m=dd.meta;for(const k of Object.keys(dd))delete dd[k];Object.assign(dd,structuredClone(nd),{meta:m})})}catch(e){return errMsg(e)}closeSheet();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao – đang lưu lên mạng.`);return ''}
+    const now=new Date().toISOString();d.meta={savedAt:now,backupAt:now,importedFrom:f.name};try{writeStore(d)}catch(e){return errMsg(e)}loadAll();document.body.classList.remove('locked');closeSheet();render();toast(`Đã nạp ${nm} máy, ${nr} lượt bàn giao.`);return ''};
   if(!cm&&!cr){const m=go();if(m)toast(m);return}
   ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao)? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
 }
@@ -650,7 +722,7 @@ document.addEventListener('click',async e=>{
   else if(a==='editname')nameForm(t.dataset.u);
   else if(a==='publish'){if(!S.db)return toast('Trình duyệt đang chặn lưu dữ liệu.');if(!S.M.length)return toast('Chưa có dữ liệu để xuất bản.');pubForm()}
   else if(a==='unlock')gate();
-  else if(a==='lock'){try{localStorage.removeItem(PWKEY)}catch(e){}location.reload()}
+  else if(a==='lock'){if(S.cloud&&(S.cloud.pending.length||S.cloud.pushing))return toast('Đang lưu lên mạng – đợi vài giây rồi bấm Khoá.');try{localStorage.removeItem(PWKEY);if(S.cloud)localStorage.removeItem(KEY)}catch(e){}location.reload()}
   else if(a==='padd'||a==='pdel'){S.pw=readParams();const k=t.dataset.t;if(a==='padd')S.pw[k].push({n:'',mark:null});else S.pw[k].splice(+t.dataset.i,1);$('#pv').dataset.live='';renderParams()}
   else if(a==='pundo'){S.pw=null;$('#pv').dataset.live='';renderParams();render()}
   else if(a==='psave'){const P=readParams(),bad=[...P.cpu,...P.vga].find(r=>!r.n||!(r.mark>0)),ws=(P.w.cpu+P.w.vga+P.w.ram+P.w.ssd)*100;
@@ -672,10 +744,10 @@ $('#warn').addEventListener('change',e=>{S.f.warn=e.target.checked;if(S.ok.m)ren
 $('#pv').addEventListener('input',e=>{if(S.ro||!e.target.dataset.k)return;if(!S.pw){S.pw=readParams();$('#pv').dataset.live='1';const u=$('#pv [data-act=pundo]');if(u)u.disabled=false}if(e.target.dataset.k.startsWith('w_'))wsum()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(S.sel)closeSheet()}else if(e.key==='Enter'&&e.target.matches('tr[data-act=open]'))openSheet(e.target.dataset.n)});
 $('#imp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
-window.addEventListener('storage',e=>{if(e.key===KEY&&!S.ro){loadAll();render()}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&!S.ro&&!document.body.classList.contains('locked')){loadAll();render()}});
 try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');S.db=DB}catch(e){}
 loadAll();route();
-if(!S.M.length&&!S.R.length)initView();
+initView();
 if(!S.db){$('#st').className='st warn';$('#st').textContent='Trình duyệt đang chặn lưu dữ liệu (chế độ ẩn danh hoặc chặn cookie) – trang không lưu được thay đổi.'}
 }
 </script>
