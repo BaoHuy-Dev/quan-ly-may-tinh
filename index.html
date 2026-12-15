@@ -115,8 +115,11 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px
 .doc ul{padding-left:20px}.doc ul li{margin-bottom:8px}
 .sit td:first-child{font-weight:600;width:32%}.sit td{vertical-align:top;font-size:15px}
 kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px}
-.hint{margin:0;font-size:13px}.other{margin-top:6px}
-.ro [data-act=addd],.ro [data-act=handd],.ro [data-act=editd],.ro [data-act=deld],.ro [data-act=genmon],.locked [data-act=addd],.locked [data-act=handd],.locked [data-act=genmon],.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.ro [data-act=editname],.ro .edonly,.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro):not(.cloud) [data-act=lock],.locked.v2 [data-act=import],body:not(.locked) [data-act=unlock]{display:none!important}
+.hint{margin:0;font-size:13px}
+.scanbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.scanbox{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);font-weight:400}.scanbox ul{margin:8px 0 0;padding-left:18px}.scanbox li{margin-bottom:4px}
+body.drop::after{content:"Thả file quét cấu hình (.xlsx) để thêm hoặc cập nhật máy";position:fixed;inset:12px;border:3px dashed var(--ok);border-radius:16px;background:rgb(47 191 113/.14);display:grid;place-items:center;padding:20px;text-align:center;font:700 22px "Space Grotesk",sans-serif;color:var(--ink);z-index:50;pointer-events:none}.other{margin-top:6px}
+.ro [data-act=scanpick],.ro [data-act=addd],.ro [data-act=handd],.ro [data-act=editd],.ro [data-act=deld],.ro [data-act=genmon],.locked [data-act=addd],.locked [data-act=handd],.locked [data-act=genmon],.ro [data-act=hand],.ro [data-act=addm],.ro [data-act=backup],.ro [data-act=import],.ro [data-act=publish],.ro [data-act=rdone],.ro [data-act=rcx],.ro [data-act=rplan],.ro [data-act=redit],.ro [data-act=rdel],.ro [data-act=editm],.ro [data-act=delm],.ro [data-act=padd],.ro [data-act=pdel],.ro [data-act=psave],.ro [data-act=pundo],.ro [data-act=editname],.ro .edonly,.locked [data-act=hand],.locked [data-act=addm],.locked [data-act=backup],.locked [data-act=publish],body:not(.ro):not(.cloud) [data-act=lock],.locked.v2 [data-act=import],body:not(.locked) [data-act=unlock]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.dist span{transition:none}}
 @media(max-width:600px){.sum{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.tools select{flex:1 1 40%}.big{font-size:64px}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
@@ -127,7 +130,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band top"><div class="wrap">
   <div class="brand"><img src="logo.png" alt="Song Anh" width="67" height="72"><div><h1>Quản lý máy tính Song Anh</h1><p class="st" id="st">Đang tải dữ liệu…</p></div></div>
-  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Chia sẻ</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+  <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Chia sẻ</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden><input type="file" id="scanf" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
 </div></header>
 <nav class="tabs" aria-label="Mục">
   <a href="#may">Máy tính &amp; xếp hạng</a><a href="#thiet-bi">Thiết bị</a><a href="#luan-chuyen">Luân chuyển</a><a href="#nhan-vien">Nhân viên</a><a href="#thong-ke">Thống kê</a><a href="#tham-so">Bảng điểm</a><a href="#huong-dan">Hướng dẫn</a>
@@ -241,6 +244,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <tr><td>RAM 1 thanh (single-channel)</td><td>Máy chỉ có một thanh RAM nên tốc độ truyền dữ liệu chỉ bằng một nửa; nên thêm một thanh cùng loại.</td></tr>
     <tr><td>RAM … GB thấp → nâng … GB</td><td>Dung lượng RAM ít so với nhu cầu công việc; nên nâng thêm.</td></tr>
     <tr><td>Ổ C: đã dùng …% → dọn / mở rộng</td><td>Ổ cài Windows sắp đầy, máy dễ chậm hoặc lỗi; cần dọn bớt hoặc mở rộng.</td></tr>
+    <tr><td>Chưa cài driver card màn hình → cài driver</td><td>Card đồ hoạ của máy chưa có driver nên chỉ chạy ở chế độ hiển thị cơ bản; cần cài driver để card chạy đúng sức.</td></tr>
     <tr><td>VGA đời … · CPU đời …</td><td>Card màn hình hoặc CPU ra mắt từ năm ghi trong cảnh báo – linh kiện đã cũ, nên ưu tiên khi nâng cấp hoặc thay máy.</td></tr>
     <tr><td>Số liệu quét … → quét lại</td><td>Thông tin cấu hình đã cũ (quá 60 ngày) hoặc máy vừa thay linh kiện; cần quét lại cấu hình máy.</td></tr>
     <tr><td>Service Tag/UUID trùng lô HP OMEN</td><td>Ghi chú kỹ thuật: các máy HP OMEN cùng lô có mã máy giống nhau nên được nhận diện theo số serial ổ SSD. Không cần xử lý.</td></tr>
@@ -414,7 +418,7 @@ function renderDev(){
 
 function bars(title,entries){const mx=Math.max(1,...entries.map(e=>e[1]));return `<div><h3>${esc(title)}</h3>${entries.map(([l,n])=>`<div class="brow"><span>${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b class="num">${n}</b></div>`).join('')}</div>`}
 const countBy=(L,f)=>Object.entries(L.reduce((a,m)=>{const k=f(m);if(k!=null&&k!=='')a[k]=(a[k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]||nat(a[0],b[0]));
-const TODO=[['Windows hết hỗ trợ → nâng cấp',/hết hỗ trợ/],['RAM chạy chậm hơn thanh → bật XMP / đồng bộ',/XMP/],['RAM 1 thanh (single-channel)',/1 thanh/],['RAM dưới 32 GB',/thấp → nâng/],['Ổ C gần đầy',/^Ổ C/],['VGA / CPU đời cũ',/đời \d{4}/],['Cần quét lại cấu hình',/quét lại/],['Kế hoạch bàn giao trễ hạn',/trễ hạn/]];
+const TODO=[['Windows hết hỗ trợ → nâng cấp',/hết hỗ trợ/],['RAM chạy chậm hơn thanh → bật XMP / đồng bộ',/XMP/],['RAM 1 thanh (single-channel)',/1 thanh/],['RAM dưới 32 GB',/thấp → nâng/],['Ổ C gần đầy',/^Ổ C/],['VGA / CPU đời cũ',/đời \d{4}/],['Chưa cài driver card màn hình',/driver/],['Cần quét lại cấu hình',/quét lại/],['Kế hoạch bàn giao trễ hạn',/trễ hạn/]];
 function renderStats(){
   const L=S.D.L,DV=S.D.DV,ds=[...new Set(L.map(m=>m.dept))].sort(nat);
   const avg=a=>{const s=a.filter(m=>m.score!=null);return s.length?r1(s.reduce((x,m)=>x+m.score,0)/s.length).toFixed(1):'–'};
@@ -547,9 +551,15 @@ function pick(k,v,groups){
   return `<select name="${k}" data-pick><option value=""${cur?'':' selected'}>— chọn —</option>${body}<option value="__new">+ Khác (nhập mới)…</option></select><input name="${k}__o" class="other" placeholder="Nhập giá trị mới" hidden>`;
 }
 function setPick(k,v){const sel=$(`#mf select[name=${k}]`);if(!sel||v==null||v==='')return;v=String(v);if(![...sel.options].some(o=>o.value===v))sel.add(new Option(v,v),1);sel.value=v;sel.nextElementSibling.hidden=true}
-function machForm(name){
-  const o=name?S.M.find(m=>m.name===name):{status:'Đang dùng',scan:today()},P=S.P||EMPTYP;
-  modal(name?'Sửa thông tin '+name:'Thêm máy',`<div class="fg">${MF.map(([k,l,t,w])=>{const v=o?.[k]??'',ro=k==='name'&&name;
+function machForm(name,pre){
+  const cur=name?S.M.find(m=>m.name===name):null,P=S.P||EMPTYP,stamp=`(${fmtD(today())})`;
+  let o=cur||{status:'Đang dùng',scan:today()};
+  if(pre&&cur){o={...cur};for(const k of SCANF)o[k]=pre.m[k];if(!o.scanUser)o.scanUser=pre.m.scanUser;
+    const u=S.D.byM[cur.name]&&S.D.byM[cur.name].user;if(pre.m.scanUser&&nk(pre.m.scanUser)!==nk(u))pre.warn.push(`Lúc quét, máy đăng nhập tài khoản ${pre.m.scanUser}, khác người đang dùng máy trên trang (${u||'trống'}). Nếu máy đã đổi người, hãy ghi “Bàn giao máy” sau khi lưu.`);
+    if(cur.scan&&pre.m.scan<cur.scan)pre.warn.unshift(`File này quét ngày ${fmtD(pre.m.scan)}, cũ hơn dữ liệu đang có (quét ${fmtD(cur.scan)}) – kiểm tra đã chọn đúng file mới nhất.`);
+    o.memo=[cur.memo,`Cập nhật cấu hình từ file quét ${pre.file} ${stamp}`,...pre.memo.filter(x=>!/VRAM 4 GB/.test(cur.memo||''))].filter(Boolean).join('\n')}
+  else if(pre)o={status:'Đang dùng',...pre.m,memo:[`Thêm từ file quét ${pre.file} ${stamp}`,...pre.memo].join('\n')};
+  modal(pre?(cur?'Cập nhật cấu hình '+cur.name:'Thêm máy từ file quét'):name?'Sửa thông tin '+name:'Thêm máy',`<div class="fg">${scanBox(pre,cur,o)}${MF.map(([k,l,t,w])=>{const v=o?.[k]??'',ro=k==='name'&&name;
     const ctl=t==='pick'||t==='pickn'?pick(k,v):t==='sel'?`<select name="${k}">${MSTAT.map(s=>`<option${s===(v||'Đang dùng')?' selected':''}>${s}</option>`).join('')}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t||'text'}" value="${esc(v)}"${ro?' readonly':''}${k==='name'?' required placeholder="VD: PC-50"':''}>`;
     return `<label class="${w||''}">${l}${ctl}</label>`}).join('')}
   <p class="w mute hint">Chọn từ danh sách; giá trị chưa có thì chọn “+ Khác (nhập mới)…”. Chọn CPU / card ở nhóm “Có trong bảng điểm” thì máy có điểm ngay, và Nhân / Luồng, VRAM tự điền.${name?' Tên máy không đổi được ở đây; máy đổi tên thì thêm máy mới rồi xoá máy cũ.':''}</p></div>`,async fd=>{
@@ -561,8 +571,9 @@ function machForm(name){
     if(!name&&S.M.some(m=>m.name.toLowerCase()===d.name.toLowerCase()))return 'Đã có máy tên này.';
     for(const [k,l,t] of MF)if(t==='pickn'&&d[k]!=null&&!(d[k]>=0))return `Ô “${l}” phải là số.`;
     d.updatedAt=new Date().toISOString();
-    return save(()=>S.db.doc('machines/'+d.name).set(d),name?'Đã lưu '+d.name:'Đã thêm '+d.name);
-  });
+    const mk=pre&&fd.get('mkdev')==='on'&&pre.devs.length;
+    return save(async()=>{await S.db.doc('machines/'+d.name).set(d);if(mk)await DB.addDevs(d.name,pre.devs)},(name?'Đã lưu ':'Đã thêm ')+d.name+(mk?` và ${pre.devs.length} thiết bị`:''));
+  },pre&&!cur?'Thêm máy':'Lưu');
   $$('#mf select[data-pick]').forEach(sel=>sel.addEventListener('change',()=>{const o2=sel.nextElementSibling;o2.hidden=sel.value!=='__new';if(!o2.hidden)o2.focus();
     if(sel.name==='cpu'){const c=P.cpu.find(x=>x.n===sel.value);if(c)setPick('cores',ncores(c.cores))}
     if(sel.name==='vga'){const g=P.vga.find(x=>x.n===sel.value);if(g)setPick('vram',g.vram)}}));
@@ -632,6 +643,128 @@ function devHandForm(id,rot){
 }
 function genMon(){const L=monList();if(!L.length)return toast('Không còn màn hình nào để tạo: mọi máy có thông tin màn hình đều đã có trong danh sách.');
   ask(`Tạo ${L.length} màn hình từ cấu hình quét của ${new Set(L.map(x=>x.m)).size} máy? Mỗi màn hình được gắn với máy của nó và nhận mã MH-… tự động. Sau đó sửa (thêm serial) hoặc xoá được từng cái.`,'Tạo màn hình',()=>save(()=>DB.genMon(),`Đã tạo ${L.length} màn hình`))}
+/* Đọc file quét cấu hình (ThongTinMayTinh_….xlsx) ngay trong trình duyệt – file không gửi đi đâu. */
+async function unzip(buf,want){
+  const v=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('file không phải Excel (.xlsx)');
+  const out={},n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
+  for(let k=0;k<n;k++){
+    if(v.getUint32(p,true)!==0x02014b50)throw new Error('file Excel bị hỏng');
+    const meth=v.getUint16(p+10,true),csz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!want(name))continue;
+    const st=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),raw=u8.subarray(st,st+csz);
+    out[name]=meth===0?td.decode(raw):meth===8?await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():null}
+  return out}
+const xdoc=t=>new DOMParser().parseFromString(t,'application/xml'),xtags=(el,n)=>[...el.getElementsByTagNameNS('*',n)];
+const colIdx=ref=>{const m=/^([A-Z]+)/.exec(ref||'');if(!m)return -1;let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1};
+async function readXlsx(file){
+  const f=await unzip(await file.arrayBuffer(),n=>/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/.test(n));
+  if(!f['xl/workbook.xml'])throw new Error('file không phải Excel (.xlsx)');
+  const txt=el=>xtags(el,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+  const ss=f['xl/sharedStrings.xml']?xtags(xdoc(f['xl/sharedStrings.xml']),'si').map(txt):[];
+  const rel={};for(const r of xtags(xdoc(f['xl/_rels/workbook.xml.rels']||'<x/>'),'Relationship'))rel[r.getAttribute('Id')]=r.getAttribute('Target');
+  const wb={};
+  for(const sh of xtags(xdoc(f['xl/workbook.xml']),'sheet')){
+    const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    const x=f['xl/'+String(rel[rid]||'').replace(/^\/?(xl\/)?/,'')];if(!x)continue;
+    const rows=[];let rn=0;
+    for(const row of xtags(xdoc(x),'row')){rn=+row.getAttribute('r')||rn+1;const a=[];let cn=-1;
+      for(const c of xtags(row,'c')){const ci=colIdx(c.getAttribute('r'));cn=ci<0?cn+1:ci;const t=c.getAttribute('t'),ve=xtags(c,'v')[0];
+        a[cn]=t==='s'?(ss[+(ve&&ve.textContent)]??''):t==='inlineStr'?txt(c):t==='str'||t==='e'?(ve?ve.textContent:''):t==='b'?(ve?ve.textContent==='1':null):ve&&ve.textContent!==''?+ve.textContent:null}
+      rows[rn-1]=a}
+    wb[sh.getAttribute('name')]=rows}
+  return wb}
+const BUILD_VER={'19045':'22H2','22621':'22H2','22631':'23H2','26100':'24H2','26200':'25H2','26300':'26H2'};
+/* Mã PCI của card màn hình, lấy từ các file quét của công ty – dùng khi máy chưa cài driver card. */
+const PCI_VGA={'10DE:103A':'Quadro K6000','10DE:1B81':'GeForce GTX 1070','10DE:1B83':'GeForce GTX 1060','10DE:1BB1':'Quadro P4000','10DE:1C03':'GeForce GTX 1060','10DE:2184':'GeForce GTX 1660','10DE:21C4':'GeForce GTX 1660 SUPER','10DE:2504':'GeForce RTX 3060','10DE:2582':'GeForce RTX 3050','10DE:2D83':'GeForce RTX 5050','10DE:2F06':'GeForce RTX 5060','1002:73FF':'Radeon RX 6600'};
+const SYS_ACC=/^(joindomain|admin|administrator|user|guest|defaultuser\d*|test|it|owner|pc|dell|hp|asus|lenovo|acer|msi)$/i,FAKE_HID=/Bluetooth LE Service|\{[0-9a-f-]{36}\}|Standard PS\/2|PS\/2 Compatible|Terminal Server|Remote Desktop/i;
+const RAM_PART=[[/D5-(\d{4})/,1],[/F[45]-(\d{4})/,1],[/KF(\d{4})C/,1],[/GD4(\d{2})C/,100],[/-(\d{4})F$/,1],[/AX5U(\d{4})/,1],[/DDR4[ -](\d{4})/,1]];
+const DISK_NOM=[120,128,240,250,256,480,500,512,960,1000,1024,2000,2048,4000];
+function fromScan(wb,fname){
+  const str=v=>v==null?'':String(v).trim(),num=v=>parseFloat(str(v).replace(/,/g,''));
+  const rows=n=>(wb[n]||[]).slice(1).filter(r=>r&&r.some(x=>x!=null&&x!==''));
+  const ov={};for(const r of wb['Tổng quan']||[])if(r&&r[0]!=null)ov[str(r[0])]=r[1];
+  const name=str(ov['Tên máy tính']);
+  if(!name)throw new Error('file không đúng mẫu quét cấu hình (không thấy trang “Tổng quan” / ô “Tên máy tính”)');
+  const P=S.P||EMPTYP,warn=[],memo=[],skip=[],devs=[];
+  const at=ov['Ngày kiểm tra'],dm=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(str(at));
+  const scan=dm?`${dm[3]}-${pad(dm[2])}-${pad(dm[1])}`:typeof at==='number'?new Date(Math.round((at-25569)*864e5)).toISOString().slice(0,10):today();
+  const b=(/Build (\d+)/i.exec(str(ov['Phiên bản Windows']))||[])[1]||'';
+  const os=`${str(ov['Hệ điều hành']).replace('Microsoft ','').replace(' 64-bit','').replace('Windows ','Win ').replace(' for Workstations',' WS')} ${BUILD_VER[b]||(b?'build '+b:'')}`.trim();
+  const mb=rows('Mainboard')[0]||[];
+  const shortM=x=>str(x).replace('Micro-Star International Co., Ltd.','MSI').replace(/Gigabyte Technology Co\., Ltd\./i,'Gigabyte').replace('Dell Inc.','Dell').replace(/ASUSTeK COMPUTER INC\./i,'ASUS').replace(' Desktop PC','').replace(/\s+/g,' ').trim();
+  const GEN=/^(system product name|system manufacturer|to be filled by o\.e\.m\.|default string|not applicable|)$/i;
+  let model=shortM(`${str(ov['Hãng máy'])} ${str(ov['Model máy'])}`);
+  if((GEN.test(str(ov['Model máy']))||GEN.test(str(ov['Hãng máy'])))&&shortM(`${str(mb[0])} ${str(mb[1])}`))model=shortM(`${str(mb[0])} ${str(mb[1])}`)+' (lắp ráp)';
+  const c=rows('CPU')[0]||[];
+  const cpu=str(c[0]||ov.CPU).replace(/\((R|TM)\)/g,'').replace(/\d+th Gen /,'').replace(/\s*CPU\s*@.*$/,'').replace(' Processor','').replace(/\s+/g,' ').trim();
+  const cores=c[3]!=null&&c[4]!=null?`${c[3]}/${c[4]}`:'';
+  const rr=rows('RAM').filter(r=>r[1]);
+  const ram=rr.length?Math.round(rr.reduce((a,r)=>a+(num(r[3])||0),0)):Math.round(num(ov.RAM))||null;
+  const run=Math.min(...rr.map(r=>+(r[6]||r[5])||Infinity));
+  const ramDet=rr.length?`${str(rr[0][4])} ${isFinite(run)?run:'?'}MHz · ${rr.length}/${str(mb[9])||'?'} khe`:'';
+  const ps=Math.max(0,...rr.map(r=>{for(const [rx,k] of RAM_PART){const x=rx.exec(str(r[10]));if(x)return +x[1]*k}return 0})),vend=new Set(rr.map(r=>str(r[9]))).size;
+  const IG=/Intel.*(UHD|Iris|HD) Graphics/i,BASIC=/Microsoft Basic (Display|Render)/i,vr=rows('VGA').filter(r=>r[0]);
+  const g=vr.find(r=>!IG.test(str(r[0])))||vr[0];let vga='',vram=null,noDrv=false;
+  if(g&&BASIC.test(str(g[0]))){noDrv=true;const id=/VEN_([0-9A-F]{4})&DEV_([0-9A-F]{4})/i.exec(str(g[10])),k=id?(id[1]+':'+id[2]).toUpperCase():'';vga=PCI_VGA[k]||'';
+    warn.push(vga?`Card màn hình chưa cài driver (Windows ghi “${str(g[0])}”). Trang nhận card theo mã PCI ${k} là ${vga} – kiểm tra lại.`:`Card màn hình chưa cài driver (Windows ghi “${str(g[0])}”${k?', mã PCI '+k:''}) – chọn đúng card ở ô Card màn hình.`)}
+  else if(g){vga=str(g[0]).replace(/\((R|TM)\)/g,'').replace('NVIDIA ','').replace('AMD ','').trim().replace(/\s+\d+GB$/,'').trim();vram=num(g[2]);if(!(vram>0))vram=null}
+  const pv=P.vga.find(x=>x.n===vga);
+  if(pv&&+pv.vram&&(vram==null||(vram===4&&+pv.vram!==4))){if(vram===4)memo.push(`File quét ghi VRAM 4 GB (Windows chỉ đọc được tối đa 4 GB) – lấy ${pv.vram} GB theo bảng điểm.`);vram=+pv.vram}
+  if(vga&&!pv)warn.push(`Card ${vga} chưa có trong bảng điểm – máy sẽ hiện “Thiếu benchmark” tới khi thêm card này ở tab Bảng điểm.`);
+  if(cpu&&!P.cpu.some(x=>x.n===cpu))warn.push(`CPU ${cpu} chưa có trong bảng điểm – máy sẽ hiện “Thiếu benchmark” tới khi thêm CPU này ở tab Bảng điểm.`);
+  const nominal=x=>{const best=DISK_NOM.reduce((a,y)=>Math.abs(y-x)<Math.abs(a-x)?y:a);return Math.abs(best-x)/best<.06?best:Math.round(x)};
+  const cap=x=>x>=1000?`${+(x%1000===0?x/1000:x/1024).toFixed(2)}TB`:`${x}GB`;
+  const disks=[];let ssd=0;
+  for(const r of rows('Ổ cứng').filter(r=>r[1])){
+    if(/usb/i.test(str(r[3])+' '+str(r[10]))||/usb/i.test(str(r[5]))){skip.push(`${str(r[1])} (${str(r[4])})`);continue}
+    const gb=nominal(num(r[4])*(/TB/i.test(str(r[4]))?1024:1)*1.073741824),md=str(r[5]||r[1]);
+    const t=/^(SSD|HDD)$/i.test(str(r[2]))?str(r[2]).toUpperCase():/^(WDC )?WD\d/.test(md)||/^ST\d/.test(md)?'HDD':'SSD';
+    disks.push(`${t} ${cap(gb)}`);if(t==='SSD')ssd+=({1000:1024,2000:2048,4000:4096})[gb]||gb}
+  const cp=rows('Phân vùng').find(r=>/^C:?$/i.test(str(r[0]))),cu=cp?num(cp[7]):NaN;
+  const mons=[];
+  for(const r of rows('Màn hình')){if(r[0]==null)continue;const br=str(r[1]);let md=str(r[3]);if(br&&md.toUpperCase().startsWith(br.toUpperCase()+' '))md=md.slice(br.length+1);
+    const lab=`${br} ${md}${typeof r[8]==='number'?` ${r[8]}"`:''}`.trim();mons.push(lab);devs.push({type:'Màn hình',model:lab,serial:/^0*$/.test(str(r[4]))?'':str(r[4])})}
+  const cnt=new Map();for(const x of mons)cnt.set(x,(cnt.get(x)||0)+1);
+  for(const r of rows('Bàn phím & Chuột')){const t=str(r[2]);if(/bàn phím|chuột/i.test(t)&&!FAKE_HID.test(str(r[3])+' '+str(r[4])))devs.push({type:/chuột/i.test(t)?'Chuột':'Bàn phím',model:str(r[3])||str(r[4]),serial:''})}
+  const acc=str(ov['Người đang đăng nhập']).split('\\').pop(),label=(/^ThongTinMayTinh_.+?_\d{8}_\d{6}_(.+?)(\s*\(\d+\))?\.xlsx$/i.exec(fname)||[])[1]||'';
+  let scanUser=acc;
+  if(!acc||SYS_ACC.test(acc)){scanUser='';warn.push(`Lúc quét, máy ${acc?`đăng nhập tài khoản ${acc} (tài khoản cài đặt / quản trị)`:'không có ai đăng nhập'} nên ô “Người dùng lúc quét” để trống – nhập tài khoản thật nếu biết${label?` (tên ghi trong file: ${label})`:''}.`)}
+  const depts=[...new Set([...PRESET.dept,...S.M.map(m=>m.dept).filter(Boolean)])];
+  const dept=depts.filter(d=>label.toLowerCase().endsWith(d.toLowerCase())).sort((x,y)=>y.length-x.length)[0]||((/^SA-([A-Z]+)\d/i.exec(name)||[])[1]||'').toUpperCase();
+  const n=[];
+  if(/^Win 10/.test(os))n.push('Windows 10 hết hỗ trợ (10/2025) → nâng Windows 11');else if(/23H2/.test(os))n.push('Win 11 23H2 hết hỗ trợ (11/2025) → cập nhật 25H2');else if(/24H2/.test(os))n.push('Win 11 24H2 hết hỗ trợ (10/2026) → cập nhật 25H2');
+  if(cu>=90)n.push(`Ổ C: đã dùng ${Math.round(cu)}% → dọn / mở rộng`);
+  if(rr.length===1)n.push('RAM 1 thanh (single-channel) → thêm 1 thanh cùng loại');else if(ram&&ram<32)n.push(`RAM ${ram} GB thấp → nâng 32 GB`);
+  if(ps&&isFinite(run)&&ps-run>=100)n.push(vend>1?`RAM lẫn ${vend} hãng, chạy ${run} MHz (thanh hỗ trợ ${ps}) → đồng bộ RAM / bật XMP`:`RAM ${ps} MHz đang chạy ${run} MHz → bật XMP`);
+  if(noDrv)n.push('Chưa cài driver card màn hình → cài driver');
+  const vy=pv&&+pv.year,cy=+((P.cpu.find(x=>x.n===cpu)||{}).year);if(vy&&vy<=2017)n.push(`VGA đời ${vy}`);if(cy&&cy<=2020)n.push(`CPU đời ${cy}`);
+  if(model==='HP OMEN 40L')n.push('Service Tag/UUID trùng lô HP OMEN (nhận diện theo serial SSD)');
+  return {file:fname,at:str(at),acc,label,warn,memo,skip,devs,
+    m:{name,dept,model,os,cpu,cores,ram,ramDet,vga,vram,ssd,disk:disks.join(' + '),nmon:mons.length,mon:[...cnt].map(([k,x])=>x>1?`${x}× ${k}`:k).join(' + '),scan,scanUser,note:n.join('; ')}}}
+const SCANF=['model','os','cpu','cores','ram','ramDet','vga','vram','ssd','disk','nmon','mon','scan','note'];
+async function importScan(file){
+  if(S.ro||!S.ok.m)return;
+  if(!/\.xlsx$/i.test(file.name))return toast('Chọn file .xlsx của công cụ quét cấu hình (ThongTinMayTinh_….xlsx).');
+  if(!('DecompressionStream' in window))return toast('Trình duyệt này quá cũ để đọc file Excel – dùng Chrome, Edge hoặc Firefox bản mới.');
+  let pre;try{pre=fromScan(await readXlsx(file),file.name)}catch(e){return toast('Không đọc được file: '+(e.message||'lỗi')+'.')}
+  const cur=S.M.find(m=>m.name.toLowerCase()===pre.m.name.toLowerCase());
+  closeModal();machForm(cur?cur.name:null,pre);
+}
+function scanBox(pre,cur,o){
+  if(!pre)return `<div class="w scanbar"><button type="button" class="btn" data-act="scanpick">${cur?'Cập nhật từ file quét (.xlsx)…':'Nạp từ file quét (.xlsx)…'}</button><span class="mute hint">Các ô bên dưới tự điền theo file ThongTinMayTinh_….xlsx. Có thể kéo thả file vào trang.</span></div>`;
+  const lab=Object.fromEntries(MF.map(([k,l])=>[k,l])),show=(k,v)=>k==='scan'?fmtD(v):String(v??'');
+  const chg=cur?SCANF.filter(k=>String(cur[k]??'')!==String(o[k]??'')).map(k=>`<li><b>${esc(lab[k])}</b>: ${esc(show(k,cur[k]))||'—'} → ${esc(show(k,o[k]))||'—'}</li>`):[];
+  const hasDev=S.V.some(v=>v.scanOf===o.name||v.at===o.name),dsum=pre.devs.map(d=>`${d.type} ${d.model}${d.serial?' (S/N '+d.serial+')':''}`).join(', ');
+  return `<div class="w scanbox"><p style="margin:0"><b>Đã đọc ${esc(pre.file)}</b>${pre.at?` · quét lúc ${esc(pre.at)}`:''} <button type="button" class="btn sm" data-act="scanpick" style="margin-left:6px">Chọn file khác…</button></p>
+  <p style="margin:8px 0 0">${cur?`Máy <b>${esc(cur.name)}</b> đã có trong danh sách – bấm <b>Lưu</b> để cập nhật cấu hình theo lần quét này. Bộ phận, trạng thái và người dùng giữ nguyên.`:'Các ô bên dưới đã điền sẵn từ file. Kiểm tra lại rồi bấm <b>Thêm máy</b>.'}</p>
+  ${cur?(chg.length?`<ul>${chg.join('')}</ul>`:'<p class="mute" style="margin:6px 0 0">Cấu hình không đổi so với dữ liệu đang có.</p>'):''}
+  ${pre.warn.length?`<ul>${pre.warn.map(x=>`<li class="red">${esc(x)}</li>`).join('')}</ul>`:''}
+  ${pre.skip.length?`<p class="mute" style="margin:6px 0 0">Không tính ổ USB: ${esc(pre.skip.join(', '))}.</p>`:''}
+  ${pre.devs.length?hasDev?`<p class="mute" style="margin:6px 0 0">Máy đã có thiết bị trong tab Thiết bị nên không tạo thêm.</p>`:`<label class="rd" style="margin-top:6px"><input type="checkbox" name="mkdev" checked> Thêm vào tab Thiết bị, gắn với máy này: ${esc(dsum)}</label>`:''}</div>`;
+}
 const csvCell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const toCsv=(h,rows)=>'﻿'+[h,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
@@ -650,6 +783,8 @@ const DB={
   genMon:async()=>mut(d=>{d.devices=d.devices||{};const now=new Date().toISOString(),have=new Set(Object.values(d.devices).map(v=>v.scanOf).filter(Boolean));
     for(const m of Object.values(d.machines).sort((a,b)=>nat(a.name,b.name))){if(have.has(m.name))continue;
       for(const model of monParts(m.mon))d.devices[newId()]={type:'Màn hình',code:nextCode('Màn hình',Object.values(d.devices)),model,serial:'',at:m.name,holder:'',status:'Đang dùng',note:'',scanOf:m.name,createdAt:now}}}),
+  addDevs:async(at,list)=>mut(d=>{d.devices=d.devices||{};if(Object.values(d.devices).some(v=>v.scanOf===at))return;const now=new Date().toISOString();
+    for(const x of list)d.devices[newId()]={type:x.type,code:nextCode(x.type,Object.values(d.devices)),model:x.model,serial:x.serial||'',at,holder:'',status:'Đang dùng',note:'',scanOf:at,createdAt:now}}),
   delDev:async id=>mut(d=>{delete d.devices[id];for(const [k,r] of Object.entries(d.rotations))if(r.device===id)delete d.rotations[k]}),
   doc(path){const [c,id]=path.split('/');return {
     set:async v=>mut(d=>{if(c==='config')d.params=v;else d[c][id]=v}),
@@ -683,7 +818,7 @@ function parseBackup(text){
 }
 /* Xuất bản cho người xem: mã hoá AES-GCM (khoá từ mật khẩu qua PBKDF2) rồi ghi file vào repo qua GitHub API. */
 const ENC='du-lieu-xem.enc',PWKEY='quan-ly-may-tinh.xem',PUBKEY='quan-ly-may-tinh.xuatban';
-const EDIT=new Set(['hand','addm','backup','import','publish','rdone','rcx','rplan','redit','rdel','editm','delm','padd','pdel','psave','pundo','editname','addd','editd','handd','deld','genmon']);
+const EDIT=new Set(['hand','addm','backup','import','publish','rdone','rcx','rplan','redit','rdel','editm','delm','padd','pdel','psave','pundo','editname','addd','editd','handd','deld','genmon','scanpick']);
 const REPO=(()=>{const h=location.hostname.match(/^([^.]+)\.github\.io$/i),s=location.pathname.split('/').filter(Boolean)[0];return h&&s?{owner:h[1],repo:s}:{owner:'BaoHuy-Dev',repo:'quan-ly-may-tinh'}})();
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s)};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -861,6 +996,7 @@ document.addEventListener('click',async e=>{
   else if(a==='editd')devForm(t.dataset.d);
   else if(a==='handd'){if(!S.ok.m)return toast('Dữ liệu chưa tải xong.');devHandForm(t.dataset.d)}
   else if(a==='deld'){const v=S.D.byDv[t.dataset.d];if(v)ask(`Xoá thiết bị ${v.code} (${v.type}${v.model?' '+v.model:''})? ${v.hist.length?v.hist.length+' lượt chuyển của thiết bị trong sổ cũng bị xoá. ':''}Không hoàn tác được.`,'Xoá thiết bị',()=>save(()=>DB.delDev(v.id),'Đã xoá '+v.code).then(m=>{if(!m)closeSheet();return m}))}
+  else if(a==='scanpick')$('#scanf').click();
   else if(a==='genmon'){if(!S.ok.m)return toast('Dữ liệu chưa tải xong.');genMon()}
   else if(a==='csvd'&&S.ok.m)giveCsv(`thiet-bi-${today()}.csv`,csvD());
   else if(a==='dt'){S.df.type=t.dataset.t;render()}
@@ -905,6 +1041,11 @@ $('#sort').addEventListener('change',e=>{S.f.sort=e.target.value;if(S.ok.m)rende
 $('#warn').addEventListener('change',e=>{S.f.warn=e.target.checked;if(S.ok.m)render()});
 $('#pv').addEventListener('input',e=>{if(S.ro||!e.target.dataset.k)return;if(!S.pw){S.pw=readParams();$('#pv').dataset.live='1';const u=$('#pv [data-act=pundo]');if(u)u.disabled=false}if(e.target.dataset.k.startsWith('w_'))wsum()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(S.sel)closeSheet()}else if(e.key==='Enter'&&e.target.matches('tr[data-act=open]'))openSheet(e.target.dataset.n)});
+$('#scanf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importScan(f)});
+const canDrop=e=>!S.ro&&!!S.db&&S.ok.m&&!document.body.classList.contains('locked')&&[...((e.dataTransfer&&e.dataTransfer.types)||[])].includes('Files');
+document.addEventListener('dragover',e=>{if(!canDrop(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('drop')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
+document.addEventListener('drop',e=>{document.body.classList.remove('drop');if(!canDrop(e))return;e.preventDefault();const f=[...e.dataTransfer.files].find(x=>/\.xlsx$/i.test(x.name));if(f)importScan(f);else toast('Kéo thả file .xlsx của công cụ quét cấu hình (ThongTinMayTinh_….xlsx).')});
 $('#imp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
 window.addEventListener('storage',e=>{if(e.key===KEY&&!S.ro&&!document.body.classList.contains('locked')){loadAll();render()}});
 try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');S.db=DB}catch(e){}
