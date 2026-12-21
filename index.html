@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-build="2026-12-21c">
+<html lang="vi" data-build="2026-12-21d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,6 +105,7 @@ legend{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px}
 .pt input{min-height:36px;padding:4px 8px;font-size:15px}.pt td{padding:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:40;max-width:calc(100% - 32px)}
 .toast[hidden]{display:none}
+td.stt{color:var(--mute);width:3.2em}th.stt{width:3.2em}
 .upd{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 16px;background:var(--new);color:var(--newfg);font-weight:600;text-align:center}.upd[hidden]{display:none}
 .ver{font-size:12px;color:var(--mute);padding-block:28px 36px}
 .doc{max-width:880px}.doc h3{font-size:22px;margin:40px 0 12px;scroll-margin-top:16px}.doc p,.doc li{max-width:72ch}
@@ -162,7 +163,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <button class="btn" data-act="csvm">Tải CSV</button>
     </div>
     <p class="cnt" id="cnt"></p>
-    <div class="scroll"><table class="stack"><thead><tr><th class="num">Hạng</th><th>Máy</th><th>Người sử dụng</th><th>Họ tên</th><th>Bộ phận</th><th>Điểm</th><th>CPU</th><th class="num">RAM</th><th>Card màn hình</th><th class="num">SSD</th><th>Hệ điều hành</th><th class="num">Cảnh báo</th></tr></thead><tbody id="tb"><tr><td colspan="12" class="empty">Đang tải dữ liệu…</td></tr></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th class="num stt">STT</th><th class="num">Hạng</th><th>Máy</th><th>Người sử dụng</th><th>Họ tên</th><th>Bộ phận</th><th>Điểm</th><th>CPU</th><th class="num">RAM</th><th>Card màn hình</th><th class="num">SSD</th><th>Hệ điều hành</th><th class="num">Cảnh báo</th></tr></thead><tbody id="tb"><tr><td colspan="13" class="empty">Đang tải dữ liệu…</td></tr></tbody></table></div>
   </div></div>
 </section>
 
@@ -178,7 +179,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <button class="btn" data-act="csvd">Tải CSV</button>
   </div>
   <p class="cnt" id="dcnt"></p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Hãng / Model</th><th>Gắn với máy</th><th>Người sử dụng</th><th>Họ tên</th><th class="num">Từ ngày</th></tr></thead><tbody id="dtb"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th class="num stt">STT</th><th>Mã</th><th>Loại</th><th>Hãng / Model</th><th>Gắn với máy</th><th>Người sử dụng</th><th>Họ tên</th><th class="num">Từ ngày</th></tr></thead><tbody id="dtb"></tbody></table></div>
 </div></div></section>
 
 <section id="v-luan-chuyen" hidden><div class="band"><div class="wrap">
@@ -191,7 +192,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <div class="seg" id="rst" role="group" aria-label="Trạng thái"><button data-s="all" aria-pressed="true">Tất cả</button><button data-s="done" aria-pressed="false">Đã bàn giao</button><button data-s="plan" aria-pressed="false">Kế hoạch</button><button data-s="late" aria-pressed="false">Trễ hạn</button><button data-s="cx" aria-pressed="false">Huỷ</button></div>
     <button class="btn" data-act="csvr">Tải CSV</button>
   </div>
-  <div class="scroll"><table class="stack"><thead><tr><th class="num">Ngày</th><th>Máy / thiết bị</th><th>Từ người dùng</th><th>Sang người dùng</th><th>Lý do</th><th>Trạng thái</th><th>Ghi chú</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th class="num stt">STT</th><th class="num">Ngày</th><th>Máy / thiết bị</th><th>Từ người dùng</th><th>Sang người dùng</th><th>Lý do</th><th>Trạng thái</th><th>Ghi chú</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div>
 </div></div></section>
 
 <section id="v-nhan-vien" hidden><div class="band"><div class="wrap">
@@ -199,7 +200,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <p class="mute" style="max-width:72ch">Mỗi dòng là một tài khoản người dùng máy, kèm họ tên thật, máy và thiết bị đang dùng.<span class="edonly"> Gõ họ tên vào ô rồi bấm <kbd>Enter</kbd> hoặc <kbd>Tab</kbd> sang ô tiếp theo – trang tự lưu. Xoá hết chữ trong ô để bỏ họ tên.</span></p>
   <div class="tools" style="margin-top:12px"><input type="search" id="nq" placeholder="Tìm tài khoản, họ tên, tên máy…" aria-label="Tìm nhân viên"><label class="chk"><input type="checkbox" id="nmiss"> Chỉ người chưa có họ tên</label><span class="mute edonly" id="nst" role="status"></span></div>
   <p class="cnt" id="ncnt"></p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Đang dùng máy</th><th>Bộ phận</th><th>Thiết bị</th></tr></thead><tbody id="ntb"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th class="num stt">STT</th><th>Tài khoản</th><th>Họ tên</th><th>Đang dùng máy</th><th>Bộ phận</th><th>Thiết bị</th></tr></thead><tbody id="ntb"></tbody></table></div>
 </div></div></section>
 
 <section id="v-thong-ke" hidden><div class="band"><div class="wrap" id="sv"></div></div></section>
@@ -405,8 +406,8 @@ function renderMayList(){
   const by={new:(a,b)=>b.nw-a.nw||nat(a.dept,b.dept)||nat(a.name,b.name),score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>lastBlank(a.user,b.user)||nat(a.name,b.name),hoten:(a,b)=>lastBlank(hoTen(a.user),hoTen(b.user))||nat(a.name,b.name),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||''),win:(a,b)=>lastBlank(a.winDate,b.winDate)||nat(a.name,b.name)};
   list.sort(by[f.sort]);
   $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+(S.ro?' · bấm vào một dòng để xem chi tiết máy':' · bấm vào một dòng để xem chi tiết và bàn giao máy');
-  $('#tb').innerHTML=list.length?list.map(m=>`<tr${m.nw?' class="isnew"':''} data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b>${nbadge(m.nw)}<small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(hoTen(m.user))}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}${m.winDate||m.cloneDate?`<small>${[m.winDate&&'cài '+fmtD(m.winDate),m.cloneDate&&'chép ổ '+fmtD(m.cloneDate)].filter(Boolean).join(' · ')}</small>`:''}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
-    :`<tr><td colspan="12" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
+  $('#tb').innerHTML=list.length?list.map((m,i)=>`<tr${m.nw?' class="isnew"':''} data-act="open" data-n="${esc(m.name)}" tabindex="0"><td class="num stt">${i+1}</td><td class="num">${m.rank??'–'}</td><td><b>${esc(m.name)}</b>${nbadge(m.nw)}<small>${esc(m.model)}</small></td><td>${userCell(m)}</td><td>${esc(hoTen(m.user))}</td><td>${esc(m.dept)}</td><td>${scoreCell(m)}</td><td>${esc(m.cpu)}</td><td class="num">${esc(m.ram)} GB</td><td>${esc(m.vga)}</td><td class="num">${esc(m.ssd)} GB</td><td>${esc(m.os)}${m.winDate||m.cloneDate?`<small>${[m.winDate&&'cài '+fmtD(m.winDate),m.cloneDate&&'chép ổ '+fmtD(m.cloneDate)].filter(Boolean).join(' · ')}</small>`:''}</td><td class="num">${m.warns.length?`<span class="wn">${m.warns.length}</span>`:''}</td></tr>`).join('')
+    :`<tr><td colspan="13" class="empty">${L.length?'Không có máy nào khớp bộ lọc.':S.enc&&!S.ro?'Dữ liệu được khoá bằng mật khẩu. Bấm “Mở dữ liệu” và nhập mật khẩu người quản lý đã gửi cho bạn.':'Chưa có dữ liệu trong trình duyệt này. Bấm “Nạp dữ liệu” để mở file sao lưu (.json), hoặc “+ Thêm máy” để bắt đầu từ đầu.'}</td></tr>`;
 }
 
 const stBadge=r=>!r.status?'<span class="stb s-ok">Đã bàn giao</span>':r.status==='Huỷ'?'<span class="stb s-cx">Huỷ</span>':r.late?'<span class="stb s-late">Trễ hạn</span>':'<span class="stb s-pl">Kế hoạch</span>';
@@ -422,8 +423,8 @@ function renderRot(){
   $$('#rst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===rf.s));$('#rk').value=rf.k;
   const q=fold(rf.q).trim(),dt=r=>{const v=r.device&&S.D.byDv[r.device];return v?[v.code,v.type,v.model,v.serial]:[]};
   const list=[...R].reverse().filter(r=>(!rf.k||(rf.k==='d')===!!r.device)&&(rf.s==='all'||(rf.s==='done'&&!r.status)||(rf.s==='plan'&&r.status==='Kế hoạch')||(rf.s==='late'&&r.late)||(rf.s==='cx'&&r.status==='Huỷ'))&&(!q||fold([r.machine,r.from,hoTen(r.from),r.to,hoTen(r.to),r.fromAt,r.toAt,r.reason,r.note,...dt(r)].join(' ')).includes(q)));
-  $('#rtb').innerHTML=list.length?list.map(r=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num">${fmtD(r.date)}</td><td>${r.device?devCell(r):`<button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button>`}</td><td>${r.device?dWho(r.from,r.fromAt):uName(r.from)||'<i class="mute">trống</i>'}</td><td><b>${r.device?dWho(r.to,r.toAt):uName(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
-    :`<tr><td colspan="8" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':S.ro?'Chưa có lượt bàn giao nào. Người dùng của mỗi máy là người dùng lúc quét cấu hình.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
+  $('#rtb').innerHTML=list.length?list.map((r,i)=>`<tr class="${r.status==='Huỷ'?'cx':''}"><td class="num stt">${i+1}</td><td class="num">${fmtD(r.date)}</td><td>${r.device?devCell(r):`<button class="lnk" data-act="open" data-n="${esc(r.machine)}">${esc(r.machine)}</button>`}</td><td>${r.device?dWho(r.from,r.fromAt):uName(r.from)||'<i class="mute">trống</i>'}</td><td><b>${r.device?dWho(r.to,r.toAt):uName(r.newUser)||'<i class="mute">— trống —</i>'}</b></td><td>${esc(r.reason)}</td><td>${stBadge(r)}</td><td>${esc(r.note)}</td><td class="act">${rotBtns(r)}</td></tr>`).join('')
+    :`<tr><td colspan="9" class="empty">${R.length?'Không có lượt nào khớp bộ lọc.':S.ro?'Chưa có lượt bàn giao nào. Người dùng của mỗi máy là người dùng lúc quét cấu hình.':'Chưa có lượt bàn giao nào. Mốc ban đầu là người dùng lúc quét của từng máy – bấm “+ Bàn giao máy” để ghi lượt đầu tiên.'}</td></tr>`;
 }
 
 const monList=()=>{const have=new Set(S.V.map(v=>v.scanOf).filter(Boolean));return S.M.filter(m=>!have.has(m.name)).flatMap(m=>monParts(m.mon).map(model=>({m:m.name,model})))};
@@ -438,8 +439,8 @@ function renderDev(){
   const list=DV.filter(v=>(!df.type||v.type===df.type)&&(!df.loc||(df.loc==='at'?!!v.at:df.loc==='own'?!v.at&&!!v.holder:!v.at&&!v.holder))&&(!q||fold([v.code,v.type,v.model,v.serial,v.at,v.user,hoTen(v.user),v.status,v.note].join(' ')).includes(q))).sort((a,b)=>nat(a.type,b.type)||nat(a.code,b.code));
   $('#dcnt').textContent=(list.length===DV.length?`${DV.length} thiết bị`:`${list.length} / ${DV.length} thiết bị khớp bộ lọc`)+(DV.length?' · bấm vào một dòng để xem chi tiết'+(S.ro?'':' và bàn giao'):'');
   const miss=S.ro||DV.length?0:monList().length;
-  $('#dtb').innerHTML=list.length?list.map(v=>`<tr data-act="open" data-n="dev:${esc(v.id)}" tabindex="0"><td><b>${esc(v.code)}</b></td><td>${esc(v.type)}</td><td>${esc(v.model)}${v.serial?`<small>S/N ${esc(v.serial)}</small>`:''}</td><td>${v.at?esc(v.at)+(S.D.byM[v.at]?'':' <span class="mute">(đã xoá)</span>'):'<i class="mute">không gắn máy</i>'}</td><td>${v.user?esc(v.user):`<i class="mute">${v.at?'— trống —':'kho'}</i>`}${v.nchg?' <span class="tag">đã chuyển</span>':''}${v.status&&v.status!=='Đang dùng'?` <span class="tag">${esc(v.status)}</span>`:''}</td><td>${esc(hoTen(v.user))}</td><td class="num">${fmtD(v.since)}</td></tr>`).join('')
-    :`<tr><td colspan="7" class="empty">${DV.length?'Không có thiết bị nào khớp bộ lọc.':S.ro?'Chưa có thiết bị nào trong danh sách.':miss?`Chưa có thiết bị nào. Bấm “Tạo màn hình từ cấu hình máy” để tạo sẵn ${miss} màn hình từ dữ liệu quét, hoặc “+ Thêm thiết bị” để nhập tay.`:'Chưa có thiết bị nào. Bấm “+ Thêm thiết bị” để bắt đầu.'}</td></tr>`;
+  $('#dtb').innerHTML=list.length?list.map((v,i)=>`<tr data-act="open" data-n="dev:${esc(v.id)}" tabindex="0"><td class="num stt">${i+1}</td><td><b>${esc(v.code)}</b></td><td>${esc(v.type)}</td><td>${esc(v.model)}${v.serial?`<small>S/N ${esc(v.serial)}</small>`:''}</td><td>${v.at?esc(v.at)+(S.D.byM[v.at]?'':' <span class="mute">(đã xoá)</span>'):'<i class="mute">không gắn máy</i>'}</td><td>${v.user?esc(v.user):`<i class="mute">${v.at?'— trống —':'kho'}</i>`}${v.nchg?' <span class="tag">đã chuyển</span>':''}${v.status&&v.status!=='Đang dùng'?` <span class="tag">${esc(v.status)}</span>`:''}</td><td>${esc(hoTen(v.user))}</td><td class="num">${fmtD(v.since)}</td></tr>`).join('')
+    :`<tr><td colspan="8" class="empty">${DV.length?'Không có thiết bị nào khớp bộ lọc.':S.ro?'Chưa có thiết bị nào trong danh sách.':miss?`Chưa có thiết bị nào. Bấm “Tạo màn hình từ cấu hình máy” để tạo sẵn ${miss} màn hình từ dữ liệu quét, hoặc “+ Thêm thiết bị” để nhập tay.`:'Chưa có thiết bị nào. Bấm “+ Thêm thiết bị” để bắt đầu.'}</td></tr>`;
 }
 
 function bars(title,entries){const mx=Math.max(1,...entries.map(e=>e[1]));return `<div><h3>${esc(title)}</h3>${entries.map(([l,n])=>`<div class="brow"><span>${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b class="num">${n}</b></div>`).join('')}</div>`}
@@ -1002,10 +1003,10 @@ async function importFile(f){
   ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao${nd?', '+nd+' thiết bị':''})? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
 }
 function csvM(){const L=[...S.D.L].sort((a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name));
-  return toCsv(['Hạng','Phân loại','Điểm','Tên máy','Máy mới','Bộ phận','Người sử dụng hiện tại','Họ tên','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','Ngày cài Windows','Ngày sao chép ổ','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
-  L.map(m=>[m.rank??'',m.cls,m.score??'',m.name,m.nw?'Có':'',m.dept,m.user,hoTen(m.user),fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,fmtD(m.winDate),fmtD(m.cloneDate),m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
-function csvR(){return toCsv(['Ngày','Loại','Máy / thiết bị','Từ người dùng','Họ tên (từ)','Từ máy','Sang người dùng','Họ tên (sang)','Sang máy','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map(r=>{const v=r.device&&S.D.byDv[r.device];return [fmtD(r.date),r.device?(v?v.type:'Thiết bị'):'Máy tính',r.device?(v?v.code+(v.model?' · '+v.model:''):'(đã xoá)'):r.machine,r.from,hoTen(r.from),r.device?r.fromAt||'':'',r.to,hoTen(r.to),r.device?r.toAt||'':'',r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']}))}
-function csvD(){return toCsv(['Mã','Loại','Hãng / Model','Số serial','Gắn với máy','Người sử dụng','Họ tên','Trạng thái','Từ ngày','Số lần chuyển','Ghi chú'],[...S.D.DV].sort((a,b)=>nat(a.type,b.type)||nat(a.code,b.code)).map(v=>[v.code,v.type,v.model,v.serial,v.at,v.user,hoTen(v.user),v.status||'Đang dùng',fmtD(v.since),v.nchg,v.note]))}
+  return toCsv(['STT','Hạng','Phân loại','Điểm','Tên máy','Máy mới','Bộ phận','Người sử dụng hiện tại','Họ tên','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','Ngày cài Windows','Ngày sao chép ổ','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
+  L.map((m,i)=>[i+1,m.rank??'',m.cls,m.score??'',m.name,m.nw?'Có':'',m.dept,m.user,hoTen(m.user),fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,fmtD(m.winDate),fmtD(m.cloneDate),m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
+function csvR(){return toCsv(['STT','Ngày','Loại','Máy / thiết bị','Từ người dùng','Họ tên (từ)','Từ máy','Sang người dùng','Họ tên (sang)','Sang máy','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map((r,i)=>{const v=r.device&&S.D.byDv[r.device];return [i+1,fmtD(r.date),r.device?(v?v.type:'Thiết bị'):'Máy tính',r.device?(v?v.code+(v.model?' · '+v.model:''):'(đã xoá)'):r.machine,r.from,hoTen(r.from),r.device?r.fromAt||'':'',r.to,hoTen(r.to),r.device?r.toAt||'':'',r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']}))}
+function csvD(){return toCsv(['STT','Mã','Loại','Hãng / Model','Số serial','Gắn với máy','Người sử dụng','Họ tên','Trạng thái','Từ ngày','Số lần chuyển','Ghi chú'],[...S.D.DV].sort((a,b)=>nat(a.type,b.type)||nat(a.code,b.code)).map((v,i)=>[i+1,v.code,v.type,v.model,v.serial,v.at,v.user,hoTen(v.user),v.status||'Đang dùng',fmtD(v.since),v.nchg,v.note]))}
 
 function people(){
   const map=new Map(),get=u=>{u=String(u??'').trim();if(!u)return null;const k=nk(u);if(!map.has(k))map.set(k,{k,acc:u,ms:[],ds:[],dept:''});return map.get(k)},add=(u,m)=>{const p=get(u);if(p&&m){p.ms.push(m.name);if(!p.dept)p.dept=m.dept||''}};
@@ -1021,8 +1022,8 @@ function renderPeople(){
   const list=all.filter(p=>(!pf.miss||!p.name)&&(!q||fold([p.acc,p.name,p.ms.join(' '),p.dept,p.ds.map(v=>v.code+' '+v.type+' '+v.model).join(' ')].join(' ')).includes(q)));
   $('#ncnt').textContent=`${all.length} người · ${miss?miss+' người chưa có họ tên':'đã đủ họ tên'}${list.length!==all.length?` · đang hiện ${list.length}`:''}`;
   const fe=document.activeElement,fk=fe&&fe.closest&&fe.closest('#ntb')?fe.dataset.nk:null;
-  $('#ntb').innerHTML=list.length?list.map(p=>`<tr><td><b>${esc(p.acc)}</b></td><td>${S.ro?(esc(p.name)||'<i class="mute">—</i>'):`<input data-nk="${esc(p.k)}" value="${esc(p.name)}" placeholder="Nhập họ tên" aria-label="Họ tên của ${esc(p.acc)}" autocomplete="off">`}</td><td>${p.ms.map(n=>`<button class="lnk" data-act="open" data-n="${esc(n)}">${esc(n)}</button>${nbadge(S.D.byM[n]?.nw)}`).join(', ')||'<i class="mute">—</i>'}</td><td>${esc(p.dept)}</td><td>${dsCell(p.ds)}</td></tr>`).join('')
-    :`<tr><td colspan="5" class="empty">${all.length?'Không có ai khớp bộ lọc.':'Chưa có người dùng nào.'}</td></tr>`;
+  $('#ntb').innerHTML=list.length?list.map((p,i)=>`<tr><td class="num stt">${i+1}</td><td><b>${esc(p.acc)}</b></td><td>${S.ro?(esc(p.name)||'<i class="mute">—</i>'):`<input data-nk="${esc(p.k)}" value="${esc(p.name)}" placeholder="Nhập họ tên" aria-label="Họ tên của ${esc(p.acc)}" autocomplete="off">`}</td><td>${p.ms.map(n=>`<button class="lnk" data-act="open" data-n="${esc(n)}">${esc(n)}</button>${nbadge(S.D.byM[n]?.nw)}`).join(', ')||'<i class="mute">—</i>'}</td><td>${esc(p.dept)}</td><td>${dsCell(p.ds)}</td></tr>`).join('')
+    :`<tr><td colspan="6" class="empty">${all.length?'Không có ai khớp bộ lọc.':'Chưa có người dùng nào.'}</td></tr>`;
   if(fk){const e=$$('#ntb input[data-nk]').find(i=>i.dataset.nk===fk);if(e){e.focus();const n=e.value.length;e.setSelectionRange(n,n)}}
 }
 async function saveName(i){const k=i.dataset.nk,v=i.value.trim();if((S.N[k]||'')===v)return;const msg=await save(()=>DB.names({[k]:v}),'');if(msg)toast(msg);else{const e=$('#nst');if(e)e.textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN')}}
