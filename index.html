@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-build="2026-12-21b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,6 +105,8 @@ legend{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px}
 .pt input{min-height:36px;padding:4px 8px;font-size:15px}.pt td{padding:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:40;max-width:calc(100% - 32px)}
 .toast[hidden]{display:none}
+.upd{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 16px;background:var(--new);color:var(--newfg);font-weight:600;text-align:center}.upd[hidden]{display:none}
+.ver{font-size:12px;color:var(--mute);padding-block:28px 36px}
 .doc{max-width:880px}.doc h3{font-size:22px;margin:40px 0 12px;scroll-margin-top:16px}.doc p,.doc li{max-width:72ch}
 .lead{font-size:18px;margin:10px 0 18px}
 .jump{display:flex;gap:8px;padding-bottom:8px}.jump .btn{flex:none}
@@ -137,6 +139,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="upd" id="upd" hidden role="status">Trang quản lý vừa có bản mới. <button class="btn sm" data-act="reload">Tải lại trang</button></div>
 <header class="band top"><div class="wrap">
   <div class="brand"><img src="logo.png" alt="Song Anh" width="67" height="72"><div><h1>Quản lý máy tính Song Anh</h1><p class="st" id="st">Đang tải dữ liệu…</p></div></div>
   <div class="acts"><button class="btn pri" data-act="hand">+ Bàn giao máy</button><button class="btn" data-act="addm">+ Thêm máy</button><button class="btn pri" data-act="unlock">Mở dữ liệu</button><button class="btn" data-act="backup">Sao lưu</button><button class="btn" data-act="publish">Chia sẻ</button><button class="btn" data-act="import">Nạp dữ liệu</button><button class="btn" data-act="lock">Khoá</button><input type="file" id="imp" accept=".json,application/json" hidden><input type="file" id="scanf" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
@@ -212,7 +215,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <li>Nhập <b>mật khẩu</b> được gửi kèm rồi bấm <b>Mở</b>.</li>
     <li>Để chọn <b>Ghi nhớ trên máy này</b> thì lần sau trang tự mở. Dùng máy chung thì bỏ chọn ô này; xem xong bấm <b>Khoá</b> ở góc trên.</li>
   </ol>
-  <p class="note">Dòng chữ dưới tiêu đề cho biết dữ liệu được cập nhật lúc nào. Nhấn <kbd>F5</kbd> để tải bản mới nhất. Nếu trang báo mật khẩu đã đổi, hãy hỏi người quản lý mật khẩu mới.</p>
+  <p class="note">Dòng chữ dưới tiêu đề cho biết dữ liệu được cập nhật lúc nào. Nhấn <kbd>F5</kbd> để tải bản mới nhất. Khi trang hiện dải xanh <b>“Trang quản lý vừa có bản mới”</b> ở trên cùng, bấm <b>Tải lại trang</b>. Nếu trang báo mật khẩu đã đổi, hãy hỏi người quản lý mật khẩu mới.</p>
 
   <h3 id="hd-tim">2. Tìm máy hoặc người dùng</h3>
   <ul>
@@ -293,6 +296,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <p class="note">Thấy thông tin chưa đúng (người dùng, bộ phận, cấu hình…)? Hãy báo người quản lý – trang này chỉ để xem.</p>
 </div></div></section>
 </main>
+<footer class="wrap ver" id="ver"></footer>
 
 <div class="scrim" id="scrim" hidden data-act="close"></div>
 <aside class="sheet" id="sheet" aria-label="Chi tiết máy"></aside>
@@ -1050,6 +1054,7 @@ document.addEventListener('click',async e=>{
   else if(a==='rplan'&&rot){const msg=await save(()=>S.db.doc('rotations/'+id).update({status:'Kế hoạch'}),'Đã khôi phục thành kế hoạch');if(msg)toast(msg)}
   else if(a==='redit'&&rot){if(rot.device)devHandForm(null,rot);else handForm(null,rot)}
   else if(a==='rdel'&&rot)ask(`Xoá lượt ${fmtD(rot.date)} · ${rotLab(rot)} → ${rot.device?(rot.toAt?'máy '+rot.toAt:rot.newUser||'kho'):rot.newUser||'trống'}? Không hoàn tác được.`,'Xoá',()=>save(()=>S.db.doc('rotations/'+id).delete(),'Đã xoá lượt bàn giao'));
+  else if(a==='reload'){if(S.cloud&&(S.cloud.pending.length||S.cloud.pushing))return toast('Đang lưu lên mạng – đợi vài giây rồi bấm lại.');location.reload()}
   else if(a==='kwarn'){S.f.warn=!S.f.warn;$('#warn').checked=S.f.warn;render()}
   else if(a==='knew'){const on=S.f.age==='new'&&!S.f.dept;S.f.age=on?'':'new';S.f.dept='';render()}
   else if(a==='ndept'){const d=t.dataset.d,on=S.f.age==='new'&&S.f.dept===d;S.f.age=on?'':'new';S.f.dept=on?'':d;render()}
@@ -1086,6 +1091,10 @@ liveSearch('q',v=>S.f.q=v,renderMayList);
 liveSearch('rq',v=>S.rf.q=v,renderRot);
 liveSearch('nq',v=>S.pf.q=v,renderPeople);
 liveSearch('dq',v=>S.df.q=v,renderDev);
+// Phiên bản trang: GitHub Pages cho trình duyệt giữ trang cũ tới 10 phút – kiểm tra bản trên mạng, có bản mới thì báo.
+const BUILD=document.documentElement.dataset.build||'';{const bm=/^(\d{4})-(\d\d)-(\d\d)(\w*)$/.exec(BUILD);$('#ver').textContent='Phiên bản trang '+(bm?`${bm[3]}/${bm[2]}/${bm[1]}${bm[4]?' ('+bm[4]+')':''}`:BUILD)}
+async function checkBuild(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(location.pathname+'?build='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=/data-build="([^"]+)"/.exec(await r.text());if(m&&m[1]!==BUILD)$('#upd').hidden=false}catch(e){}}
+setTimeout(checkBuild,4000);setInterval(checkBuild,10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkBuild()});
 $('#age').addEventListener('change',e=>{S.f.age=e.target.value;if(S.ok.m)render()});
 $('#dtype').addEventListener('change',e=>{S.df.type=e.target.value;if(S.ok.m)renderDev()});
 $('#dloc').addEventListener('change',e=>{S.df.loc=e.target.value;if(S.ok.m)renderDev()});
