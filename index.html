@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-build="2026-12-21d">
+<html lang="vi" data-build="2026-12-23a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -710,17 +710,32 @@ const PCI_VGA={'10DE:103A':'Quadro K6000','10DE:1B81':'GeForce GTX 1070','10DE:1
 const SYS_ACC=/^(joindomain|admin|administrator|user|guest|defaultuser\d*|test|it|owner|pc|dell|hp|asus|lenovo|acer|msi)$/i,FAKE_HID=/Bluetooth LE Service|\{[0-9a-f-]{36}\}|Standard PS\/2|PS\/2 Compatible|Terminal Server|Remote Desktop/i;
 const RAM_PART=[[/D5-(\d{4})/,1],[/F[45]-(\d{4})/,1],[/KF(\d{4})C/,1],[/GD4(\d{2})C/,100],[/-(\d{4})F$/,1],[/AX5U(\d{4})/,1],[/DDR4[ -](\d{4})/,1]];
 const DISK_NOM=[120,128,240,250,256,480,500,512,960,1000,1024,2000,2048,4000];
-function fromScan(wb,fname){
+function fromScan(wb,fname,mtime){
   const str=v=>v==null?'':String(v).trim(),num=v=>parseFloat(str(v).replace(/,/g,''));
   const rows=n=>(wb[n]||[]).slice(1).filter(r=>r&&r.some(x=>x!=null&&x!==''));
   const ov={};for(const r of wb['Tổng quan']||[])if(r&&r[0]!=null)ov[str(r[0])]=r[1];
   const name=str(ov['Tên máy tính']);
   if(!name)throw new Error('file không đúng mẫu quét cấu hình (không thấy trang “Tổng quan” / ô “Tên máy tính”)');
   const P=S.P||EMPTYP,warn=[],memo=[],skip=[],devs=[];
-  const at=ov['Ngày kiểm tra'],dm=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(str(at));
-  const scan=dm?`${dm[3]}-${pad(dm[2])}-${pad(dm[1])}`:typeof at==='number'?new Date(Math.round((at-25569)*864e5)).toISOString().slice(0,10):today();
-  const wi=ov['Ngày cài Windows'],wm=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(str(wi));
-  const winDate=wm?`${wm[3]}-${pad(wm[2])}-${pad(wm[1])}`:typeof wi==='number'?new Date(Math.round((wi-25569)*864e5)).toISOString().slice(0,10):'';
+  // Giờ trong file là giờ theo đồng hồ của máy được quét. Máy để sai múi giờ (hay gặp: múi giờ Mỹ UTC-8, mặc định khi cài Windows)
+  // thì giờ quét lệch đúng một số giờ chẵn so với lúc file được lưu (mtime, giờ thật) → đổi về giờ Việt Nam (UTC+7).
+  // Thời điểm được giữ dưới dạng "giờ trên đồng hồ" (ms, đọc bằng getUTC*), không phụ thuộc múi giờ của trình duyệt.
+  const H=36e5,VN=7*H,at=ov['Ngày kiểm tra'],wi=ov['Ngày cài Windows'];
+  const wall=v=>{if(typeof v==='number')return Math.round((v-25569)*864e5);const x=/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(str(v));return x?Date.UTC(+x[3],x[2]-1,+x[1],+(x[4]||0),+(x[5]||0),+(x[6]||0)):null};
+  const ymd=t=>new Date(t).toISOString().slice(0,10),dhm=(t,sec)=>{const x=new Date(t).toISOString();return `${x.slice(8,10)}/${x.slice(5,7)}/${x.slice(0,4)} ${x.slice(11,sec?19:16)}`};
+  const utc=o=>`UTC${o<0?'-':'+'}${o<0?-o:o}`,usDst=t=>{const y=new Date(t).getUTCFullYear(),sun=(m,n)=>{const w=new Date(Date.UTC(y,m,1)).getUTCDay();return Date.UTC(y,m,1+(7-w)%7+7*(n-1),2)};return t>=sun(2,2)&&t<sun(10,1)};
+  let sT=wall(at),iT=wall(wi),atS=str(at);const sT0=sT,iT0=iT;
+  if(sT!=null&&mtime>0){const d=mtime+VN-sT,h=Math.round(d/H),r=d-h*H;
+    // múi giờ thật nằm trong UTC-12…UTC+14 → lệch -7…+19 giờ so với Việt Nam; công cụ quét lưu file chỉ vài giây sau giờ ghi trong file
+    if(h&&h>=-7&&h<=19&&r>-30e3&&r<90e3){sT+=h*H;if(iT!=null)iT+=h*H;atS=dhm(sT,1)+' (giờ Việt Nam)';
+      warn.push(`Đồng hồ máy đang lệch ${Math.abs(h)} giờ so với giờ Việt Nam (máy để múi giờ ${utc(7-h)}): file ghi quét lúc ${dhm(sT0,1)} nhưng được lưu lúc ${dhm(mtime+VN,1)} giờ Việt Nam. Trang đã tự đổi ngày quét${iT!=null?` và ngày cài Windows (${dhm(iT0)} → ${dhm(iT)})`:''} về giờ Việt Nam. Nên chỉnh múi giờ của máy về (UTC+07:00) Bangkok, Hanoi, Jakarta.`);
+      memo.push(`Giờ trong file quét theo múi giờ ${utc(7-h)} của máy (lệch ${Math.abs(h)} giờ) – đã đổi về giờ Việt Nam.`)}}
+  if(iT!=null&&sT!=null&&iT>sT+60e3){const us=usDst(iT)?14:15,t=iT-us*H,ok=t<=sT;
+    // máy đã về đúng giờ lúc quét nhưng lúc cài Windows còn để múi giờ Mỹ mặc định (UTC-8, mùa hè UTC-7)
+    warn.push(`Ngày cài Windows trong file (${dhm(iT0)}) muộn hơn lúc quét (${dhm(sT)}) – lúc cài Windows máy để sai múi giờ. ${ok?`Trang đã tự đổi từ múi giờ Mỹ ${utc(7-us)} (lệch ${us} giờ) về giờ Việt Nam: ${dhm(t)}.`:'Trang tạm lấy ngày quét – nhập lại ngày cài nếu biết.'}`);
+    memo.push(ok?`Ngày cài Windows trong file theo múi giờ Mỹ ${utc(7-us)} (lệch ${us} giờ) – đã đổi về giờ Việt Nam.`:`Ngày cài Windows trong file (${dhm(iT0)}) sau ngày quét – tạm lấy ngày quét.`);
+    iT=ok?t:sT}
+  const scan=sT!=null?ymd(sT):today(),winDate=iT!=null?ymd(iT):'';
   const b=(/Build (\d+)/i.exec(str(ov['Phiên bản Windows']))||[])[1]||'';
   {const bm=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(str((rows('Mainboard')[0]||[])[7])),bd=bm?`${bm[3]}-${pad(bm[2])}-${pad(bm[1])}`:'';
    if(winDate&&bd&&(new Date(bd)-new Date(winDate))/864e5>365)warn.push(`Windows cài ngày ${fmtD(winDate)}, trước ngày BIOS của mainboard (${fmtD(bd)}) hơn 1 năm – nhiều khả năng ổ / Windows được sao chép từ máy cũ. Nếu biết ngày sao chép, nhập vào ô “Ngày sao chép ổ sang ổ mới”.`)}
@@ -774,14 +789,14 @@ function fromScan(wb,fname){
   if(noDrv)n.push('Chưa cài driver card màn hình → cài driver');
   const vy=pv&&+pv.year,cy=+((P.cpu.find(x=>x.n===cpu)||{}).year);if(vy&&vy<=2017)n.push(`VGA đời ${vy}`);if(cy&&cy<=2020)n.push(`CPU đời ${cy}`);
   if(model==='HP OMEN 40L')n.push('Service Tag/UUID trùng lô HP OMEN (nhận diện theo serial SSD)');
-  return {file:fname,at:str(at),acc,label,warn,memo,skip,devs,
+  return {file:fname,at:atS,acc,label,warn,memo,skip,devs,
     m:{name,dept,model,os,winDate,cpu,cores,ram,ramDet,vga,vram,ssd,disk:disks.join(' + '),nmon:mons.length,mon:[...cnt].map(([k,x])=>x>1?`${x}× ${k}`:k).join(' + '),scan,scanUser,note:n.join('; ')}}}
 const SCANF=['model','os','winDate','cpu','cores','ram','ramDet','vga','vram','ssd','disk','nmon','mon','scan','note'];
 async function importScan(file){
   if(S.ro||!S.ok.m)return;
   if(!/\.xlsx$/i.test(file.name))return toast('Chọn file .xlsx của công cụ quét cấu hình (ThongTinMayTinh_….xlsx).');
   if(!('DecompressionStream' in window))return toast('Trình duyệt này quá cũ để đọc file Excel – dùng Chrome, Edge hoặc Firefox bản mới.');
-  let pre;try{pre=fromScan(await readXlsx(file),file.name)}catch(e){return toast('Không đọc được file: '+(e.message||'lỗi')+'.')}
+  let pre;try{pre=fromScan(await readXlsx(file),file.name,file.lastModified)}catch(e){return toast('Không đọc được file: '+(e.message||'lỗi')+'.')}
   const cur=S.M.find(m=>m.name.toLowerCase()===pre.m.name.toLowerCase());
   closeModal();machForm(cur?cur.name:null,pre);
 }
