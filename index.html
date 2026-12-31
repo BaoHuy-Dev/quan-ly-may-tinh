@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-build="2026-12-23a">
+<html lang="vi" data-build="2026-12-31a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -244,7 +244,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <ul>
     <li><b>Người sử dụng hiện tại</b> (họ tên và tài khoản), nhận máy từ ngày nào và máy đã đổi người mấy lần.</li>
     <li><b>Điểm và hạng</b>, kèm điểm từng phần CPU, card đồ hoạ, RAM, SSD – thấy ngay máy yếu ở đâu.</li>
-    <li><b>Cấu hình</b>: hãng, hệ điều hành và <b>ngày cài Windows</b> (máy có Windows chép từ ổ cũ thì kèm <b>ngày sao chép ổ</b>), CPU, RAM, card, ổ cứng, màn hình, ngày quét. <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
+    <li><b>Cấu hình</b>: hãng, <b>nơi mua</b>, hệ điều hành và <b>ngày cài Windows</b> (máy có Windows chép từ ổ cũ thì kèm <b>ngày sao chép ổ</b>), CPU, RAM, card, ổ cứng, màn hình, ngày quét. <b>Điểm 02/10</b> là điểm ở bảng xếp hạng cũ ngày 02/10/2026, kèm mức tăng hoặc giảm.</li>
     <li><b>Thiết bị đi kèm</b>: màn hình, bàn phím… đang gắn với máy (mục 7).</li>
     <li><b>Cần xử lý</b>: các cảnh báo của máy (mục 5).</li>
     <li><b>Lịch sử bàn giao</b>: dòng đầu là người dùng lúc quét cấu hình, sau đó là từng lượt bàn giao theo thời gian.</li>
@@ -402,7 +402,7 @@ function renderMay(){
 }
 function renderMayList(){
   const L=S.D.L,f=S.f,q=fold(f.q).trim();
-  let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.age||(f.age==='new')===m.nw)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,hoTen(m.user),m.scanUser,hoTen(m.scanUser),m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status,m.nw?'máy mới':''].join(' ')).includes(q)));
+  let list=L.filter(m=>(!f.dept||m.dept===f.dept)&&(!f.age||(f.age==='new')===m.nw)&&(!f.cls||m.cls===f.cls)&&(!f.warn||m.warns.length)&&(!q||fold([m.name,m.user,hoTen(m.user),m.scanUser,hoTen(m.scanUser),m.cpu,m.vga,m.model,m.os,m.dept,m.ramDet,m.status,m.supplier,m.nw?'máy mới':''].join(' ')).includes(q)));
   const by={new:(a,b)=>b.nw-a.nw||nat(a.dept,b.dept)||nat(a.name,b.name),score:(a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name),name:(a,b)=>nat(a.name,b.name),dept:(a,b)=>nat(a.dept,b.dept)||nat(a.name,b.name),user:(a,b)=>lastBlank(a.user,b.user)||nat(a.name,b.name),hoten:(a,b)=>lastBlank(hoTen(a.user),hoTen(b.user))||nat(a.name,b.name),warn:(a,b)=>b.warns.length-a.warns.length||(b.score??-1)-(a.score??-1),scan:(a,b)=>(a.scan||'').localeCompare(b.scan||''),win:(a,b)=>lastBlank(a.winDate,b.winDate)||nat(a.name,b.name)};
   list.sort(by[f.sort]);
   $('#cnt').textContent=(list.length===L.length?`${L.length} máy`:`${list.length} / ${L.length} máy khớp bộ lọc`)+(S.ro?' · bấm vào một dòng để xem chi tiết máy':' · bấm vào một dòng để xem chi tiết và bàn giao máy');
@@ -455,6 +455,7 @@ function renderStats(){
   <div><h3>Việc cần xử lý</h3><ul class="w todo">${TODO.map(([l,rx])=>{const ms=L.filter(m=>m.warns.some(w=>rx.test(w)));return ms.length?`<li><b>${esc(l)} · ${ms.length} máy</b>${ms.map(m=>`<button class="btn sm pill" data-act="open" data-n="${esc(m.name)}">${esc(m.name)}</button>`).join('')}</li>`:''}).join('')||'<li>Không có việc nào.</li>'}</ul></div>
   ${bars('Hệ điều hành',countBy(L,m=>String(m.os||'').split(' ').slice(0,2).join(' ').replace('Win','Windows')))}
   ${L.some(m=>m.winDate)?bars('Năm cài Windows',countBy(L,m=>m.winDate?'Năm '+m.winDate.slice(0,4):'Chưa có ngày cài').sort((a,b)=>b[0].localeCompare(a[0]))):''}
+  ${L.some(m=>m.supplier)?bars('Nơi mua',countBy(L,m=>m.supplier||'Chưa rõ')):''}
   ${bars('Dung lượng RAM',countBy(L,m=>m.ram!=null?m.ram+' GB':''))}
   ${bars('Card màn hình',countBy(L,m=>m.vga))}
   ${bars('CPU',countBy(L,m=>m.cpu))}
@@ -491,7 +492,7 @@ function renderSheet(){
   const m=S.D.byM[S.sel],sh=$('#sheet');
   if(!m){closeSheet();return}
   const P=S.P||EMPTYP,part=(l,s,w)=>`<div class="part"><span>${l} <small class="mute">${r1(w*100)}%</small></span><span class="bar"><i style="width:${s??0}%"></i></span><b class="num">${s==null?'?':s}</b></div>`;
-  const cfg=[['Hãng / Model',m.model],['Hệ điều hành',m.os],['Ngày cài Windows',m.winDate?`${fmtD(m.winDate)} (${ago(m.winDate)})`:''],...(m.cloneDate?[['Sao chép ổ sang ổ mới',`${fmtD(m.cloneDate)} (${ago(m.cloneDate)}) – Windows được chép từ ổ cũ nên ngày cài Windows cũ hơn máy`]]:[]),['CPU',`${m.cpu||''}${m.cores?' · '+m.cores+' nhân/luồng':''}`],['RAM',`${m.ram??''} GB${m.ramDet?' · '+m.ramDet:''}`],['Card màn hình',`${m.vga||''}${m.vram?' · '+m.vram+' GB':''}`],['Ổ cứng',m.disk],['Màn hình',`${m.nmon??''}${m.mon?' · '+m.mon:''}`],['Trạng thái máy',m.status||'Đang dùng'],['Ngày quét',fmtD(m.scan)],['Người dùng lúc quét',m.scanUser?m.scanUser+(hoTen(m.scanUser)?' ('+hoTen(m.scanUser)+')':''):'—'],['Điểm 02/10',m.prev!=null?`${m.prev}${m.score!=null?` (nay ${m.score>=m.prev?'+':''}${r1(m.score-m.prev).toFixed(1)})`:''}`:'—']];
+  const cfg=[['Hãng / Model',m.model],['Nơi mua',m.supplier],['Hệ điều hành',m.os],['Ngày cài Windows',m.winDate?`${fmtD(m.winDate)} (${ago(m.winDate)})`:''],...(m.cloneDate?[['Sao chép ổ sang ổ mới',`${fmtD(m.cloneDate)} (${ago(m.cloneDate)}) – Windows được chép từ ổ cũ nên ngày cài Windows cũ hơn máy`]]:[]),['CPU',`${m.cpu||''}${m.cores?' · '+m.cores+' nhân/luồng':''}`],['RAM',`${m.ram??''} GB${m.ramDet?' · '+m.ramDet:''}`],['Card màn hình',`${m.vga||''}${m.vram?' · '+m.vram+' GB':''}`],['Ổ cứng',m.disk],['Màn hình',`${m.nmon??''}${m.mon?' · '+m.mon:''}`],['Trạng thái máy',m.status||'Đang dùng'],['Ngày quét',fmtD(m.scan)],['Người dùng lúc quét',m.scanUser?m.scanUser+(hoTen(m.scanUser)?' ('+hoTen(m.scanUser)+')':''):'—'],['Điểm 02/10',m.prev!=null?`${m.prev}${m.score!=null?` (nay ${m.score>=m.prev?'+':''}${r1(m.score-m.prev).toFixed(1)})`:''}`:'—']];
   const li=r=>`<li class="${r.status==='Huỷ'?'cx':r.status?'pl':''}"><span class="d">${fmtD(r.date)||'—'}</span> · ${uIn(r.from)||'<i>trống</i>'} → <b>${uIn(r.newUser)||'— trống —'}</b> ${stBadge(r)}<br><span class="mute">${esc(r.reason)}${r.note?' · '+esc(r.note):''}</span><br>${rotBtns(r)}</li>`;
   sh.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}${nbadge(m.nw)}</h2><p class="mute" style="margin:4px 0 0">${m.nw?'Máy mới · ':''}${esc(m.dept)} · ${esc(m.model)}</p></div><button class="x" data-act="close" aria-label="Đóng">×</button></div>
   <div class="sec"><div class="lbl mute">Người sử dụng hiện tại</div><div class="who">${m.user?esc(hoTen(m.user)||m.user):'— trống —'}</div>${m.user&&hoTen(m.user)?`<p class="mute" style="margin:2px 0 0">Tài khoản: ${esc(m.user)}</p>`:''}
@@ -561,7 +562,7 @@ function handForm(name,rot){
   const sel=$('#mf [name=machine]'),info=()=>{const m=S.D.byM[sel.value];$('#hinfo').textContent=m?`Đang dùng: ${m.user||'— trống —'}${m.since?' · nhận từ '+fmtD(m.since):''} · bộ phận ${m.dept||'—'}${(c=>c?` · ${c} thiết bị gắn kèm đi theo máy`:'')(S.D.DV.filter(v=>v.at===m.name).length)}`:''};sel.onchange=info;info();
   const nu=$('#mf [name=newUser]'),nn=$('#mf [name=newName]');let auto=!nn.value;nu.addEventListener('input',()=>{if(auto||!nn.value){nn.value=hoTen(nu.value.trim());auto=true}});nn.addEventListener('input',()=>{auto=!nn.value});
 }
-const MF=[['name','Tên máy'],['dept','Bộ phận','pick'],['status','Trạng thái máy','sel'],['scanUser','Người dùng lúc quét (mốc)'],['moi','Máy mới','chk','w'],['model','Hãng / Model','pick','w'],['cpu','CPU','pick','w'],['cores','Nhân / Luồng','pick'],['os','Hệ điều hành','pick'],['winDate','Ngày cài Windows','date'],['cloneDate','Ngày sao chép ổ sang ổ mới','date'],['ram','RAM (GB)','pickn'],['ramDet','Chi tiết RAM'],['vga','Card màn hình','pick'],['vram','VRAM (GB)','pickn'],['ssd','SSD – tổng (GB)','pickn'],['disk','Ổ cứng','pick'],['nmon','Số màn hình','pickn'],['scan','Ngày quét','date'],['mon','Màn hình','pick','w'],['note','Ghi chú / đề xuất (ngăn cách bằng dấu ;)','area','w'],['memo','Ghi chép thêm','area','w']];
+const MF=[['name','Tên máy'],['dept','Bộ phận','pick'],['status','Trạng thái máy','sel'],['scanUser','Người dùng lúc quét (mốc)'],['moi','Máy mới','chk','w'],['supplier','Nơi mua','pick','w'],['model','Hãng / Model','pick','w'],['cpu','CPU','pick','w'],['cores','Nhân / Luồng','pick'],['os','Hệ điều hành','pick'],['winDate','Ngày cài Windows','date'],['cloneDate','Ngày sao chép ổ sang ổ mới','date'],['ram','RAM (GB)','pickn'],['ramDet','Chi tiết RAM'],['vga','Card màn hình','pick'],['vram','VRAM (GB)','pickn'],['ssd','SSD – tổng (GB)','pickn'],['disk','Ổ cứng','pick'],['nmon','Số màn hình','pickn'],['scan','Ngày quét','date'],['mon','Màn hình','pick','w'],['note','Ghi chú / đề xuất (ngăn cách bằng dấu ;)','area','w'],['memo','Ghi chép thêm','area','w']];
 const PRESET={dept:['Concept','KC','KT','MEP','MKT','QA','QS'],ram:[8,16,32,48,64,96,128],vram:[2,4,6,8,10,12,16,24],ssd:[128,256,500,512,1000,1024,2048],nmon:[0,1,2,3,4]};
 const ncores=c=>String(c||'').replace(/\s/g,'');
 function pickGroups(k){
@@ -1018,8 +1019,8 @@ async function importFile(f){
   ask(`Nạp file ${f.name} (${nm} máy, ${nr} lượt bàn giao${nd?', '+nd+' thiết bị':''})? Dữ liệu đang có trong trình duyệt này (${cm} máy, ${cr} lượt) sẽ bị thay thế hoàn toàn. Nếu chưa sao lưu, hãy bấm Huỷ bỏ rồi Sao lưu trước.`,'Nạp và thay thế',async()=>go());
 }
 function csvM(){const L=[...S.D.L].sort((a,b)=>(b.score??-1)-(a.score??-1)||nat(a.name,b.name));
-  return toCsv(['STT','Hạng','Phân loại','Điểm','Tên máy','Máy mới','Bộ phận','Người sử dụng hiện tại','Họ tên','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Hệ điều hành','Ngày cài Windows','Ngày sao chép ổ','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
-  L.map((m,i)=>[i+1,m.rank??'',m.cls,m.score??'',m.name,m.nw?'Có':'',m.dept,m.user,hoTen(m.user),fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.os,fmtD(m.winDate),fmtD(m.cloneDate),m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
+  return toCsv(['STT','Hạng','Phân loại','Điểm','Tên máy','Máy mới','Bộ phận','Người sử dụng hiện tại','Họ tên','Nhận máy từ','Số lần đổi','Trạng thái máy','Hãng / Model','Nơi mua','Hệ điều hành','Ngày cài Windows','Ngày sao chép ổ','CPU','Nhân / Luồng','RAM (GB)','Chi tiết RAM','Card màn hình','VRAM (GB)','SSD (GB)','Ổ cứng','Số MH','Màn hình','Ngày quét','Người dùng lúc quét','Ghi chú'],
+  L.map((m,i)=>[i+1,m.rank??'',m.cls,m.score??'',m.name,m.nw?'Có':'',m.dept,m.user,hoTen(m.user),fmtD(m.since),m.nchg,m.status||'Đang dùng',m.model,m.supplier,m.os,fmtD(m.winDate),fmtD(m.cloneDate),m.cpu,m.cores,m.ram,m.ramDet,m.vga,m.vram,m.ssd,m.disk,m.nmon,m.mon,fmtD(m.scan),m.scanUser,m.note]))}
 function csvR(){return toCsv(['STT','Ngày','Loại','Máy / thiết bị','Từ người dùng','Họ tên (từ)','Từ máy','Sang người dùng','Họ tên (sang)','Sang máy','Lý do','Trạng thái','Ghi chú','Thời điểm nhập'],S.D.rs.map((r,i)=>{const v=r.device&&S.D.byDv[r.device];return [i+1,fmtD(r.date),r.device?(v?v.type:'Thiết bị'):'Máy tính',r.device?(v?v.code+(v.model?' · '+v.model:''):'(đã xoá)'):r.machine,r.from,hoTen(r.from),r.device?r.fromAt||'':'',r.to,hoTen(r.to),r.device?r.toAt||'':'',r.reason,r.status||'Đã bàn giao',r.note,r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN'):'']}))}
 function csvD(){return toCsv(['STT','Mã','Loại','Hãng / Model','Số serial','Gắn với máy','Người sử dụng','Họ tên','Trạng thái','Từ ngày','Số lần chuyển','Ghi chú'],[...S.D.DV].sort((a,b)=>nat(a.type,b.type)||nat(a.code,b.code)).map((v,i)=>[i+1,v.code,v.type,v.model,v.serial,v.at,v.user,hoTen(v.user),v.status||'Đang dùng',fmtD(v.since),v.nchg,v.note]))}
 
